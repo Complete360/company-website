@@ -111,6 +111,8 @@ Source: Terms of Service and Return & Refund Policy v2.1 (`ghl-snippets/legal/`)
   clients to search "LeadConnector" to download the mobile app.
 - Agents call the search product **"Google PPC"** (a visitor saying "Google Ads" means the
   same thing). Google PPC and Local Service Ads are **separate products**.
+- The site menus (header v3.0) spell it out as **"Google Pay Per Click"** so business owners understand it.
+  Pages and AI agents still say "Google PPC" until those are updated.
 - Customer-facing: write **"Google Business Profile"**, not "GBP".
 - Never quote paid-ads (Google PPC / Meta) prices in chat or voice — send the page or book a call.
 - All services are live — never "coming soon".
