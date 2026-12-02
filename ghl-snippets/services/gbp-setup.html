@@ -1,6 +1,21 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Google Business Profile Setup
-     File: c360-gbp-setup-v1.0.html
+     File: c360-gbp-setup-v1.1.html
+     v1.1 (2026-11-30): PageSpeed fixes (report 2026-11-30: mobile 77,
+       desktop 97, Accessibility 95) plus two small content fixes (4, 5).
+       1. Reviews widget (script + iframe) loads after the visitor's first
+          scroll, when near the screen; space reserved; noscript fallback;
+          iframe titled (Accessibility: frame-title).
+       2. Heading order: the eight "What's included" card titles were <h4>
+          directly under an <h2>. Now <h3>, same look.
+       3. Google "G" icons (8) and outline stars (3) are inline SVG, so the
+          page no longer downloads the brand and regular icon fonts
+          (fa-brands-400 + fa-regular-400, ~140 KB together).
+       4. Two blank icons fixed: "Profile Verification" card and "Google
+          Product Expert on Team" used fa-shield-check, a Font Awesome PRO
+          icon that renders empty with the free kit. Now fa-shield-halved.
+       5. Review count 144 -> 147 (six places, incl. the two mock profiles),
+          matching PROJECT.md.
      URL:  complete360.org/google-business-profile
      GHL:  Paste into Custom Code block on this page only.
      Poppins + Font Awesome 6.5.1 loaded via global header.
@@ -505,7 +520,12 @@
 .c360-gbp-included-card:hover .c360-gbp-included-icon {
   background: var(--gbp-navy); color: #fff;
 }
-.c360-gbp-included-card h4 {
+/* v1.1: inline SVG icons (replace fa-brands / fa-regular glyphs) */
+.c360-gbp-bi { display: inline-block; line-height: 1; font-style: normal; vertical-align: -0.125em; }
+.c360-gbp-bi svg { display: block; height: 1em; }
+.c360-gbp-bi-g svg { width: 0.953em; }
+.c360-gbp-bi-star svg { width: 1.125em; }
+.c360-gbp-included-card h3 {
   font-family: 'Poppins','Helvetica Neue',sans-serif;
   font-size: 14px; font-weight: 700; color: var(--gbp-text);
   margin: 0 0 8px; line-height: 1.3;
@@ -903,7 +923,7 @@
       <!-- LEFT COPY -->
       <div>
         <div class="c360-gbp-hero-badge">
-          <i class="fa-brands fa-google"></i>
+          <i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i>
           Google Business Profile Setup
         </div>
         <h1>
@@ -937,13 +957,13 @@
 
         <div class="c360-gbp-hero-micro-trust">
           <div class="c360-gbp-micro-trust-item">
-            <i class="fa-brands fa-google"></i> Google Partner Agency
+            <i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i> Google Partner Agency
           </div>
           <div class="c360-gbp-micro-trust-item">
-            <i class="fa-solid fa-star"></i> 144+ Five-Star Reviews
+            <i class="fa-solid fa-star"></i> 147+ Five-Star Reviews
           </div>
           <div class="c360-gbp-micro-trust-item">
-            <i class="fa-solid fa-shield-check"></i> Google Product Expert on Team
+            <i class="fa-solid fa-shield-halved"></i> Google Product Expert on Team
           </div>
         </div>
       </div>
@@ -985,7 +1005,7 @@
                   <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                   <i class="fa-solid fa-star"></i>
                 </div>
-                <span class="c360-gbp-mock-review-ct">(144)</span>
+                <span class="c360-gbp-mock-review-ct">(147)</span>
               </div>
               <div class="c360-gbp-mock-category">HVAC Contractor · Service Area Business</div>
               <div class="c360-gbp-mock-open-badge">
@@ -1044,7 +1064,7 @@
   <div class="c360-gbp-container">
     <div class="c360-gbp-trust-bar-inner">
       <div class="c360-gbp-trust-pill">
-        <div class="c360-gbp-trust-pill-icon"><i class="fa-brands fa-google"></i></div>
+        <div class="c360-gbp-trust-pill-icon"><i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i></div>
         <div class="c360-gbp-trust-pill-text">
           <strong>Google Partner</strong><span>Certified Agency</span>
         </div>
@@ -1054,7 +1074,7 @@
           <i class="fa-solid fa-star"></i>
         </div>
         <div class="c360-gbp-trust-pill-text">
-          <strong>144+ Five-Star Reviews</strong>
+          <strong>147+ Five-Star Reviews</strong>
           <span><span class="c360-gbp-stars">★★★★★</span> on Google</span>
         </div>
       </div>
@@ -1125,7 +1145,7 @@
       <!-- Search position mockup -->
       <div class="c360-gbp-search-mockup">
         <div class="c360-gbp-search-bar">
-          <i class="fa-brands fa-google"></i>
+          <i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i>
           <span>hvac repair near me</span>
         </div>
         <div class="c360-gbp-search-result c360-gbp-result-top">
@@ -1136,7 +1156,7 @@
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i>
-              <span style="margin-left:2px;">4.9 (144)</span>
+              <span style="margin-left:2px;">4.9 (147)</span>
             </div>
             <div class="c360-gbp-result-detail">Open now · 0.8 mi away</div>
           </div>
@@ -1148,8 +1168,8 @@
             <div class="c360-gbp-result-name">Local HVAC Competitor</div>
             <div class="c360-gbp-result-stars-row">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
-              <i class="fa-regular fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="c360-gbp-bi c360-gbp-bi-star" aria-hidden="true"><svg viewBox="0 0 576 512" fill="currentColor" focusable="false"><path d="M287.9 0c9.2 0 17.6 5.2 21.6 13.5l68.6 141.3 153.2 22.6c9 1.3 16.5 7.6 19.3 16.3s.5 18.1-5.9 24.5L433.6 328.4l26.2 155.6c1.5 9-2.2 18.1-9.7 23.5s-17.3 6-25.3 1.7l-137-73.2L151 509.1c-8.1 4.3-17.9 3.7-25.3-1.7s-11.2-14.5-9.7-23.5l26.2-155.6L31.1 218.2c-6.5-6.4-8.7-15.9-5.9-24.5s10.3-14.9 19.3-16.3l153.2-22.6L266.3 13.5C270.4 5.2 278.7 0 287.9 0zm0 79L235.4 187.2c-3.5 7.1-10.2 12.1-18.1 13.3L99 217.9 184.9 303c5.5 5.5 8.1 13.3 6.8 21L171.4 443.7l105.2-56.2c7.1-3.8 15.6-3.8 22.6 0l105.2 56.2L384.2 324.1c-1.3-7.7 1.2-15.5 6.8-21l85.9-85.1L358.6 200.5c-7.8-1.2-14.6-6.1-18.1-13.3L287.9 79z"/></svg></i>
+              <i class="c360-gbp-bi c360-gbp-bi-star" aria-hidden="true"><svg viewBox="0 0 576 512" fill="currentColor" focusable="false"><path d="M287.9 0c9.2 0 17.6 5.2 21.6 13.5l68.6 141.3 153.2 22.6c9 1.3 16.5 7.6 19.3 16.3s.5 18.1-5.9 24.5L433.6 328.4l26.2 155.6c1.5 9-2.2 18.1-9.7 23.5s-17.3 6-25.3 1.7l-137-73.2L151 509.1c-8.1 4.3-17.9 3.7-25.3-1.7s-11.2-14.5-9.7-23.5l26.2-155.6L31.1 218.2c-6.5-6.4-8.7-15.9-5.9-24.5s10.3-14.9 19.3-16.3l153.2-22.6L266.3 13.5C270.4 5.2 278.7 0 287.9 0zm0 79L235.4 187.2c-3.5 7.1-10.2 12.1-18.1 13.3L99 217.9 184.9 303c5.5 5.5 8.1 13.3 6.8 21L171.4 443.7l105.2-56.2c7.1-3.8 15.6-3.8 22.6 0l105.2 56.2L384.2 324.1c-1.3-7.7 1.2-15.5 6.8-21l85.9-85.1L358.6 200.5c-7.8-1.2-14.6-6.1-18.1-13.3L287.9 79z"/></svg></i>
               <span style="margin-left:2px;">3.2 (17)</span>
             </div>
             <div class="c360-gbp-result-detail">1.4 mi away</div>
@@ -1162,7 +1182,7 @@
             <div class="c360-gbp-result-stars-row">
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-              <i class="fa-regular fa-star"></i>
+              <i class="c360-gbp-bi c360-gbp-bi-star" aria-hidden="true"><svg viewBox="0 0 576 512" fill="currentColor" focusable="false"><path d="M287.9 0c9.2 0 17.6 5.2 21.6 13.5l68.6 141.3 153.2 22.6c9 1.3 16.5 7.6 19.3 16.3s.5 18.1-5.9 24.5L433.6 328.4l26.2 155.6c1.5 9-2.2 18.1-9.7 23.5s-17.3 6-25.3 1.7l-137-73.2L151 509.1c-8.1 4.3-17.9 3.7-25.3-1.7s-11.2-14.5-9.7-23.5l26.2-155.6L31.1 218.2c-6.5-6.4-8.7-15.9-5.9-24.5s10.3-14.9 19.3-16.3l153.2-22.6L266.3 13.5C270.4 5.2 278.7 0 287.9 0zm0 79L235.4 187.2c-3.5 7.1-10.2 12.1-18.1 13.3L99 217.9 184.9 303c5.5 5.5 8.1 13.3 6.8 21L171.4 443.7l105.2-56.2c7.1-3.8 15.6-3.8 22.6 0l105.2 56.2L384.2 324.1c-1.3-7.7 1.2-15.5 6.8-21l85.9-85.1L358.6 200.5c-7.8-1.2-14.6-6.1-18.1-13.3L287.9 79z"/></svg></i>
               <span style="margin-left:2px;">4.1 (41)</span>
             </div>
             <div class="c360-gbp-result-detail">2.1 mi away</div>
@@ -1206,43 +1226,43 @@
     </div>
     <div class="c360-gbp-included-grid">
       <div class="c360-gbp-included-card">
-        <div class="c360-gbp-included-icon"><i class="fa-brands fa-google"></i></div>
-        <h4>Google Account Creation</h4>
+        <div class="c360-gbp-included-icon"><i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i></div>
+        <h3>Google Account Creation</h3>
         <p>We set up or connect the right Google account for your business, properly structured for long-term management access.</p>
       </div>
       <div class="c360-gbp-included-card">
-        <div class="c360-gbp-included-icon"><i class="fa-solid fa-shield-check"></i></div>
-        <h4>Profile Verification</h4>
+        <div class="c360-gbp-included-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Profile Verification</h3>
         <p>We guide and handle the full verification process — video, phone, or postcard — so your profile is officially Google-verified and trusted.</p>
       </div>
       <div class="c360-gbp-included-card">
         <div class="c360-gbp-included-icon"><i class="fa-solid fa-sliders"></i></div>
-        <h4>Full Profile Optimization</h4>
+        <h3>Full Profile Optimization</h3>
         <p>Business name, categories, service area, hours, attributes, business description — every field completed for maximum search visibility.</p>
       </div>
       <div class="c360-gbp-included-card">
         <div class="c360-gbp-included-icon"><i class="fa-solid fa-images"></i></div>
-        <h4>Photo &amp; Video Uploads</h4>
+        <h3>Photo &amp; Video Uploads</h3>
         <p>We upload your photos and/or videos — exterior, interior, team, work samples — formatted to Google's specs for best display results.</p>
       </div>
       <div class="c360-gbp-included-card">
         <div class="c360-gbp-included-icon"><i class="fa-solid fa-list-check"></i></div>
-        <h4>Products &amp; Services</h4>
+        <h3>Products &amp; Services</h3>
         <p>Your full service catalog added to the profile with descriptions and keywords — helping Google understand exactly what you offer and match you to more searches.</p>
       </div>
       <div class="c360-gbp-included-card">
         <div class="c360-gbp-included-icon"><i class="fa-solid fa-circle-question"></i></div>
-        <h4>Q&amp;A Seeding</h4>
+        <h3>Q&amp;A Seeding</h3>
         <p>We pre-populate your Google Q&amp;A section with the most common customer questions and answers — building trust before a call is even made.</p>
       </div>
       <div class="c360-gbp-included-card">
         <div class="c360-gbp-included-icon"><i class="fa-solid fa-star"></i></div>
-        <h4>Review Link Setup</h4>
+        <h3>Review Link Setup</h3>
         <p>You get a clean, shareable direct link to your Google review page — so asking for reviews takes seconds, not a tech tutorial.</p>
       </div>
       <div class="c360-gbp-included-card">
         <div class="c360-gbp-included-icon"><i class="fa-solid fa-chart-line"></i></div>
-        <h4>Call Tracking &amp; Analytics</h4>
+        <h3>Call Tracking &amp; Analytics</h3>
         <p>We connect your profile to Google Analytics and set up call tracking so you can see exactly how many leads your GBP generates each month.</p>
       </div>
     </div>
@@ -1329,7 +1349,7 @@
       <!-- Pricing card -->
       <div class="c360-gbp-price-card">
         <div class="c360-gbp-price-badge-top">
-          <i class="fa-brands fa-google"></i> GBP Setup Package
+          <i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i> GBP Setup Package
         </div>
         <div class="c360-gbp-price-name">Google Business Profile Setup</div>
         <div class="c360-gbp-price-desc">Complete profile setup, verification, and optimization — done by a certified Google Partner team.</div>
@@ -1374,7 +1394,7 @@
 
         <div class="c360-gbp-value-list">
           <div class="c360-gbp-value-item">
-            <div class="c360-gbp-value-icon"><i class="fa-brands fa-google"></i></div>
+            <div class="c360-gbp-value-icon"><i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i></div>
             <div>
               <strong>Google Partner + Product Expert</strong>
               <span>We don't guess at what Google wants. We have a Google Product Expert on our team and certified Google Partner status — we know how the algorithm rewards profiles.</span>
@@ -1422,16 +1442,18 @@
   <div class="c360-gbp-container">
     <div class="c360-gbp-section-header">
       <span class="c360-gbp-overline">What Our Clients Say</span>
-      <h2>144+ reasons Arizona businesses trust us with their Google presence</h2>
+      <h2>147+ reasons Arizona businesses trust us with their Google presence</h2>
       <p>Real results from real local businesses across Arizona and the US.</p>
     </div>
-    <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-    <iframe
-      class='lc_reviews_widget'
-      src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u'
-      frameborder='0' scrolling='no'
-      style='min-width:100%;width:100%;display:block;'>
-    </iframe>
+    <!-- v1.1: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360GbpSetupReviewsSlot" style="min-height:560px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -1459,8 +1481,8 @@
         </a>
       </div>
       <div class="c360-gbp-final-trust-row">
-        <span><i class="fa-brands fa-google"></i> Google Partner Agency</span>
-        <span><i class="fa-solid fa-star"></i> 144+ Five-Star Reviews</span>
+        <span><i class="c360-gbp-bi c360-gbp-bi-g" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i> Google Partner Agency</span>
+        <span><i class="fa-solid fa-star"></i> 147+ Five-Star Reviews</span>
         <span><i class="fa-solid fa-dollar-sign"></i> $399 One-Time · No Monthly Fee</span>
         <span><i class="fa-solid fa-map-pin"></i> Arizona-Based &amp; Nationwide</span>
       </div>
@@ -1567,3 +1589,37 @@
 <!-- ══════════════════════════════════════════════════════
      SCRIPTS — Modal trigger (matches header JS pattern)
      ══════════════════════════════════════════════════════ -->
+
+<script>
+/* v1.1: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360GbpSetupReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
