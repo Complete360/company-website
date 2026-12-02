@@ -11,7 +11,8 @@
          .c360-hdr-spacer div reserving the height and html scroll-padding-top
          so anchor links are not hidden under the bar.
        - Mega menus rebuilt as plain columns on a dark rounded panel: one
-         column per category, white titles, one row per link. The left
+         column per category, plain white titles, one row per link. The panel
+         has a faint dotted-grid backdrop that fades out from the top-right. The left
          category rail, card icons and one-line descriptions are gone (the
          descriptions live on in data-d so search still matches them). Every
          link from v2.8 is kept. In Solutions, CRM Platform is the last
@@ -379,7 +380,7 @@ html { scroll-padding-top: 92px; }
   padding: 6px 10px;
   font-size: 14px; font-weight: 500; color: #fff; text-decoration: none;
 }
-.c360-tel::before, .c360-mi::before, .c360-col-title::before {
+.c360-tel::before, .c360-mi::before {
   content: ""; position: absolute; z-index: -1;
   border-radius: 50px; filter: blur(10px); pointer-events: none;
   background: linear-gradient(90deg, #5C78FF 0%, #5C78FF 55%, #2FBF55 100%);
@@ -424,7 +425,14 @@ html { scroll-padding-top: 92px; }
 .c360-mega-panel {
   max-height: calc(100vh - 104px); overflow-y: auto;
   padding: 34px 36px 18px;
-  background: #111114; color: #fff;
+  /* Backdrop: a faint dotted grid, strongest in the top-right corner and
+     faded out to plain charcoal toward the bottom-left, so it never sits
+     heavily behind the long lists. Pure CSS, no image. */
+  background:
+    linear-gradient(215deg, rgba(17, 17, 20, 0) 0%, rgba(17, 17, 20, 0.55) 38%, #111114 78%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, rgba(255, 255, 255, 0) 1.300px) 0 0 / 22px 22px,
+    #111114;
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -438,17 +446,14 @@ html { scroll-padding-top: 92px; }
    the same slot, so a column whose widest line is its title has the same empty
    margin as the others. */
 .c360-col-title { padding-right: 38px !important; }
-.c360-col-title::before { right: 26px !important; }
 .c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 251px; }
 .c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title { padding-right: 12px !important; white-space: nowrap; }
-.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title::before { right: 0 !important; }
 .c360-cols-solutions > .c360-col-crm { flex: 0 1 270px; max-width: 270px; min-width: 236px; }
 .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 17px; }
 /* Industries: every column's widest line is its title, so titles stay on one
    line and skip the icon slot; that keeps all five margins equal. */
 .c360-cols-industries > .c360-col { max-width: none; }
 .c360-cols-industries .c360-col-title { padding-right: 12px !important; white-space: nowrap; }
-.c360-cols-industries .c360-col-title::before { right: 0 !important; }
 .c360-cols-industries .c360-mi { white-space: nowrap; }
 /* ...and the hover icon sits just outside the row, in the gap, so it needs no slot. */
 .c360-cols-industries a.c360-mi::after { position: absolute; right: -14px; top: 50%; margin-top: -8px; }
@@ -478,12 +483,10 @@ html { scroll-padding-top: 92px; }
 .c360-qt:hover svg, .c360-qt:focus-visible svg { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 20px rgba(40, 190, 80, 0.7); }
 .c360-col { min-width: 0; }
 .c360-col-title {
-  position: relative; isolation: isolate;
   width: fit-content; margin: 0 0 12px; padding: 2px 12px;
   font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.1px;
   color: #fff; text-transform: none;
 }
-.c360-col-title::before { left: 4px; right: 0; top: 18%; bottom: 18%; filter: blur(13px); opacity: 0.3; background: linear-gradient(90deg, #2FBF55, #5C78FF 60%); }
 .c360-col-list { list-style: none; margin: 0; padding: 0; }
 .c360-col-list li { margin: 0; padding: 0; }
 .c360-mi {
@@ -557,7 +560,6 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
   .c360-cols-resources { gap: 40px; }
   .c360-mi { font-size: 14.5px; padding: 8px 10px; }
   .c360-col-title, .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 16px; padding: 2px 10px; }
-  .c360-col-title::before { display: none; }
   .c360-cols-industries .c360-col-title, .c360-cols-industries .c360-mi { white-space: normal; }
 }
 @media (hover: none) { a.c360-mi::after { opacity: 0.45; } }
