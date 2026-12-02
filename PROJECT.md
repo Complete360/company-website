@@ -135,7 +135,7 @@ Custom Code block.
 
 ```
 ghl-snippets/
-  global/        header.html, footer.html (on every page), 404.html
+  global/        header.html, footer.html (on every page), 404.html, header-v3.html (new dark header)
   home.html
   services/      one file per service page
   industries/    industry pages at /industries/[industry] (plumbing, hvac, roofing, general-contractors, painting, lawn-care, cleaning-services, pool-service, pest-control, real-estate, medicare-agents, health-insurance, mortgage, auto-shops, funeral-homes, restaurants, insurance-agencies, garage-door-repair, locksmiths, water-damage-restoration, appliance-repair, tree-service, junk-removal, movers, handyman, landscaping, electrical done; see the worksheet)
@@ -178,7 +178,7 @@ PROJECT.md       this file
   "X of Y files have code" count.
 - Legal files use CRLF line endings — preserve them.
 
-### Status (2026-11-24): 76 of 93 page files have code
+### Status (2026-11-24): 77 of 94 page files have code
 - **Done:** global header/footer, home, all 16 service pages, website pricing, CRM home,
   legal (3), FAQ, contact, training, video library, link tree, Farmers Insurance.
 - **Live in GHL (Nov 10):** Terms v2.1, Return Policy v2.1, FAQ v2.4 and every policy-aligned service page (see README). Schema still to paste on most pages.
@@ -225,7 +225,8 @@ PROJECT.md       this file
 
 ## 7. Known issues and open decisions
 
-- **Header v3.0 (dark)** is in the repo but not pasted into GHL. After pasting, check on a live page that the
+- **Header v3.0 (dark)** is in the repo as `global/header-v3.html`, next to the current `global/header.html`
+  (v2.8), which is kept unchanged as the fallback. v3.0 is in GHL preview, not live. After pasting, check on a live page that the
   bar stays fixed while scrolling and that no page content sits under it. Its logo is a 3000px image; replace
   it with a small copy for page speed. Footer restyle to match is next.
 - **ChatGPT Ads (new service):** page built (v1.0 draft), prices TBD, no checkout. Decide whether it's covered by the satisfaction guarantee (ToS lists GBP Mgmt + advertising campaigns: PPC, Meta, Geo-Fencing, LDN, LSA); the page makes no guarantee until the ToS says so. Agents (Dakota, Riley, Live Chat) don't know this product yet.
