@@ -1,6 +1,20 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Painting
-     c360-ind-paint-v1.2.html
+     c360-ind-paint-v1.3.html
+     v1.3 (2026-12-02): PageSpeed + accessibility fixes (report 2026-12-02:
+       mobile 82, LCP 4.8 s; desktop 99; Accessibility 95). No content change.
+       1. Photos served at the right size per screen: both <img> tags keep
+          the original GHL file as src and add a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails.
+       2. Reviews widget (script + iframe) loads after the first scroll.
+       3. Heading order: the four plan-column titles were <h4> directly under
+          an <h2> (the "First coat / Second coat" labels between them are
+          decorative). Now <h3>, same look.
+       4. Contrast: "review link" in the example text message; "Before" /
+          "After" labels in the mock post (dark label on the beige half,
+          the blue-grey half one shade darker).
      GHL: Paste into a Custom Code block on the new page at /industries/painting
           (page name "Painting Contractor Marketing"). Meta data: ghl-meta/industries/painting.md.
           Schema: schema/pages/industries/painting.html (batch paste later).
@@ -154,7 +168,7 @@
 .c360-ind-paint-col.c2 .c360-ind-paint-col-swatch{background:var(--paint-c2)}
 .c360-ind-paint-col.c3 .c360-ind-paint-col-swatch{background:var(--paint-c3);color:var(--paint-text)}
 .c360-ind-paint-col.c4 .c360-ind-paint-col-swatch{background:var(--paint-c4);color:var(--paint-text)}
-.c360-ind-paint-col h4{font-size:20px;font-weight:700;line-height:1.3;color:var(--paint-text);padding:28px 28px 10px;align-self:start}
+.c360-ind-paint-col h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--paint-text);padding:28px 28px 10px;align-self:start}
 .c360-ind-paint-col p{font-size:15.5px;color:var(--paint-muted);line-height:1.65;padding:0 28px 22px}
 .c360-ind-paint-col .c360-ind-paint-pills{padding:0 28px 30px;align-self:end}
 .c360-ind-paint-coats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1500px;margin:0 auto 14px}
@@ -223,7 +237,7 @@
 .c360-ind-paint-sms-from strong{display:block;font-size:13.5px;color:var(--paint-text)}
 .c360-ind-paint-sms-in,.c360-ind-paint-sms-out{font-size:13.5px;line-height:1.5;padding:9px 13px;border-radius:16px;margin-bottom:8px;max-width:88%}
 .c360-ind-paint-sms-in{background:#EEF0F4;color:#1C1C1E;border-bottom-left-radius:5px}
-.c360-ind-paint-sms-in u{color:#1A73E8;text-decoration:none}
+.c360-ind-paint-sms-in u{color:#0B57D0;text-decoration:none} /* v1.3: was #1A73E8 (3.9:1); now 5.6:1 */
 .c360-ind-paint-sms-out{background:var(--paint-green);color:#fff;margin-left:auto;margin-bottom:0;border-bottom-right-radius:5px}
 
 /* Mock: Meta ad */
@@ -235,8 +249,8 @@
 .c360-ind-paint-meta-text{padding:0 13px 9px;font-size:13.5px;color:#050505;line-height:1.45}
 .c360-ind-paint-meta-img{display:grid;grid-template-columns:1fr 1fr;height:110px}
 .c360-ind-paint-meta-img span{display:flex;align-items:flex-start;padding:7px 9px;font-size:11.5px;font-weight:700;color:#fff}
-.c360-ind-paint-meta-img span:first-child{background:#B9AE92}
-.c360-ind-paint-meta-img span:last-child{background:#5F7F8E}
+.c360-ind-paint-meta-img span:first-child{background:#B9AE92;color:#2B2618} /* v1.3: dark label on the beige half (white was 2.2:1) */
+.c360-ind-paint-meta-img span:last-child{background:#557383} /* v1.3: a shade darker so the white label passes AA */
 .c360-ind-paint-meta-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;background:#F0F2F5}
 .c360-ind-paint-meta-cta span{font-size:12.5px;color:#050505;font-weight:600}
 .c360-ind-paint-meta-cta em{font-style:normal;font-size:12.5px;font-weight:700;color:#050505;background:#E4E6EB;border-radius:6px;padding:6px 11px}
@@ -324,7 +338,11 @@
     <div class="c360-ind-paint-hero-media">
       <div class="c360-ind-paint-hero-img">
         <!-- IMAGE: paint-hero — painter rolling a fresh color onto an interior living room wall, wide shot, 16:9 (shown wide, 2:1, cropped from the top) -->
-        <img src="https://files.leadconnectorhq.com/file/6b04adf5045a18972af7c479/aaikrsevbkjt-bvjcr-5cw-aaikrsevjlbfcgqt0f2jia-1-1.jpg" data-c360-placeholder="paint-hero" alt="Painter rolling fresh paint onto an interior living room wall" fetchpriority="high">
+        <img src="https://files.leadconnectorhq.com/file/6b04adf5045a18972af7c479/aaikrsevbkjt-bvjcr-5cw-aaikrsevjlbfcgqt0f2jia-1-1.jpg"
+         srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b04adf5045a18972af7c479/aaikrsevbkjt-bvjcr-5cw-aaikrsevjlbfcgqt0f2jia-1-1.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b04adf5045a18972af7c479/aaikrsevbkjt-bvjcr-5cw-aaikrsevjlbfcgqt0f2jia-1-1.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b04adf5045a18972af7c479/aaikrsevbkjt-bvjcr-5cw-aaikrsevjlbfcgqt0f2jia-1-1.jpg 1600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2000/u_https://files.leadconnectorhq.com/file/6b04adf5045a18972af7c479/aaikrsevbkjt-bvjcr-5cw-aaikrsevjlbfcgqt0f2jia-1-1.jpg 2000w"
+         sizes="100vw"
+         onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+         data-c360-placeholder="paint-hero" alt="Painter rolling fresh paint onto an interior living room wall" fetchpriority="high" decoding="async">
         <div class="c360-ind-paint-fallback" aria-hidden="true"><i class="fa-solid fa-paint-roller"></i></div>
       </div>
       <div class="c360-ind-paint-swatches" aria-hidden="true">
@@ -355,7 +373,11 @@
       </div>
       <div class="c360-ind-paint-photo">
         <!-- IMAGE: paint-on-the-job — freshly painted home exterior with a painter packing up, or painter walking a homeowner through the finished room, 4:3 -->
-        <img src="https://files.leadconnectorhq.com/file/6b04adf6045a18972af7c4ae/aaikrs4gooter-euowu4yg-aaikrs4g-rmzni2hkzagvg-1.jpg" data-c360-placeholder="paint-on-the-job" alt="Painter walking a homeowner through her freshly painted living room" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b04adf6045a18972af7c4ae/aaikrs4gooter-euowu4yg-aaikrs4g-rmzni2hkzagvg-1.jpg"
+           srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_600/u_https://files.leadconnectorhq.com/file/6b04adf6045a18972af7c4ae/aaikrs4gooter-euowu4yg-aaikrs4g-rmzni2hkzagvg-1.jpg 600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b04adf6045a18972af7c4ae/aaikrs4gooter-euowu4yg-aaikrs4g-rmzni2hkzagvg-1.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b04adf6045a18972af7c4ae/aaikrs4gooter-euowu4yg-aaikrs4g-rmzni2hkzagvg-1.jpg 1600w"
+           sizes="(max-width: 900px) 92vw, 42vw"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+           data-c360-placeholder="paint-on-the-job" alt="Painter walking a homeowner through her freshly painted living room" loading="lazy" decoding="async">
         <div class="c360-ind-paint-fallback" aria-hidden="true"><i class="fa-solid fa-brush"></i></div>
       </div>
     </div>
@@ -401,25 +423,25 @@
     <div class="c360-ind-paint-palette">
       <div class="c360-ind-paint-col c1">
         <div class="c360-ind-paint-col-swatch"><b>Get found</b><small>First coat</small></div>
-        <h4>Show up first when homeowners search for a painter</h4>
+        <h3>Show up first when homeowners search for a painter</h3>
         <p>Local Services Ads put you at the top of "painters near me" with your rating and the Google Verified badge, and you pay per lead, not per click.</p>
         <div class="c360-ind-paint-pills"><a href="/local-service-ads">Local Service Ads</a></div>
       </div>
       <div class="c360-ind-paint-col c2">
         <div class="c360-ind-paint-col-swatch"><b>Get chosen</b><small>First coat</small></div>
-        <h4>Look like the professional choice</h4>
+        <h3>Look like the professional choice</h3>
         <p>A Google Business Profile full of before-and-after photos and fresh reviews from every customer. Strong reviews also help your Local Services Ads rank.</p>
         <div class="c360-ind-paint-pills"><a href="/gbp-management">Google Business Profile Management</a></div>
       </div>
       <div class="c360-ind-paint-col c3">
         <div class="c360-ind-paint-col-swatch"><b>Get remembered</b><small>Second coat</small></div>
-        <h4>Show off your transformations</h4>
+        <h3>Show off your transformations</h3>
         <p>Before-and-after ads on Facebook and Instagram, shown to homeowners in your area, so they think of you when it's time to paint.</p>
         <div class="c360-ind-paint-pills"><a href="/meta-ads">Meta Ads</a></div>
       </div>
       <div class="c360-ind-paint-col c4">
         <div class="c360-ind-paint-col-swatch"><b>Get bigger jobs</b><small>Second coat</small></div>
-        <h4>Win the whole-house and exterior jobs</h4>
+        <h3>Win the whole-house and exterior jobs</h3>
         <p>Search ads for exterior painting, cabinet refinishing and whole-home repaints, the projects that fill a week instead of a day.</p>
         <div class="c360-ind-paint-pills"><a href="/google-ppc">Google PPC</a></div>
       </div>
@@ -551,10 +573,15 @@
       <li><strong>147</strong><span>Five-star reviews</span></li>
       <li><strong>2018</strong><span>Year founded · Certified Google Partner</span></li>
     </ul>
-    <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-    <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-      src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-      frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndPaintReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
   </div>
 </section>
 
@@ -633,3 +660,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndPaintReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
