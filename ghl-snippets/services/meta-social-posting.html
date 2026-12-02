@@ -1,6 +1,20 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Meta Social Posting (Facebook & Instagram)
-     c360-meta-social-posting-v1.2.html
+     c360-meta-social-posting-v1.4.html
+     v1.4 (2026-11-30): the 11 Facebook / Instagram icons are now inline SVG
+       (same glyphs, same size and colour). They were the only brand icons
+       on the page, and using them made every visitor download
+       fa-brands-400.woff2 (116 KB) on top of the main icon font.
+     v1.3 (2026-11-30): PageSpeed fixes only (mobile report 2026-11-30:
+       Performance 68, Total Blocking Time 740 ms, Accessibility 92).
+       No content or layout change.
+       1. Reviews widget (script + iframe) loads after the visitor's first
+          scroll, when near the screen; space reserved; noscript fallback;
+          iframe titled (Accessibility: frame-title).
+       2. "Facebook" / "Instagram" tags on the post-type cards: text was the
+          brand blue/pink on a pale tint (3.7:1, fails AA). Tag text is now a
+          darker shade of the same hue (blue #0F5FCC 5.2:1, pink #B81D5B
+          5.3:1). Brand colours everywhere else are unchanged.
      v1.2 (2026-11-10): office hours corrected to Mon–Thu 7am–4pm, Fri 7am–1pm MST
        (pricing note + CTA); review count 144+ -> 147 (trust bar, reviews,
        CTA); ads FAQ no longer says Meta Ads is launching later — it links
@@ -397,12 +411,19 @@
 .c360-msp-type-platforms {
   display: flex; gap: 5px; margin-bottom: 12px;
 }
+/* v1.4: Facebook / Instagram marks are inline SVG, so this page no longer
+   downloads the 116 KB brand-icon font. They inherit size and colour from
+   the same rules the icon-font versions used. */
+.c360-msp-bi { display: inline-block; line-height: 1; font-style: normal; vertical-align: -0.125em; }
+.c360-msp-bi svg { display: block; height: 1em; }
+.c360-msp-bi-fb svg { width: 0.625em; }
+.c360-msp-bi-ig svg { width: 0.875em; }
 .c360-msp-type-platform-tag {
   font-family: 'Poppins','Helvetica Neue',sans-serif;
   font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px;
 }
-.c360-msp-type-platform-tag.fb { background: var(--msp-fb-light); color: var(--msp-fb); }
-.c360-msp-type-platform-tag.ig { background: var(--msp-ig-light); color: var(--msp-ig); }
+.c360-msp-type-platform-tag.fb { background: var(--msp-fb-light); color: #0F5FCC; } /* v1.3: AA contrast */
+.c360-msp-type-platform-tag.ig { background: var(--msp-ig-light); color: #B81D5B; } /* v1.3: AA contrast */
 .c360-msp-type-title {
   font-family: 'Poppins','Helvetica Neue',sans-serif;
   font-size: 15px; font-weight: 700; color: var(--msp-text); margin-bottom: 8px;
@@ -726,8 +747,8 @@
       <!-- LEFT COPY -->
       <div>
         <div class="c360-msp-hero-badge">
-          <i class="fa-brands fa-facebook-f"></i>&nbsp;
-          <i class="fa-brands fa-instagram"></i>
+          <i class="c360-msp-bi c360-msp-bi-fb" aria-hidden="true"><svg viewBox="0 0 320 512" fill="currentColor" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V9.9C283.3 6.3 251.9 0 210.9 0C127 0 80 47.4 80 145.7v55.8H14v97.8H80z"/></svg></i>&nbsp;
+          <i class="c360-msp-bi c360-msp-bi-ig" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></i>
           &nbsp;Facebook &amp; Instagram Management
         </div>
         <h1>
@@ -747,8 +768,8 @@
           </a>
         </div>
         <div class="c360-msp-hero-micro">
-          <div class="c360-msp-micro-item"><i class="fa-brands fa-facebook-f"></i> Facebook Covered</div>
-          <div class="c360-msp-micro-item"><i class="fa-brands fa-instagram"></i> Instagram Covered</div>
+          <div class="c360-msp-micro-item"><i class="c360-msp-bi c360-msp-bi-fb" aria-hidden="true"><svg viewBox="0 0 320 512" fill="currentColor" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V9.9C283.3 6.3 251.9 0 210.9 0C127 0 80 47.4 80 145.7v55.8H14v97.8H80z"/></svg></i> Facebook Covered</div>
+          <div class="c360-msp-micro-item"><i class="c360-msp-bi c360-msp-bi-ig" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></i> Instagram Covered</div>
           <div class="c360-msp-micro-item"><i class="fa-solid fa-calendar-check"></i> Weekly Posts, Done For You</div>
         </div>
       </div>
@@ -760,7 +781,7 @@
           <!-- Facebook preview -->
           <div class="c360-msp-platform-card">
             <div class="c360-msp-platform-card-header">
-              <div class="c360-msp-platform-icon fb"><i class="fa-brands fa-facebook-f"></i></div>
+              <div class="c360-msp-platform-icon fb"><i class="c360-msp-bi c360-msp-bi-fb" aria-hidden="true"><svg viewBox="0 0 320 512" fill="currentColor" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V9.9C283.3 6.3 251.9 0 210.9 0C127 0 80 47.4 80 145.7v55.8H14v97.8H80z"/></svg></i></div>
               <div>
                 <div class="c360-msp-platform-label">Facebook
                   <span>Posted today · Your Business Page</span>
@@ -782,7 +803,7 @@
           <!-- Instagram preview -->
           <div class="c360-msp-platform-card">
             <div class="c360-msp-platform-card-header">
-              <div class="c360-msp-platform-icon ig"><i class="fa-brands fa-instagram"></i></div>
+              <div class="c360-msp-platform-icon ig"><i class="c360-msp-bi c360-msp-bi-ig" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></i></div>
               <div>
                 <div class="c360-msp-platform-label">Instagram
                   <span>2 hours ago · @yourbusiness</span>
@@ -831,7 +852,7 @@
   <div class="c360-msp-container">
     <div class="c360-msp-trust-bar-inner">
       <div class="c360-msp-trust-pill">
-        <div class="c360-msp-trust-ico blue"><i class="fa-brands fa-facebook-f"></i></div>
+        <div class="c360-msp-trust-ico blue"><i class="c360-msp-bi c360-msp-bi-fb" aria-hidden="true"><svg viewBox="0 0 320 512" fill="currentColor" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V9.9C283.3 6.3 251.9 0 210.9 0C127 0 80 47.4 80 145.7v55.8H14v97.8H80z"/></svg></i></div>
         <div class="c360-msp-trust-text">
           <strong>Facebook &amp; Instagram</strong>
           <span>Both platforms, one team</span>
@@ -962,7 +983,7 @@
       <!-- Facebook panel -->
       <div class="c360-msp-platform-panel">
         <div class="c360-msp-platform-panel-head fb">
-          <div class="c360-msp-platform-icon-lg fb"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="c360-msp-platform-icon-lg fb"><i class="c360-msp-bi c360-msp-bi-fb" aria-hidden="true"><svg viewBox="0 0 320 512" fill="currentColor" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V9.9C283.3 6.3 251.9 0 210.9 0C127 0 80 47.4 80 145.7v55.8H14v97.8H80z"/></svg></i></div>
           <div>
             <div class="c360-msp-platform-name">Facebook</div>
             <div class="c360-msp-platform-tagline">Reach your local community &amp; build trust</div>
@@ -982,7 +1003,7 @@
       <!-- Instagram panel -->
       <div class="c360-msp-platform-panel">
         <div class="c360-msp-platform-panel-head ig">
-          <div class="c360-msp-platform-icon-lg ig"><i class="fa-brands fa-instagram"></i></div>
+          <div class="c360-msp-platform-icon-lg ig"><i class="c360-msp-bi c360-msp-bi-ig" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></i></div>
           <div>
             <div class="c360-msp-platform-name">Instagram</div>
             <div class="c360-msp-platform-tagline">Visual-first content that stops the scroll</div>
@@ -1238,13 +1259,15 @@
       <h2>Trusted by local businesses</h2>
       <p>147 Google reviews from business owners who let us handle their marketing.</p>
     </div>
-    <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-    <iframe
-      class='lc_reviews_widget'
-      src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u'
-      frameborder='0' scrolling='no'
-      style='min-width:100%;width:100%;display:block;'>
-    </iframe>
+    <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360MspReviewsSlot" style="min-height:560px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -1270,8 +1293,8 @@
         </a>
       </div>
       <div class="c360-msp-cta-trust">
-        <span><i class="fa-brands fa-facebook-f"></i> Facebook Covered</span>
-        <span><i class="fa-brands fa-instagram"></i> Instagram Covered</span>
+        <span><i class="c360-msp-bi c360-msp-bi-fb" aria-hidden="true"><svg viewBox="0 0 320 512" fill="currentColor" focusable="false"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V9.9C283.3 6.3 251.9 0 210.9 0C127 0 80 47.4 80 145.7v55.8H14v97.8H80z"/></svg></i> Facebook Covered</span>
+        <span><i class="c360-msp-bi c360-msp-bi-ig" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></i> Instagram Covered</span>
         <span><i class="fa-solid fa-calendar-check"></i> Weekly Posts Done For You</span>
         <span><i class="fa-solid fa-star"></i> 147 Five-Star Reviews</span>
       </div>
@@ -1361,3 +1384,37 @@
     </div>
   </div>
 </section>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360MspReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
