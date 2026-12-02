@@ -1,6 +1,14 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Water Damage Restoration
-     c360-ind-water-v1.2.html
+     c360-ind-water-v1.3.html
+     v1.3 (2026-12-02): PageSpeed fixes only (report 2026-12-02: mobile 85,
+       LCP 4.1 s; desktop 98). No content or design change.
+       1. Photos served at the right size per screen: both <img> tags keep
+          the original GHL file as src and add a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails. (Hero original: 166 KB at 1254 x 941.)
+       2. Reviews widget (script + iframe) loads after the first scroll.
      v1.2 (2026-11-24): photos added. water-hero (drying setup, square) and
        water-on-the-job (moisture meter, CTA strip) now point to the GHL Media
        images (generated in ChatGPT); placeholders filled.
@@ -298,7 +306,11 @@
   </div>
   <div class="c360-ind-water-img c360-ind-water-hero-photo">
     <!-- IMAGE: water-hero — restoration tech in a navy work shirt setting up air movers and a dehumidifier in a home with wet flooring, 16:9 (shown tall, bleeding off the right edge; keep the tech in the center) -->
-    <img src="https://files.leadconnectorhq.com/file/6b05a920b38c8e55940b244a/water-damage-restoration-professional-at-work.jpg" data-c360-placeholder="water-hero" alt="Water damage restoration technician setting up drying equipment in a flooded home" fetchpriority="high">
+    <img src="https://files.leadconnectorhq.com/file/6b05a920b38c8e55940b244a/water-damage-restoration-professional-at-work.jpg"
+         srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b05a920b38c8e55940b244a/water-damage-restoration-professional-at-work.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b05a920b38c8e55940b244a/water-damage-restoration-professional-at-work.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1254/u_https://files.leadconnectorhq.com/file/6b05a920b38c8e55940b244a/water-damage-restoration-professional-at-work.jpg 1254w"
+         sizes="(max-width: 900px) 133vw, 75vw"
+         onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+         data-c360-placeholder="water-hero" alt="Water damage restoration technician setting up drying equipment in a flooded home" width="1254" height="941" fetchpriority="high" decoding="async">
     <div class="c360-ind-water-fallback" aria-hidden="true"><i class="fa-solid fa-house-flood-water"></i></div>
   </div>
 </section>
@@ -531,10 +543,15 @@
       </div>
     </div>
     <div class="c360-ind-water-revwidget">
-      <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-      <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-        src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-        frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndWaterReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -550,7 +567,11 @@
     </div>
     <div class="c360-ind-water-img">
       <!-- IMAGE: water-on-the-job — restoration tech checking a wall with a moisture meter while talking with a relieved homeowner, 4:3 (shown as a wide strip; keep both people in the middle band) -->
-      <img src="https://files.leadconnectorhq.com/file/6b05a9312c68ebcf46dc7a0c/friendly-home-inspection-consultation.jpg" data-c360-placeholder="water-on-the-job" alt="Restoration technician checking a wall with a moisture meter while talking with a homeowner" loading="lazy">
+      <img src="https://files.leadconnectorhq.com/file/6b05a9312c68ebcf46dc7a0c/friendly-home-inspection-consultation.jpg"
+           srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b05a9312c68ebcf46dc7a0c/friendly-home-inspection-consultation.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b05a9312c68ebcf46dc7a0c/friendly-home-inspection-consultation.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1254/u_https://files.leadconnectorhq.com/file/6b05a9312c68ebcf46dc7a0c/friendly-home-inspection-consultation.jpg 1254w"
+           sizes="(max-width: 1360px) 96vw, 1312px"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+           data-c360-placeholder="water-on-the-job" alt="Restoration technician checking a wall with a moisture meter while talking with a homeowner" loading="lazy" decoding="async">
       <div class="c360-ind-water-fallback" aria-hidden="true"><i class="fa-solid fa-fan"></i></div>
     </div>
   </div>
@@ -641,5 +662,39 @@
     });
   }
   show(tabs[0],false);
+})();
+</script>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndWaterReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
 })();
 </script>
