@@ -349,7 +349,7 @@ html { scroll-padding-top: 92px; }
   box-shadow: 0 0 1px 1px rgba(190, 205, 255, 0.22), -8px 2px 20px -2px rgba(40, 190, 80, 0.42), 8px -2px 22px -2px rgba(95, 120, 255, 0.55);
 }
 .c360-nav-items {
-  display: flex; gap: 2px; flex: 1; justify-content: center;
+  display: flex; gap: 12px; flex: 1; justify-content: center;
   list-style: none; margin: 0; padding: 0;
 }
 .c360-nav-item {
@@ -404,6 +404,7 @@ html { scroll-padding-top: 92px; }
 @media (max-width: 1430px) { .c360-tel { display: none; } }
 @media (max-width: 1320px) {
   .c360-nav-wrapper { gap: 16px; }
+  .c360-nav-items { gap: 4px; }
   .c360-nav-item { font-size: 15px; padding: 10px; }
   .c360-nav-link { padding: 10px; }
   .c360-cta-group { gap: 10px; }
@@ -2195,7 +2196,8 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
   background: none; color: #fff; cursor: pointer;
 }
 .c360s-mtrigger:hover { background: rgba(255, 255, 255, 0.08); }
-@media (max-width: 1560px) { .c360s-trigger-label { display: none; } }
+/* The bar is capped at 1440px, so there is never room for the word "Search" next to the icon. */
+.c360s-trigger-label { display: none; }
 @media (max-width: 1180px) {
   .c360s-mtrigger { display: inline-flex; }
   .c360s-legend { display: none; }
