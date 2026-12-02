@@ -14,7 +14,8 @@
          column per category, white titles, one row per link. The left
          category rail, card icons and one-line descriptions are gone (the
          descriptions live on in data-d so search still matches them). Every
-         link from v2.8 is kept. In Solutions, the CRM Platform column has a
+         link from v2.8 is kept. In Solutions, CRM Platform is the last
+         column (after AI Agents; mobile too) and has a
          Capture / Nurture / Close flipper: three pills, one stage's links
          shown at a time (hover, focus or click a pill). Pricing rows keep their price
          line. "Soon" items stay, dimmed, with the Soon badge.
@@ -431,7 +432,7 @@ html { scroll-padding-top: 92px; }
 .c360-cols-solutions { display: flex; justify-content: space-between; gap: 20px; }
 .c360-cols-solutions > .c360-col { flex: 0 0 auto; }
 .c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 290px; }
-.c360-cols-solutions > .c360-col:nth-child(4) { flex: 0 1 270px; min-width: 236px; }
+.c360-cols-solutions > .c360-col-crm { flex: 0 1 270px; min-width: 236px; }
 .c360-cols-resources { grid-template-columns: repeat(2, minmax(0, 300px)); }
 .c360-col { min-width: 0; }
 .c360-col-title {
@@ -1161,7 +1162,19 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
               <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Portfolio <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
             </ul>
           </div>
-          <div class="c360-col" data-hint="Capture · Nurture · Close" data-ico="3">
+          <div class="c360-col" data-hint="5 agents · voice, chat &amp; workflow" data-ico="4">
+            <h3 class="c360-col-title">AI Agents <span class="c360-badge c360-badge-new">New</span></h3>
+            <a class="c360-ai-btn" href="/ai-agents" data-d="See all five agents, hear a live demo, and compare plans">AI Employee<svg class="c360-bolt" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="c360bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#3FD468"/></linearGradient></defs><path d="M13.5 1.5L4 13.5h6.5L9.5 22.5 20 10h-6.800z" fill="url(#c360bg1)"/></svg></a>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/ai-agents#voice-agent" data-d="24/7 inbound call handling"><span class="c360-mi-t">Voice Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#chat-agent" data-d="Website &amp; SMS lead qualification"><span class="c360-mi-t">Chat Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#booking-agent" data-d="Automated appointment scheduling"><span class="c360-mi-t">Booking Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#reviews-agent" data-d="Automatic review requests &amp; replies"><span class="c360-mi-t">Reviews Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#custom-agents" data-d="Built to your workflow"><span class="c360-mi-t">Custom Agents</span></a></li>
+            </ul>
+            <a class="c360-col-more" href="/ai-agents#pricing">View Pricing →</a>
+          </div>
+          <div class="c360-col c360-col-crm" data-hint="Capture · Nurture · Close" data-ico="3">
             <h3 class="c360-col-title">CRM Platform</h3>
             <ul class="c360-col-list">
               <li><a class="c360-mi" href="/crm-home"><span class="c360-mi-t">CRM Platform Overview</span></a></li>
@@ -1191,18 +1204,6 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
               <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-99aPORIMTz"><span class="c360-mi-t">Reporting &amp; Analytics</span></a></li>
             </ul>
             <a class="c360-col-more" href="{{ custom_values.sub_domain_url }}/pricing">View Pricing →</a>
-          </div>
-          <div class="c360-col" data-hint="5 agents · voice, chat &amp; workflow" data-ico="4">
-            <h3 class="c360-col-title">AI Agents <span class="c360-badge c360-badge-new">New</span></h3>
-            <a class="c360-ai-btn" href="/ai-agents" data-d="See all five agents, hear a live demo, and compare plans">AI Employee<svg class="c360-bolt" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="c360bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#3FD468"/></linearGradient></defs><path d="M13.5 1.5L4 13.5h6.5L9.5 22.5 20 10h-6.800z" fill="url(#c360bg1)"/></svg></a>
-            <ul class="c360-col-list">
-              <li><a class="c360-mi" href="/ai-agents#voice-agent" data-d="24/7 inbound call handling"><span class="c360-mi-t">Voice Agent</span></a></li>
-              <li><a class="c360-mi" href="/ai-agents#chat-agent" data-d="Website &amp; SMS lead qualification"><span class="c360-mi-t">Chat Agent</span></a></li>
-              <li><a class="c360-mi" href="/ai-agents#booking-agent" data-d="Automated appointment scheduling"><span class="c360-mi-t">Booking Agent</span></a></li>
-              <li><a class="c360-mi" href="/ai-agents#reviews-agent" data-d="Automatic review requests &amp; replies"><span class="c360-mi-t">Reviews Agent</span></a></li>
-              <li><a class="c360-mi" href="/ai-agents#custom-agents" data-d="Built to your workflow"><span class="c360-mi-t">Custom Agents</span></a></li>
-            </ul>
-            <a class="c360-col-more" href="/ai-agents#pricing">View Pricing →</a>
           </div>
         </div>
         <div class="c360-mega-foot"><span>Not sure which service fits?</span><a href="/schedule-demo">Schedule a Call →</a></div>
@@ -1455,6 +1456,20 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
         <!-- *** CRM Platform: overview link added at top *** -->
         <div class="c360-mobile-cat">
           <button class="c360-mobile-cat-trigger" type="button">
+            AI Agents <span class="c360-badge c360-badge-new" style="margin-left:6px;">New</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/ai-agents" class="c360-ai-btn">AI Employee<svg class="c360-bolt" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="c360bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#3FD468"/></linearGradient></defs><path d="M13.5 1.5L4 13.5h6.5L9.5 22.5 20 10h-6.800z" fill="url(#c360bg2)"/></svg></a></li>
+            <li><a href="/ai-agents#voice-agent"><i class="fa-solid fa-phone-volume"></i>Voice Agent</a></li>
+            <li><a href="/ai-agents#chat-agent"><i class="fa-solid fa-comments"></i>Chat Agent</a></li>
+            <li><a href="/ai-agents#booking-agent"><i class="fa-solid fa-calendar-check"></i>Booking Agent</a></li>
+            <li><a href="/ai-agents#reviews-agent"><i class="fa-solid fa-star"></i>Reviews Agent</a></li>
+            <li><a href="/ai-agents#custom-agents"><i class="fa-solid fa-wand-magic-sparkles"></i>Custom Agents</a></li>
+          </ul>
+        </div>
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
             CRM Platform
             <i class="fa-solid fa-chevron-right"></i>
           </button>
@@ -1514,20 +1529,6 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
           </div>
         </div>
 
-        <div class="c360-mobile-cat">
-          <button class="c360-mobile-cat-trigger" type="button">
-            AI Agents <span class="c360-badge c360-badge-new" style="margin-left:6px;">New</span>
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-          <ul class="c360-mobile-cat-items">
-            <li><a href="/ai-agents" class="c360-ai-btn">AI Employee<svg class="c360-bolt" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="c360bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#3FD468"/></linearGradient></defs><path d="M13.5 1.5L4 13.5h6.5L9.5 22.5 20 10h-6.800z" fill="url(#c360bg2)"/></svg></a></li>
-            <li><a href="/ai-agents#voice-agent"><i class="fa-solid fa-phone-volume"></i>Voice Agent</a></li>
-            <li><a href="/ai-agents#chat-agent"><i class="fa-solid fa-comments"></i>Chat Agent</a></li>
-            <li><a href="/ai-agents#booking-agent"><i class="fa-solid fa-calendar-check"></i>Booking Agent</a></li>
-            <li><a href="/ai-agents#reviews-agent"><i class="fa-solid fa-star"></i>Reviews Agent</a></li>
-            <li><a href="/ai-agents#custom-agents"><i class="fa-solid fa-wand-magic-sparkles"></i>Custom Agents</a></li>
-          </ul>
-        </div>
 
       </div>
     </div>
