@@ -26,8 +26,9 @@
        - "Google PPC" spelled out as "Google Pay-Per-Click" in the menus
          (desktop + mobile). Searching "ppc" still finds it.
        - "New" badge removed from Reputation Management (desktop; mobile had none).
-       - Mobile app links added under Resources > Company (desktop + mobile),
-         same store links as the footer.
+       - Resources menu: Contact Us, CRM Login and the two mobile app links
+         (same store links as the footer) are four "Quick Links" tiles on
+         the right. Mobile lists the app links under Company.
        - Desktop/mobile switch moved from 991/992px to 1180/1181px. Mobile bar
          gains a Get Started button. Mobile panel restyled dark by re-pointing
          the colour tokens inside it.
@@ -427,22 +428,53 @@ html { scroll-padding-top: 92px; }
   border-radius: 16px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
-.c360-mega-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px; align-items: start; }
-.c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 17px; }
-/* Solutions: columns sized to their content and spread evenly, so short
-   columns (Web Presence) don't leave a wide empty gap before the next one. */
-.c360-cols-solutions { display: flex; justify-content: space-between; gap: 20px; }
-.c360-cols-solutions > .c360-col { flex: 0 0 auto; }
+/* Columns are sized to their content and spread evenly (space-between), so the
+   visible gap between one column's text and the next is the same all the way
+   across. Equal-width grid columns left wide hollow gaps after short columns. */
+.c360-mega-cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.c360-mega-cols > .c360-col { flex: 0 1 auto; max-width: 252px; }
 /* Every link row keeps a 26px slot on its right for the hover icon. Titles get
-   the same slot, so a column whose widest line is its title ends up with the
-   same empty margin as the others and the gaps between columns look equal. */
-.c360-cols-solutions .c360-col-title { padding-right: 38px; }
-.c360-cols-solutions .c360-col-title::before { right: 26px; }
-.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title { padding-right: 12px; white-space: nowrap; }
-.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title::before { right: 0; }
-.c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 251px; }   /* just wide enough for its two-line names; wider leaves a hollow gap */
-.c360-cols-solutions > .c360-col-crm { flex: 0 1 270px; min-width: 236px; }
-.c360-cols-resources { grid-template-columns: repeat(2, minmax(0, 300px)); }
+   the same slot, so a column whose widest line is its title has the same empty
+   margin as the others. */
+.c360-col-title { padding-right: 38px !important; }
+.c360-col-title::before { right: 26px !important; }
+.c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 251px; }
+.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title { padding-right: 12px !important; white-space: nowrap; }
+.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title::before { right: 0 !important; }
+.c360-cols-solutions > .c360-col-crm { flex: 0 1 270px; max-width: 270px; min-width: 236px; }
+.c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 17px; }
+/* Industries: every column's widest line is its title, so titles stay on one
+   line and skip the icon slot; that keeps all five margins equal. */
+.c360-cols-industries > .c360-col { max-width: none; }
+.c360-cols-industries .c360-col-title { padding-right: 12px !important; white-space: nowrap; }
+.c360-cols-industries .c360-col-title::before { right: 0 !important; }
+.c360-cols-industries .c360-mi { white-space: nowrap; }
+/* ...and the hover icon sits just outside the row, in the gap, so it needs no slot. */
+.c360-cols-industries a.c360-mi::after { position: absolute; right: -14px; top: 50%; margin-top: -8px; }
+/* Resources: two short lists on the left, four quick-link tiles on the right */
+.c360-cols-resources { justify-content: flex-start; gap: 72px; }
+.c360-cols-resources > .c360-col-tiles { flex: 1 1 auto; max-width: 600px; margin-left: auto; }
+.c360-qt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.c360-qt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 16px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font-size: 15px; font-weight: 600; line-height: 1.35; color: #fff; text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.25s ease;
+}
+.c360-qt svg {
+  box-sizing: content-box; width: 24px; height: 24px; padding: 9px; margin-bottom: 8px;
+  border-radius: 12px; background: linear-gradient(145deg, #1C9A38, #0E5E1D); color: #fff;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 16px -6px rgba(40, 190, 80, 0.55);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.c360-qt svg .c360-qd { fill: rgba(255, 255, 255, 0.26); }
+.c360-qt:hover, .c360-qt:focus-visible {
+  background: rgba(255, 255, 255, 0.08); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(190, 205, 255, 0.25), -6px 2px 18px -4px rgba(40, 190, 80, 0.4), 6px -2px 20px -4px rgba(95, 120, 255, 0.5);
+}
+.c360-qt:hover svg, .c360-qt:focus-visible svg { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 20px rgba(40, 190, 80, 0.7); }
 .c360-col { min-width: 0; }
 .c360-col-title {
   position: relative; isolation: isolate;
@@ -520,10 +552,12 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
 @media (max-width: 1320px) {
   .c360-mega-inner { padding-left: 24px !important; padding-right: 24px !important; }
   .c360-mega-panel { padding: 28px 22px 14px; }
-  .c360-mega-cols { gap: 22px 14px; }
+  .c360-mega-cols { gap: 14px; }
+  .c360-cols-resources { gap: 40px; }
   .c360-mi { font-size: 14.5px; padding: 8px 10px; }
   .c360-col-title, .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 16px; padding: 2px 10px; }
   .c360-col-title::before { display: none; }
+  .c360-cols-industries .c360-col-title, .c360-cols-industries .c360-mi { white-space: normal; }
 }
 @media (hover: none) { a.c360-mi::after { opacity: 0.45; } }
 
@@ -1358,15 +1392,20 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
           <div class="c360-col" data-hint="Contact &amp; support" data-ico="10">
             <h3 class="c360-col-title">Company</h3>
             <ul class="c360-col-list">
-              <li><a class="c360-mi" href="/contact-us" data-d="Get in touch with our team"><span class="c360-mi-t">Contact Us</span></a></li>
-              <li><a class="c360-mi" href="https://app.complete360.org" data-d="Access your Complete360 dashboard"><span class="c360-mi-t">CRM Login</span></a></li>
               <li><a class="c360-mi" href="https://portal.cmpusa.org/" target="_blank" rel="noopener" data-d="Geo ads, analytics &amp; approvals"><span class="c360-mi-t">Geo Portal Login</span></a></li>
               <li><a class="c360-mi" href="https://complete360.org/payments" target="_blank" rel="noopener" data-d="Pay your invoice securely online"><span class="c360-mi-t">Payments</span></a></li>
-              <li><a class="c360-mi" href="https://apps.apple.com/us/app/lead-connector/id1564302502" target="_blank" rel="noopener" data-d="Manage on the go"><span class="c360-mi-t">Mobile App for iPhone</span></a></li>
-              <li><a class="c360-mi" href="https://play.google.com/store/apps/details?id=com.LeadConnector&hl=en_US&gl=US" target="_blank" rel="noopener" data-d="Manage on the go"><span class="c360-mi-t">Mobile App for Android</span></a></li>
               <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">About Us <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
               <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Careers <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
             </ul>
+          </div>
+          <div class="c360-col c360-col-tiles" data-hint="Contact, login, mobile app" data-ico="2">
+            <h3 class="c360-col-title">Quick Links</h3>
+            <div class="c360-qt-grid">
+              <a class="c360-qt" href="/contact-us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14v-2a7.500 7.500 0 0 1 15 0v2"/><rect class="c360-qd" x="3" y="13" width="4" height="6" rx="1.500"/><rect class="c360-qd" x="17" y="13" width="4" height="6" rx="1.500"/><path d="M19 19c0 1.500-1.500 2.500-4 2.500h-2"/></svg><span class="c360-mi-t">Contact Us<span class="c360-mi-p">Get in touch with our team</span></span></a>
+              <a class="c360-qt" href="https://app.complete360.org"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="c360-qd" d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5z"/><path d="M3 12h11M10 8l4 4-4 4"/></svg><span class="c360-mi-t">CRM Login<span class="c360-mi-p">Access your Complete360 dashboard</span></span></a>
+              <a class="c360-qt" href="https://apps.apple.com/us/app/lead-connector/id1564302502" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="c360-qd" x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/></svg><span class="c360-mi-t">Mobile App for iPhone<span class="c360-mi-p">Manage on the go · App Store</span></span></a>
+              <a class="c360-qt" href="https://play.google.com/store/apps/details?id=com.LeadConnector&hl=en_US&gl=US" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="c360-qd" x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/></svg><span class="c360-mi-t">Mobile App for Android<span class="c360-mi-p">Manage on the go · Google Play</span></span></a>
+            </div>
           </div>
         </div>
         <div class="c360-mega-foot"><span>Questions before you sign up?</span><a href="/schedule-demo">Schedule a Call →</a></div>
