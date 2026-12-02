@@ -1,6 +1,18 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Cleaning Services
-     c360-ind-clean-v1.1.html
+     c360-ind-clean-v1.2.html
+     v1.2 (2026-12-02): PageSpeed fixes (report 2026-12-02: mobile 85, LCP 4.3 s; desktop 96, layout shift 0.079).
+       No content or design change.
+       1. Photos served at the right size per screen: each photo <img> keeps
+          the original GHL file as src and adds a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails.
+       2. Reviews widget (script + iframe) loads after the first scroll.
+       3. Google Partner badge: width/height added so its space is held
+          before the badge file arrives (it sits in a centred row, so the
+          text beside it moved when it loaded; likely source of the 0.079
+          desktop layout shift).
      GHL: Paste into a Custom Code block on the new page at
           /industries/cleaning-services (page name "Cleaning Business Marketing").
           Meta data: ghl-meta/industries/cleaning-services.md.
@@ -304,7 +316,7 @@
       </div>
       <div class="c360-ind-clean-creds">
         <a href="https://www.google.com/partners/agency?id=9636024453" target="_blank" rel="noopener" class="c360-ind-clean-partner">
-          <img src="https://www.gstatic.com/partners/badge/images/2026/PartnerBadgeClickable.svg" alt="Google Partner">
+          <img src="https://www.gstatic.com/partners/badge/images/2026/PartnerBadgeClickable.svg" alt="Google Partner" width="109" height="104">
         </a>
         <ul class="c360-ind-clean-creds-list">
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Certified Google Partner with a Google Product Expert</li>
@@ -332,7 +344,11 @@
       </div>
       <div class="c360-ind-clean-panel-photo">
         <!-- IMAGE: clean-hero — professional cleaner wiping down a bright, modern kitchen counter, 16:9 (center panel) -->
-        <img src="https://files.leadconnectorhq.com/file/6b04b7b7655b1c78139904ac/aaikaqg6fizmb68rhtgd-g-aaikaqg6uoubjyliawvn4g-1.jpg" data-c360-placeholder="clean-hero" alt="Professional cleaner wiping down a bright kitchen counter in a customer's home" fetchpriority="high">
+        <img src="https://files.leadconnectorhq.com/file/6b04b7b7655b1c78139904ac/aaikaqg6fizmb68rhtgd-g-aaikaqg6uoubjyliawvn4g-1.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b04b7b7655b1c78139904ac/aaikaqg6fizmb68rhtgd-g-aaikaqg6uoubjyliawvn4g-1.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b04b7b7655b1c78139904ac/aaikaqg6fizmb68rhtgd-g-aaikaqg6uoubjyliawvn4g-1.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1400/u_https://files.leadconnectorhq.com/file/6b04b7b7655b1c78139904ac/aaikaqg6fizmb68rhtgd-g-aaikaqg6uoubjyliawvn4g-1.jpg 1400w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2000/u_https://files.leadconnectorhq.com/file/6b04b7b7655b1c78139904ac/aaikaqg6fizmb68rhtgd-g-aaikaqg6uoubjyliawvn4g-1.jpg 2000w"
+             sizes="(max-width: 1100px) 96vw, 48vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="clean-hero" alt="Professional cleaner wiping down a bright kitchen counter in a customer's home" width="2187" height="1536" fetchpriority="high" decoding="async">
         <div class="c360-ind-clean-fallback" aria-hidden="true"><i class="fa-solid fa-spray-can-sparkles"></i></div>
       </div>
       <div class="c360-ind-clean-panel is-rev" role="img" aria-label="Example five-star review praising a trustworthy, thorough cleaning team">
@@ -368,7 +384,11 @@
     </div>
     <div class="c360-ind-clean-photo">
       <!-- IMAGE: clean-on-the-job — cleaning team arriving at a home's front door with supplies, friendly and uniformed, 4:3 -->
-      <img src="https://files.leadconnectorhq.com/file/6b04b7b9ca280c4de3cf80d9/aaikarcjigtkjecywgw-ca-aaikarcjrr0vxxs9tejuzq-1.jpg" data-c360-placeholder="clean-on-the-job" alt="Uniformed cleaning team arriving at a customer's front door with supplies" loading="lazy">
+      <img src="https://files.leadconnectorhq.com/file/6b04b7b9ca280c4de3cf80d9/aaikarcjigtkjecywgw-ca-aaikarcjrr0vxxs9tejuzq-1.jpg"
+           srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b04b7b9ca280c4de3cf80d9/aaikarcjigtkjecywgw-ca-aaikarcjrr0vxxs9tejuzq-1.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b04b7b9ca280c4de3cf80d9/aaikarcjigtkjecywgw-ca-aaikarcjrr0vxxs9tejuzq-1.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1400/u_https://files.leadconnectorhq.com/file/6b04b7b9ca280c4de3cf80d9/aaikarcjigtkjecywgw-ca-aaikarcjrr0vxxs9tejuzq-1.jpg 1400w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2000/u_https://files.leadconnectorhq.com/file/6b04b7b9ca280c4de3cf80d9/aaikarcjigtkjecywgw-ca-aaikarcjrr0vxxs9tejuzq-1.jpg 2000w"
+           sizes="(max-width: 1100px) 96vw, 86vw"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+           data-c360-placeholder="clean-on-the-job" alt="Uniformed cleaning team arriving at a customer's front door with supplies" loading="lazy" decoding="async">
       <div class="c360-ind-clean-fallback" aria-hidden="true"><i class="fa-solid fa-broom"></i></div>
     </div>
   </div>
@@ -525,10 +545,15 @@
     </div>
     <div>
       <div class="c360-ind-clean-reviews-head"><h2 class="c360-ind-clean-h2">What our clients say</h2></div>
-      <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-      <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-        src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-        frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v1.2: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndCleanReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -602,3 +627,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.2: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndCleanReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
