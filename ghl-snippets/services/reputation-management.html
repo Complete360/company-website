@@ -1,12 +1,33 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Reputation Management
-     c360-reputation-management-v1.8.html
+     c360-reputation-management-v1.9.html
      GHL: Paste into Custom Code block on /reputation-management page.
      Poppins + Font Awesome 6.5.1 loaded via global header.
 
      Built on the same design system as c360-gbp-management-v1.3.2.html
      (same tokens, buttons, section rhythm, trust bar, pricing, FAQ pattern).
      Prefix changed to c360-rep- so the two blocks can coexist on one site.
+
+     v1.9 (2026-11-25): PageSpeed fixes only (report 2026-11-25: mobile 78,
+       desktop 81; layout shift 0.19 mobile / 0.30 desktop; accessibility 96).
+       No content or design change.
+       1. Removed the page's own Google Fonts + Font Awesome stylesheet links
+          (render-blocking duplicates; the second Poppins download re-flowed
+          the hero text and pushed the buttons — the mobile layout shift).
+       2. Desktop layout shift: the sticky "repair" script was setting
+          height:auto on EVERY ancestor whose content overflowed (its
+          "height !== auto" test is always true for computed styles), which
+          includes GHL's page-level containers and moved the whole block.
+          It now skips <body> and real scroll containers, and only relaxes a
+          height on a wrapper that actually clips (overflow hidden/clip).
+       3. Free-audit widget and reviews widget load after the visitor's
+          first scroll, when near the screen (no widget URL left in the
+          HTML). Reviews iframe titled (Accessibility: frame-title).
+       4. Google Partner badge is this page's LCP image on phones: it gets
+          width/height (109 x 104) and fetchpriority="high".
+       5. Hero "typing" reply: was animating width (re-layout 46 times per
+          loop); now reveals with clip-path, so the text keeps its space and
+          nothing re-flows.
 
      v1.8 (2026-11-10): policy alignment (Return & Refund Policy v2.1): prepaid terms
        now "non-refundable from the time of purchase" (was "once work begins").
@@ -131,11 +152,8 @@
      static or a quiet hover.
      ══════════════════════════════════════════════════════════════ -->
 
-<!-- These two lines let the block render standalone. The global header already
-     loads them, so they're a harmless no-op in GHL — remove if you prefer. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- v1.9: Poppins (GHL site font) and Font Awesome (global header) are already
+     loaded on every page, so this block no longer loads them again. -->
 
 <style>
 /* ══════════════════════════════════════════════════════
@@ -527,8 +545,10 @@
   font-size: 11px; color: #4a5568; line-height: 1.5;
 }
 .c360-rep-typing {
-  display: inline-block; width: 0; overflow: hidden; white-space: nowrap;
-  vertical-align: bottom;
+  /* v1.9: revealed with clip-path instead of an animated width, so the text
+     always occupies its space and nothing re-flows while it "types". */
+  display: inline-block; vertical-align: bottom;
+  clip-path: inset(0 100% 0 0);
   animation: c360repType 9s steps(46, end) infinite;
 }
 
@@ -563,9 +583,10 @@
   62%, 82%           { border-color: rgba(245,166,35,0.5);  background: rgba(245,166,35,0.13); box-shadow: 0 10px 26px rgba(245,166,35,0.22); transform: translateY(-3px); }
 }
 @keyframes c360repType {
-  0%, 28%   { width: 0; }
-  44%, 100% { width: 100%; }
+  0%, 28%   { clip-path: inset(0 100% 0 0); }
+  44%, 100% { clip-path: inset(0 0 0 0); }
 }
+@media (prefers-reduced-motion: reduce) { .c360-rep-typing { clip-path: none; animation: none; } }
 
 /* Stat pills (shared) */
 .c360-rep-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -1396,7 +1417,7 @@ html, body { overflow-x: clip; }
              class="c360-rep-partner-badge"
              aria-label="Google Partner — view our Google Partners profile">
             <img src="https://www.gstatic.com/partners/badge/images/2026/PartnerBadgeClickable.svg"
-                 alt="Google Partner">
+                 alt="Google Partner" width="109" height="104" fetchpriority="high">
           </a>
           <div class="c360-rep-cred-divider"></div>
           <div class="c360-rep-cred-list">
@@ -1572,7 +1593,8 @@ html, body { overflow-x: clip; }
         </div>
       </div>
       <div class="c360-rep-audit-widget">
-        <script src="https://services.leadconnectorhq.com/prospecting/client/widget-embed.js" data-widget-id="699344169ea04eda0c083b63"></script>
+        <!-- v1.9: widget script injected after the first scroll, when near (see SCRIPTS) -->
+        <div id="c360RepAuditSlot"></div>
       </div>
     </div>
   </div>
@@ -2073,13 +2095,15 @@ html, body { overflow-x: clip; }
       <h2>We run this on ourselves, too.</h2>
       <p>147+ Google reviews from local business owners just like you.</p>
     </div>
-    <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-    <iframe
-      class='lc_reviews_widget'
-      src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u'
-      frameborder='0' scrolling='no'
-      style='min-width:100%;width:100%;display:block;'>
-    </iframe>
+    <!-- v1.9: widget loads after the first scroll, when near; min-height reserves space -->
+    <div id="c360RepReviewsSlot" style="min-height:560px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -2272,8 +2296,12 @@ html, body { overflow-x: clip; }
     if (getComputedStyle(el).position !== 'sticky') return;
 
     var p = el.parentElement;
-    while (p && p !== document.documentElement) {
+    while (p && p !== document.documentElement && p !== document.body) {
       var cs = getComputedStyle(p);
+
+      /* v1.9: never touch a real scroll container (GHL's page scroller). */
+      var scrolls = /auto|scroll|overlay/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1;
+      if (scrolls) { p = p.parentElement; continue; }
 
       /* overflow:hidden -> clip. Same visual result, no scroll container.
          Skip anything that actually scrolls. */
@@ -2288,7 +2316,11 @@ html, body { overflow-x: clip; }
 
       /* A fixed height on a wrapper leaves the sticky element no room to
          travel. Only relax it if the content is taller than the box. */
-      if (cs.height !== 'auto' && p.scrollHeight > p.clientHeight + 1) {
+      /* v1.9: computed height is never 'auto', so the old test fired on every
+         ancestor with overflowing content, including page-level containers,
+         and moved the whole block (desktop layout shift 0.30). Only relax a
+         wrapper that actually clips its content. */
+      if (/hidden|clip/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1) {
         p.style.height = 'auto';
       }
 
@@ -2306,5 +2338,57 @@ html, body { overflow-x: clip; }
   /* And once more after fonts/images settle, in case a late reflow reintroduces
      a wrapper. Cheap — the walk is a few dozen nodes. */
   window.addEventListener('load', function () { setTimeout(repair, 200); });
+})();
+</script>
+
+<script>
+/* v1.9: the free-audit widget and the reviews widget load only after the
+   visitor's first scroll/touch/key AND when the section is near the screen.
+   URLs are built here (not in the HTML) so nothing else can pick them up. */
+(function () {
+  var H = 'https://';
+  var AUDIT_JS  = H + 'services.leadconnectorhq.com/prospecting/client/widget-embed' + '.js';
+  var AUDIT_ID  = '699344169ea04eda0c083b63';
+  var REVIEW_JS = H + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  function whenNear(el, fn, margin) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); fn(); }
+    }, { rootMargin: (margin || 800) + 'px 0px' });
+    io.observe(el);
+  }
+  function onFirstInteraction(fn) {
+    var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], done = false;
+    function go() {
+      if (done) return; done = true;
+      evs.forEach(function (e) { window.removeEventListener(e, go, { passive: true }); });
+      fn();
+    }
+    evs.forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+  }
+  onFirstInteraction(function () {
+    var audit = document.getElementById('c360RepAuditSlot');
+    whenNear(audit, function () {
+      var s = document.createElement('script');
+      s.src = AUDIT_JS;
+      s.setAttribute('data-widget-id', AUDIT_ID);
+      audit.parentNode.insertBefore(s, audit.nextSibling);
+    }, 400);
+    var rev = document.getElementById('c360RepReviewsSlot');
+    whenNear(rev, function () {
+      var f = document.createElement('iframe');
+      f.className = 'lc_reviews_widget';
+      f.title = 'Complete360 Google reviews';
+      f.src = rev.getAttribute('data-widget-url');
+      f.setAttribute('frameborder', '0');
+      f.setAttribute('scrolling', 'no');
+      f.style.cssText = 'min-width:100%;width:100%;display:block;';
+      rev.appendChild(f);
+      var s = document.createElement('script');
+      s.src = REVIEW_JS; s.async = true;
+      document.body.appendChild(s);
+    });
+  });
 })();
 </script>

@@ -64,7 +64,7 @@ anything still to do on a page (🔁 = needs rebuild).
 | `services/meta-ads.html` | Meta Ads | ✅ Code in repo | v2.3 live in GHL (Nov 10) — schema still to paste |
 | `services/google-social-posting.html` | Google Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
 | `services/meta-social-posting.html` | Meta Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
-| `services/reputation-management.html` | Reputation Management | ✅ Code in repo | v1.8 live in GHL (Nov 10) — schema still to paste |
+| `services/reputation-management.html` | Reputation Management | ✅ Code in repo | **v1.9: 🔁 paste into GHL** — PageSpeed: duplicate font/icon stylesheets removed (mobile layout shift), sticky repair script no longer resizes page-level containers (desktop layout shift), audit + reviews widgets load after first scroll (iframe titled), badge sized + prioritized, typing reveal without re-layout. v1.8 live Nov 10 — schema still to paste |
 | `services/procard.html` | Pro Card | ✅ Code in repo | Up to date |
 | `services/websites-home.html` | Website Home | ✅ Code in repo | Up to date |
 | `services/ai-employee.html` | AI Employee Website | ✅ Code in repo | v1.14 live in GHL (Nov 10) — schema still to paste |
