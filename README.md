@@ -70,7 +70,7 @@ anything still to do on a page (🔁 = needs rebuild).
 | `services/ai-employee.html` | AI Employee Website | ✅ Code in repo | v1.14 live in GHL (Nov 10) — schema still to paste |
 | `services/local-display-network.html` | Local Display Network | ✅ Code in repo | Up to date |
 | `services/dispensary.html` | Dispensary | ✅ Code in repo | **🔁 paste into GHL** — 1440px width standard (2026-11-23). Up to date |
-| `services/seo-services.html` | SEO Services (new page — create in GHL) | ✅ Code in repo | v1.4 live in GHL; not in nav yet; checkout page created, snippets to build |
+| `services/seo-services.html` | SEO Services (new page — create in GHL) | ✅ Code in repo | **v1.5: 🔁 paste into GHL** — PageSpeed: reviews widget (script + iframe) loads after first scroll. v1.4 live in GHL; checkout page created, snippets to build |
 | `services/chatgpt-ads.html` | ChatGPT Ads Management (new page at /chatgpt-ads — create in GHL) | ✅ Code in repo | **v1.0 draft for Jared's review.** Prices not set: pricing section is a placeholder (strategy-call CTA); no checkout yet. Not in header/footer yet. Meta: `ghl-meta/services/chatgpt-ads.md`; schema generated. |
 | `services/payments.html` | Payments | ✅ Code in repo | v1.1 live in GHL (Nov 10) — schema still to paste |
 
