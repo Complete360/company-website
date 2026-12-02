@@ -1,6 +1,16 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Appliance Repair
-     c360-ind-appl-v1.1.html
+     c360-ind-appl-v1.2.html
+     v1.2 (2026-12-02): PageSpeed fixes (report 2026-12-02: mobile 84, LCP 4.5 s; desktop 97; Accessibility 96).
+       No content or design change.
+       1. Photos served at the right size per screen: each photo <img> keeps
+          the original GHL file as src and adds a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails.
+       2. Reviews widget (script + iframe) loads after the first scroll.
+       3. Contrast: the "Also available" label under the plan scale was
+          light steel on white (2.9:1). Now #5E6A85 (5.4:1).
      GHL: Paste into a Custom Code block on the new page at /industries/appliance-repair
           (page name "Appliance Repair Marketing"). Meta data: ghl-meta/industries/appliance-repair.md.
           Schema: schema/pages/industries/appliance-repair.html (batch paste later).
@@ -149,7 +159,7 @@
 .c360-ind-appl-scale-bar span:nth-child(3){background:var(--appl-steel)}
 .c360-ind-appl-scale-labels{display:grid;grid-template-columns:2fr 2fr 1.4fr;font-size:13px;font-weight:700;margin-top:6px}
 .c360-ind-appl-scale-labels span:nth-child(1){color:var(--appl-green)}
-.c360-ind-appl-scale-labels span:nth-child(3){color:var(--appl-steel-dark)}
+.c360-ind-appl-scale-labels span:nth-child(3){color:#5E6A85} /* v1.2: was --appl-steel-dark (2.9:1 on white) */
 .c360-ind-appl-gsec{border-top:8px solid var(--appl-navy);margin-top:18px;padding-top:10px}
 .c360-ind-appl-gsec h4{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:800;padding-bottom:6px;border-bottom:3px solid var(--appl-navy)}
 .c360-ind-appl-gsec h4 span{font-size:13px;font-weight:600;color:var(--appl-muted)}
@@ -280,7 +290,11 @@
     </nav>
     <div class="c360-ind-appl-img c360-ind-appl-band">
       <!-- IMAGE: appl-hero — appliance repair tech in a navy work shirt kneeling at an open dishwasher in a bright home kitchen, tools laid out, 16:9 (shown as a wide band; the headline card covers the bottom third, so keep the tech in the upper middle) -->
-      <img src="https://files.leadconnectorhq.com/file/6b05ab69474b606832511135/professional-dishwasher-repair-inspection.jpg" data-c360-placeholder="appl-hero" alt="Appliance repair technician fixing a dishwasher in a home kitchen" fetchpriority="high">
+      <img src="https://files.leadconnectorhq.com/file/6b05ab69474b606832511135/professional-dishwasher-repair-inspection.jpg"
+           srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b05ab69474b606832511135/professional-dishwasher-repair-inspection.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1100/u_https://files.leadconnectorhq.com/file/6b05ab69474b606832511135/professional-dishwasher-repair-inspection.jpg 1100w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1400/u_https://files.leadconnectorhq.com/file/6b05ab69474b606832511135/professional-dishwasher-repair-inspection.jpg 1400w"
+           sizes="(max-width: 700px) 150vw, 100vw"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+           data-c360-placeholder="appl-hero" alt="Appliance repair technician fixing a dishwasher in a home kitchen" fetchpriority="high" decoding="async">
       <div class="c360-ind-appl-fallback" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></div>
     </div>
     <div class="c360-ind-appl-card">
@@ -491,10 +505,15 @@
       <li><strong>147</strong><span>five-star reviews</span></li>
       <li><strong>2018</strong><span>in business since</span></li>
     </ul>
-    <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-    <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-      src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-      frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+    <!-- v1.2: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360IndApplReviewsSlot" style="min-height:420px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -504,7 +523,11 @@
     <div class="c360-ind-appl-cta">
       <div class="c360-ind-appl-img">
         <!-- IMAGE: appl-on-the-job — appliance tech explaining a washer repair to a smiling homeowner in a laundry room, 4:3 -->
-        <img src="https://files.leadconnectorhq.com/file/6b05ab8a2c68ebcf46dcc52b/friendly-washer-repair-lesson.jpg" data-c360-placeholder="appl-on-the-job" alt="Appliance repair technician explaining a washer repair to a homeowner" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b05ab8a2c68ebcf46dcc52b/friendly-washer-repair-lesson.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_600/u_https://files.leadconnectorhq.com/file/6b05ab8a2c68ebcf46dcc52b/friendly-washer-repair-lesson.jpg 600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_900/u_https://files.leadconnectorhq.com/file/6b05ab8a2c68ebcf46dcc52b/friendly-washer-repair-lesson.jpg 900w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1300/u_https://files.leadconnectorhq.com/file/6b05ab8a2c68ebcf46dcc52b/friendly-washer-repair-lesson.jpg 1300w"
+             sizes="(max-width: 900px) 92vw, 45vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="appl-on-the-job" alt="Appliance repair technician explaining a washer repair to a homeowner" loading="lazy" decoding="async">
         <div class="c360-ind-appl-fallback" aria-hidden="true"><i class="fa-solid fa-plug"></i></div>
       </div>
       <div class="c360-ind-appl-cta-main">
@@ -589,3 +612,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.2: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndApplReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
