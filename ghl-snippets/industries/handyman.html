@@ -1,6 +1,14 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Handyman
-     c360-ind-handy-v1.1.html
+     c360-ind-handy-v1.2.html
+     v1.2 (2026-12-02): PageSpeed fixes (report 2026-12-02: mobile 84, LCP 4.5 s; desktop 98).
+       No content or design change.
+       1. Photos served at the right size per screen: each photo <img> keeps
+          the original GHL file as src and adds a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails.
+       2. Reviews widget (script + iframe) loads after the first scroll.
      GHL: Paste into a Custom Code block on the new page at /industries/handyman
           (page name "Handyman Marketing"). Meta data: ghl-meta/industries/handyman.md.
           Schema: schema/pages/industries/handyman.html (batch paste later).
@@ -296,7 +304,11 @@
       <div class="c360-ind-handy-square-left c360-ind-handy-ticks-y" aria-hidden="true"></div>
       <div class="c360-ind-handy-img">
         <!-- IMAGE: handy-hero — handyman in a navy work shirt mounting a shelf on a living room wall with a level, homeowner's tidy home, 16:9 (shown 4:3; keep the handyman centered) -->
-        <img src="https://files.leadconnectorhq.com/file/6b05e90a2c68ebcf46e628ee/handyman-checking-a-floating-shelf.jpg" data-c360-placeholder="handy-hero" alt="Handyman mounting a shelf with a level in a homeowner's living room" fetchpriority="high">
+        <img src="https://files.leadconnectorhq.com/file/6b05e90a2c68ebcf46e628ee/handyman-checking-a-floating-shelf.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b05e90a2c68ebcf46e628ee/handyman-checking-a-floating-shelf.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b05e90a2c68ebcf46e628ee/handyman-checking-a-floating-shelf.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1368/u_https://files.leadconnectorhq.com/file/6b05e90a2c68ebcf46e628ee/handyman-checking-a-floating-shelf.jpg 1368w"
+             sizes="(max-width: 1000px) 92vw, 46vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="handy-hero" alt="Handyman mounting a shelf with a level in a homeowner's living room" width="1368" height="1024" fetchpriority="high" decoding="async">
         <div class="c360-ind-handy-fallback" aria-hidden="true"><i class="fa-solid fa-hammer"></i></div>
       </div>
     </div>
@@ -321,7 +333,11 @@
       </div>
       <div class="c360-ind-handy-img c360-ind-handy-padphoto">
         <!-- IMAGE: handy-on-the-job — handyman fixing a kitchen cabinet door while a smiling homeowner looks on, 4:3 -->
-        <img src="https://files.leadconnectorhq.com/file/6b05e932306ac23751e03115/friendly-kitchen-cabinet-repair.jpg" data-c360-placeholder="handy-on-the-job" alt="Handyman repairing a kitchen cabinet door while the homeowner watches" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b05e932306ac23751e03115/friendly-kitchen-cabinet-repair.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b05e932306ac23751e03115/friendly-kitchen-cabinet-repair.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b05e932306ac23751e03115/friendly-kitchen-cabinet-repair.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1254/u_https://files.leadconnectorhq.com/file/6b05e932306ac23751e03115/friendly-kitchen-cabinet-repair.jpg 1254w"
+             sizes="(max-width: 1200px) 100vw, 80vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="handy-on-the-job" alt="Handyman repairing a kitchen cabinet door while the homeowner watches" width="1254" height="706" loading="lazy" decoding="async">
         <div class="c360-ind-handy-fallback" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></div>
       </div>
     </div>
@@ -483,10 +499,15 @@
         <div><strong>2018</strong><span>in business since</span></div>
       </div>
     </div>
-    <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-    <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-      src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-      frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+    <!-- v1.2: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360IndHandyReviewsSlot" style="min-height:420px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -565,3 +586,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.2: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndHandyReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
