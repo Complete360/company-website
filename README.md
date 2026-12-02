@@ -62,7 +62,7 @@ anything still to do on a page (🔁 = needs rebuild).
 | `services/geo-fencing.html` | Geo Fencing | ✅ Code in repo | **🔁 paste into GHL** — 1440px width standard (2026-11-23). v1.1 live in GHL (Nov 10) — schema still to paste |
 | `services/google-ads.html` | Google Ads | ✅ Code in repo | v2.6 live in GHL (Nov 10) — schema still to paste |
 | `services/meta-ads.html` | Meta Ads | ✅ Code in repo | v2.3 live in GHL (Nov 10) — schema still to paste |
-| `services/google-social-posting.html` | Google Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
+| `services/google-social-posting.html` | Google Social Posting | ✅ Code in repo | **v1.3: 🔁 paste into GHL** — PageSpeed: reviews widget loads after first scroll (iframe titled), Google icons inline SVG (no brand icon font). v1.2 live Nov 10 — schema still to paste |
 | `services/meta-social-posting.html` | Meta Social Posting | ✅ Code in repo | **v1.4: 🔁 paste into GHL** — brand icons inline SVG (page no longer downloads the 116 KB fa-brands font). v1.3: reviews widget loads after first scroll (iframe titled), Facebook/Instagram tag text passes AA contrast. v1.2 live Nov 10 — schema still to paste |
 | `services/reputation-management.html` | Reputation Management | ✅ Code in repo | **v1.9: 🔁 paste into GHL** — PageSpeed: duplicate font/icon stylesheets removed (mobile layout shift), sticky repair script no longer resizes page-level containers (desktop layout shift), audit + reviews widgets load after first scroll (iframe titled), badge sized + prioritized, typing reveal without re-layout. v1.8 live Nov 10 — schema still to paste |
 | `services/procard.html` | Pro Card | ✅ Code in repo | Up to date |
