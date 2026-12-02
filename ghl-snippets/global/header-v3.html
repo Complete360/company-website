@@ -1,0 +1,2603 @@
+<!-- ============================================================
+     COMPLETE360 MEGA MENU — v3.0  (dark header)
+     v3.0 (2026-12-02): DARK HEADER (Jared). Full restyle of the bar, the four
+       mega menus, the mobile header and menu, and the search palette.
+       - Bar: charcoal #18181C, white-text logo image, white nav labels with
+         chevrons, sales line (866) 527-6205 with a soft glow (shown above
+         1430px), outlined Login pill, green Get Started pill. Logo, nav and
+         menu items get a backlit hover glow in faded brand green and blue.
+       - FIXED TO THE TOP: .c360-header and .c360-mobile-header are now
+         position:fixed (sticky did not survive the builder's wrapper), with a
+         .c360-hdr-spacer div reserving the height and html scroll-padding-top
+         so anchor links are not hidden under the bar.
+       - Mega menus rebuilt as plain columns on a dark rounded panel: one
+         column per category, plain white titles, one row per link. The panel
+         has a faint dotted-grid backdrop that fades out from the top-right. The left
+         category rail, card icons and one-line descriptions are gone (the
+         descriptions live on in data-d so search still matches them). Every
+         link from v2.8 is kept. In Solutions, CRM Platform is the last
+         column (after AI Agents; mobile too) and has a
+         Capture / Nurture / Close flipper: three pills, one stage's links
+         shown at a time (hover, focus or click a pill). Pricing rows keep their price
+         line. "Soon" items stay, dimmed, with the Soon badge.
+       - AI Agents column opens with an "AI Employee" button (bolt icon) to
+         /ai-agents, replacing the "AI Agents Overview" banner. Mobile too.
+       - "Social Posting — Meta/Google" renamed "Meta Social Posting" and
+         "Google Social Posting" (desktop + mobile).
+       - "Google PPC" spelled out as "Google Pay-Per-Click" in the menus
+         (desktop + mobile). Searching "ppc" still finds it.
+       - "New" badge removed from Reputation Management (desktop; mobile had none).
+       - Resources menu: Contact Us, CRM Login and the two mobile app links
+         (same store links as the footer) are four "Quick Links" tiles on
+         the right. Mobile lists the app links under Company.
+       - Desktop/mobile switch moved from 991/992px to 1180/1181px. Mobile bar
+         gains a Get Started button. Mobile panel restyled dark by re-pointing
+         the colour tokens inside it.
+       - Search (c360s) v2.0: dark palette; opening it shows tabs (Solutions,
+         Industries, Pricing, Resources) with a tile per category, a tile
+         opens that category's links, typing searches as before (Pricing is
+         still left out of typed results). Reads the new column markup.
+       - Old bar/mega CSS (v2.8) removed; modal, site-wide width and motion
+         rules untouched.
+     v2.8 (2026-11-24): Medicare Agents now links to /industries/medicare-agents
+       (desktop card + mobile row; Jared). SWAP WHEN LIVE notes removed.
+     v2.7 (2026-11-24): (1) Electrical now links to /industries/electrical
+       (desktop card + mobile row; page published in the repo as v1.1).
+       (2) Keyboard access for the four top-bar menu openers (Solutions,
+       Industries, Pricing, Resources): each is focusable, announced as a
+       button with aria-expanded, opens with Enter or Space, and Escape
+       closes the menu and returns focus. Mouse and touch behave as before.
+     v2.6 (2026-11-24): INDUSTRIES MENU LIVE. Every industry card is now a
+       link to /industries/[slug] (desktop + mobile); "Soon" badges, dashed
+       cards and "Industry pages launching soon" tags removed. Groups and
+       order match the industries hub. Added: Garage Door Repair, Locksmiths,
+       Water Damage Restoration, Handyman (Contractors); Landscaping &
+       Hardscaping, Tree Service, Junk Removal, Movers, Appliance Repair (Home
+       Services); Insurance Agencies (P&C) (Professional). "General
+       Contractor" -> "General Contractors", icons match the hub. Electrical
+       (no page yet) and Medicare Agents (held for legal review) link to
+       /schedule-demo — search "SWAP WHEN LIVE". Each pane gets an "All
+       industries →" link to /industries; mobile gets an "All Industries"
+       row. Contractors CTA "Don't wait for your industry page" -> links to
+       /industries. Industry panes use a 3-column card grid (2 under 1180px).
+       Category hints updated. Search palette picks the new links up on its own.
+     v2.5 (2026-11-23): 1440px WIDTH SITE-WIDE (Jared). The width rule now
+       lists every page's main container (industry, service, home, pricing,
+       company, legal, CRM), not just industry pages. Header bar and mega menu
+       move from 1320/32 to 1440/64 so the logo lines up with page content.
+       Legal paragraphs keep a 78ch reading width. Checkouts not included yet
+       (separate pass with the GHL order-form section). Farmers Insurance,
+       Dispensary and Geo-Fencing use a generic .container class, so they
+       carry the standard in their own code instead.
+     v2.4 (2026-11-23): SITE-WIDE MOTION. Two things every page gets from the
+       header so no page has to be re-pasted: (1) smooth in-page scrolling
+       for anchor links (html{scroll-behavior:smooth}); (2) any <details>
+       FAQ item eases open and closed instead of snapping. The FAQ script is
+       delegated on document, so it covers details added later and runs
+       even though the header loads before the page body. It only touches a
+       <details> whose <summary> is followed by exactly one element (the
+       answer), and sets window.c360Motion=true so page snippets with their
+       own version (the industries hub) stand down. Both honour
+       prefers-reduced-motion. Service pages' checkbox/JS FAQs are untouched.
+     v2.3 (2026-11-22): SITE-WIDE PAGE WIDTH. One rule at the top of the
+       first <style> block sets every industry page's container to the
+       1440px standard Jared chose, with 64px side margins (40px under
+       1100px, 24px under 640px). It lists each page's container class
+       (c360-ind-*-wrap, c360-indhub-wrap) explicitly, covering the 25
+       industry pages and the hub without re-pasting them. HVAC, Lawn Care,
+       Water Damage and Landscaping also carry the standard in their own
+       code, because they have sections outside that container. The industry snippets
+       still say 1680px/24px in the repo until the sweep updates them;
+       until then this rule is what the live site shows. Service pages
+       (~1160px) are not touched.
+     v2.2.1 (2026-11-11): mobile "All AI Agents" icon fa-grid-2 (a Font
+       Awesome PRO icon, blank with the free kit) -> fa-robot, matching the
+       desktop AI Agents overview banner.
+     Paste at top of GHL global header code.
+
+     v2.2 (2026-11-11) — CONTENT ONLY.
+     - SEO Services added to Get Found Organically, desktop and mobile, in
+       Solutions (-> /seo-services) and Pricing (-> /seo-services#c360-seo-pricing,
+       the page's real pricing section id). Placed after Local SEO Booster.
+       Solutions count 7 -> 8. Pricing rail hint unchanged (From $199/mo).
+     - AI Agents prices $299/$499 -> $399/$599 per month (matches /ai-agents
+       and the GHL products), desktop + mobile; Pricing rail hint From $399/mo.
+     - AI menu CTA "Flat monthly pricing — no per-minute fees" -> "Unlimited AI
+       usage — no per-minute AI fees" (phone line & carrier usage are billed
+       separately, so "no per-minute fees" on its own is banned copy).
+     - Still open, NOT changed: Paid Lead Generation rail hint "From $499/mo"
+       (see the v2.0 content-bug note below).
+
+     v2.1 — CONTENT ONLY. Reputation Management added to Get Found
+     Organically in the Solutions and Pricing menus, desktop and mobile.
+     Solutions count 6 -> 7. Pricing rail hint $399/mo -> $199/mo (Reputation
+     is now the cheapest organic service). Pricing cards deep-link to
+     #c360-rep-pricing — that is the real section id on that page, not the
+     #pricing convention the other cards use. Search palette needs no edit;
+     it indexes the Solutions menu at runtime.
+
+     v2.0 CHANGELOG — PERFORMANCE ONLY. No content, no links, no copy, no
+     layout changed. Every menu item, price and URL is byte-identical to
+     v1.9.3. If anything LOOKS different, it is a bug — revert and tell me.
+     ─────────────────────────────────────────────────────────────
+     1. MODAL FORM IFRAME NO LONGER LOADS ON PAGE LOAD. The Get Started
+        modal is display:none, but a display:none iframe still downloads its
+        src in every browser — so the entire GHL form app was being fetched
+        on EVERY page view of the whole site. src -> data-src, injected on
+        first modal open. Single biggest win in this file.
+     2. form_embed.js was a parser-blocking <script src> with no defer. It
+        exists only to size that iframe, so it now loads with it.
+     3. FONT AWESOME IS NO LONGER RENDER-BLOCKING. Desktop header bar has 0
+        icons; mobile bar had 1. Those (plus close + search) are now inline
+        SVG, FA loads async, fa-solid woff2 is preloaded. See the block note.
+     4. Closed mega menus + closed mobile panel get content-visibility:hidden.
+        visibility:hidden and translateX() both skip PAINT but still pay full
+        LAYOUT — 4 card grids and 138 mobile links, on every page load.
+     5. ~165 individual event listeners -> 3 delegated handlers.
+     6. Search index builds on first palette open, not at page load.
+     7. body:has(.c360-header) removed (redundant + invalidation cost).
+     8. Fixed the END comment, which still said v1.9.2.
+
+     ⚠️ VERSION NOTE: v1.9.3's own header comment described the social-posting
+     flip, but this file ALSO already contains everything §7 of the brand doc
+     attributes to "Header v1.9.4" (Google PPC + Meta Ads live in Paid Lead
+     Generation, blue icons, #pricing hints). The file was effectively 1.9.4
+     wearing a 1.9.3 label. Calling it v2.0 stops the drift.
+
+     ⚠️ CONTENT BUG SPOTTED, NOT FIXED (needs your call — it is not a perf
+     change so I left it alone): the Pricing menu's left rail says Paid Lead
+     Generation "From $499/mo". $499 is the one-time SETUP fee; the monthly
+     is $399. Every card inside that pane correctly says From $399/mo. Per
+     brand doc §8 you also still need to decide $399 anchor vs $279 annual.
+     All styles/scripts prefixed with c360- to avoid collisions.
+
+     Changes from v1.9.2:
+     - SOCIAL POSTING IS LIVE (Meta + Google). Both cards in the "Get Found
+       Organically" pane flipped Soon -> live links, desktop AND mobile:
+         Meta   -> https://complete360.org/meta-social-posting
+         Google -> https://complete360.org/google-social-posting
+       Desktop: .c360-coming-soon <div> -> <a> (that class sets
+       pointer-events:none, so it had to be dropped, not just re-styled).
+       Icons switched c360-icon-grey -> c360-icon-green to match sibling
+       organic cards. Soon badges removed.
+       Mobile: .c360-mobile-disabled <span> -> <a href>.
+     - "Get Found Organically" count unchanged (still 6 — both cards were
+       already counted while marked Soon).
+
+     Changes from v1.9.1:
+     - Geo-Fencing moved from "Paid Lead Generation" -> "Get Found Organically"
+       in BOTH the Solutions and Pricing menus, desktop AND mobile. Per Jared:
+       treat geo as pure advertising / brand visibility, not a tracked paid
+       lead-gen channel. (Categorization call, not a technical fix.)
+     - Solutions category counts updated to match: Get Found Organically 5 -> 6,
+       Paid Lead Generation 4 -> 3.
+     - Geo card icon switched to c360-icon-green in its new panes to match the
+       organic panes (was c360-icon-blue).
+     - Pricing category hints unchanged: geo has no listed "from" price, so
+       "From $399/mo" (organic) and "From $499/mo" (paid) still hold.
+
+     Changes from v1.9:
+     - FIX: the v1.9 Home link sat too high. It used a bare <li> while its
+       siblings are .c360-nav-item (which supplies the 8px vertical padding);
+       flex stretch then pinned the label to the top. Home now carries
+       .c360-nav-item, and the mega-menu JS is scoped to
+       .c360-nav-item[data-menu] so it still skips it.
+     - AI Agents pane: overview banner added -> /ai-agents. Every card in that
+       pane was a #anchor deep link, so there was no way to reach the page top.
+       Mirrors the CRM Platform Overview banner.
+
+     Changes from v1.8:
+     - Home link added to desktop nav and mobile panel. Note the logo already
+       links to "/" (standard convention) — this is mainly for mobile, where
+       every panel item is an accordion and nothing navigated home.
+     - Uses .c360-nav-link, NOT .c360-nav-item. The latter is bound to the
+       mega-menu JS and would try to open a data-menu panel that doesn't exist.
+     - On the homepage only, add aria-current="page" to the Home link to get
+       the green active underline:
+         <a href="/" class="c360-nav-link" aria-current="page">Home</a>
+
+     Changes from v1.7:
+     - AI AGENTS IS LIVE. Category badge Soon -> New. The four .c360-coming-soon
+       cards (pointer-events:none, so they could never link anywhere) replaced
+       with five real links. "Launching soon" tag removed.
+     - REVIEWS AGENT card added — the page always had this section but the menu
+       never listed it, so the menu advertised 4 agents while the page had 5.
+     - Deep links use the page anchors:
+         /ai-agents#voice-agent  #chat-agent  #booking-agent
+         /ai-agents#reviews-agent  #custom-agents  #pricing
+       ** SLUG ASSUMED /ai-agents — confirm, then find-replace if different.
+     - Pricing menu: AI Agents category added ($299/mo Voice, $499/mo
+       Assistant, both + $2,000 setup). CTA -> /ai-checkout.
+     - Mobile menu mirrors all of the above.
+     - Pairs with Footer v1.2 (AI Agents link + official Google Partner badge).
+
+     Changes from v1.6:
+     - "Website Design" category renamed to "Web Presence" (Solutions + Pricing)
+     - ProCard — Digital Business Card added to Web Presence (active, /procard)
+     - Website Pricing card removed from Solutions > Web Presence pane
+       (pricing belongs in the Pricing menu, not Solutions)
+     - Web Presence pricing pane now includes ProCard Basic ($299) + Premium ($399)
+     - CRM Platform pane: Platform Overview banner card added above 3-column grid
+       linking to /crm-home
+     - Mobile menu updated to match all of the above
+     - Footer: add ProCard to Marketing Services column (see footer note at bottom)
+     ============================================================ -->
+
+<!-- ============================================================
+     Font Awesome 6 Free — v2.0 PERF: no longer render-blocking.
+     Audit of this header: the DESKTOP header bar contains ZERO icons (logo,
+     nav labels, Login and Get Started are all text). The MOBILE bar contains
+     exactly one (the hamburger). Every other icon here — ~198 of them — sits
+     inside a mega menu, the mobile panel or the modal, i.e. behind a hover or
+     a tap. So a ~100KB stylesheet plus a webfont was blocking first paint for
+     one hamburger.
+     Fix, in three parts:
+       1. The hamburger, the close X and the two search triggers are now
+          inline SVG (see markup) — the header is fully usable with zero FA.
+       2. The stylesheet loads async via preload/onload, with a <noscript>
+          fallback so it still works without JS.
+       3. fa-solid-900.woff2 is preloaded so menu icons are ready the moment
+          someone hovers, instead of starting to download after the CSS parses.
+     fa-brands and fa-regular are NOT used by this header (0 elements each),
+     so they are deliberately not preloaded — the footer pulls fa-brands.
+     NEXT STEP worth doing: this header uses 70 unique icons out of ~2,000.
+     A subset kit would cut the font from ~150KB to a few KB.
+     ============================================================ -->
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2">
+<link rel="preload" as="style"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</noscript>
+
+<style>
+/* ---- Site-wide motion (v2.4): smooth anchor scrolling ---- */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+details.c360-anim > summary + *{overflow:hidden}
+/* ---- Site-wide page width (v2.3): industry pages + hub at 1440px ----
+   Overrides each page's own .c360-ind-*-wrap{max-width:1680px;padding:0 24px}.
+   "body :is(...)" outranks each page's single-class rule wherever it sits.
+   Lists the 26 container classes explicitly (a pattern selector would also
+   catch inner elements like c360-ind-auto-menu-wrap). Add a new page's
+   -wrap class here when it ships at 1680, or build it at 1440/64 instead.
+   Remove once every industry snippet has been re-pasted at 1440/64. */
+body :is(.c360-ind-appl-wrap,.c360-ind-auto-wrap,.c360-ind-clean-wrap,.c360-ind-fun-wrap,.c360-ind-gc-wrap,.c360-ind-gdr-wrap,.c360-ind-handy-wrap,.c360-ind-health-wrap,.c360-ind-hvac-wrap,.c360-ind-junk-wrap,.c360-ind-lawn-wrap,.c360-ind-lock-wrap,.c360-ind-medi-wrap,.c360-ind-mort-wrap,.c360-ind-move-wrap,.c360-ind-paint-wrap,.c360-ind-pc-wrap,.c360-ind-pest-wrap,.c360-ind-plumb-wrap,.c360-ind-pool-wrap,.c360-ind-re-wrap,.c360-ind-rest-wrap,.c360-ind-roof-wrap,.c360-ind-tree-wrap,.c360-ind-water-wrap,.c360-indhub-wrap,.c360-hp-container,.c360-cu-container,.c360-faq-container-wide,.c360t-inner,.c360vl-inner,.c360vl-bar-inner,.c360crm-wrap,.c360-tos-container,.c360-pp-container,.c360-rp-container,.c360p-wrap,.c360ai-inner,.c360-gbp-container,.c360ga-inner,.c360ga-hero-inner,.c360-gsp-container,.c360-ls-wrap,.c360-lsb-container,.c360-lsa-wrap,.c360ma-inner,.c360ma-hero-inner,.c360-msp-container,.c360-pay-container,.pc-container,.pc-hero-inner,.c360-rep-container,.c360-seo-container,.c360w-wrap,.c360-gallery){max-width:1440px;padding-left:64px;padding-right:64px;box-sizing:border-box}
+@media (max-width:1100px){body :is(.c360-ind-appl-wrap,.c360-ind-auto-wrap,.c360-ind-clean-wrap,.c360-ind-fun-wrap,.c360-ind-gc-wrap,.c360-ind-gdr-wrap,.c360-ind-handy-wrap,.c360-ind-health-wrap,.c360-ind-hvac-wrap,.c360-ind-junk-wrap,.c360-ind-lawn-wrap,.c360-ind-lock-wrap,.c360-ind-medi-wrap,.c360-ind-mort-wrap,.c360-ind-move-wrap,.c360-ind-paint-wrap,.c360-ind-pc-wrap,.c360-ind-pest-wrap,.c360-ind-plumb-wrap,.c360-ind-pool-wrap,.c360-ind-re-wrap,.c360-ind-rest-wrap,.c360-ind-roof-wrap,.c360-ind-tree-wrap,.c360-ind-water-wrap,.c360-indhub-wrap,.c360-hp-container,.c360-cu-container,.c360-faq-container-wide,.c360t-inner,.c360vl-inner,.c360vl-bar-inner,.c360crm-wrap,.c360-tos-container,.c360-pp-container,.c360-rp-container,.c360p-wrap,.c360ai-inner,.c360-gbp-container,.c360ga-inner,.c360ga-hero-inner,.c360-gsp-container,.c360-ls-wrap,.c360-lsb-container,.c360-lsa-wrap,.c360ma-inner,.c360ma-hero-inner,.c360-msp-container,.c360-pay-container,.pc-container,.pc-hero-inner,.c360-rep-container,.c360-seo-container,.c360w-wrap,.c360-gallery,.c360-faq-container){padding-left:40px;padding-right:40px}}
+@media (max-width:640px){body :is(.c360-ind-appl-wrap,.c360-ind-auto-wrap,.c360-ind-clean-wrap,.c360-ind-fun-wrap,.c360-ind-gc-wrap,.c360-ind-gdr-wrap,.c360-ind-handy-wrap,.c360-ind-health-wrap,.c360-ind-hvac-wrap,.c360-ind-junk-wrap,.c360-ind-lawn-wrap,.c360-ind-lock-wrap,.c360-ind-medi-wrap,.c360-ind-mort-wrap,.c360-ind-move-wrap,.c360-ind-paint-wrap,.c360-ind-pc-wrap,.c360-ind-pest-wrap,.c360-ind-plumb-wrap,.c360-ind-pool-wrap,.c360-ind-re-wrap,.c360-ind-rest-wrap,.c360-ind-roof-wrap,.c360-ind-tree-wrap,.c360-ind-water-wrap,.c360-indhub-wrap,.c360-hp-container,.c360-cu-container,.c360-faq-container-wide,.c360t-inner,.c360vl-inner,.c360vl-bar-inner,.c360crm-wrap,.c360-tos-container,.c360-pp-container,.c360-rp-container,.c360p-wrap,.c360ai-inner,.c360-gbp-container,.c360ga-inner,.c360ga-hero-inner,.c360-gsp-container,.c360-ls-wrap,.c360-lsb-container,.c360-lsa-wrap,.c360ma-inner,.c360ma-hero-inner,.c360-msp-container,.c360-pay-container,.pc-container,.pc-hero-inner,.c360-rep-container,.c360-seo-container,.c360w-wrap,.c360-gallery,.c360-faq-container){padding-left:24px;padding-right:24px}}
+/* Google PPC + Meta Ads: their sections already add 24px (20px on phones) around the container */
+@media (max-width:1100px){body :is(.c360ga-inner,.c360ga-hero-inner,.c360ma-inner,.c360ma-hero-inner){padding-left:16px;padding-right:16px}}
+@media (max-width:640px){body :is(.c360ga-inner,.c360ga-hero-inner,.c360ma-inner,.c360ma-hero-inner){padding-left:4px;padding-right:4px}}
+/* Legal pages: page is 1440 wide, but keep paragraphs at a readable line length */
+body :is(.c360-tos-content,.c360-pp-content,.c360-rp-content) :is(p,li){max-width:78ch}
+/* Header + mega menu share the same 1440/64 edges as the page content */
+body .c360-nav-wrapper,body .c360-mega-inner{box-sizing:border-box}
+@media (max-width:1100px){body .c360-nav-wrapper,body .c360-mega-inner{padding-left:40px;padding-right:40px}}
+@media (max-width:640px){body .c360-nav-wrapper{padding-left:24px;padding-right:24px}}
+/* ---------- Brand tokens ---------- */
+.c360-header, .c360-mega-menu, .c360-modal,
+.c360-mobile-header, .c360-mobile-panel, .c360-mobile-backdrop {
+  --c360-blue: #122078;
+  --c360-blue-hover: #0d1654;
+  --c360-green: #127825;
+  --c360-green-hover: #0e5e1d;
+  --c360-green-light: #EAF3DE;
+  --c360-blue-light: #E6F1FB;
+  --c360-grey: #888780;
+  --c360-grey-light: #F1EFE8;
+  --c360-border: rgba(0, 0, 0, 0.08);
+  --c360-text: #0F1F5E;
+  --c360-text-muted: #5F5E5A;
+  font-family: 'Poppins', 'Helvetica Neue', sans-serif;
+}
+
+/* v2.0 — inline SVG chrome icons (hamburger, close, search). These render
+   with zero dependency on Font Awesome, which is why FA can now load async.
+   currentColor means they inherit their button's colour and hover states. */
+.c360-ico { display: block; flex-shrink: 0; }
+
+.c360-header i.fa-solid,
+.c360-header i.fa-regular,
+.c360-modal i.fa-solid,
+.c360-mobile-header i.fa-solid,
+.c360-mobile-panel i.fa-solid {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important;
+  line-height: 1;
+}
+
+/* v2.0 PERF — was body:has(.c360-header) ... . :has() on <body> makes the
+   engine re-evaluate against the whole document on DOM mutation. The guard
+   was redundant anyway: this is the GLOBAL header, so .c360-header is
+   present on every page the rule can apply to. */
+.hl_header, nav.hl_nav-default { display: none !important; }
+
+/* ---------- v3.0 Desktop header bar (dark) ---------- */
+html { scroll-padding-top: 92px; }
+.c360-hdr-spacer { height: 77px; }
+.c360-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 9998;
+  background: #18181C;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.c360-header *, .c360-mobile-header *, .c360-mobile-panel * { box-sizing: border-box; }
+.c360-nav-wrapper {
+  max-width: 1440px;
+  height: 76px;
+  margin: 0 auto;
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  white-space: nowrap;
+}
+.c360-logo {
+  display: flex; flex-shrink: 0;
+  padding: 4px 14px; margin-left: -14px;
+  border-radius: 10px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.c360-logo img { display: block; height: 58px; width: auto; max-width: none; }
+.c360-logo:hover {
+  background: #232327;
+  box-shadow: 0 0 1px 1px rgba(190, 205, 255, 0.22), -8px 2px 20px -2px rgba(40, 190, 80, 0.42), 8px -2px 22px -2px rgba(95, 120, 255, 0.55);
+}
+.c360-nav-items {
+  display: flex; gap: 12px; flex: 1; justify-content: center;
+  list-style: none; margin: 0; padding: 0;
+}
+.c360-nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 10px 12px; margin: 0;
+  border-radius: 8px;
+  font-size: 16px; font-weight: 600; line-height: 1.2;
+  color: #fff; cursor: pointer;
+  transition: background 0.2s ease;
+}
+.c360-nav-item:not([data-menu]) { padding: 0; }
+.c360-nav-link { display: block; padding: 10px 12px; border-radius: 8px; color: #fff; text-decoration: none; }
+.c360-nav-item:hover, .c360-nav-item.c360-active { background: rgba(255, 255, 255, 0.08); }
+.c360-nav-item[data-menu]::after {
+  content: ""; width: 7px; height: 7px; flex: none;
+  border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.c360-nav-item.c360-active::after { transform: translateY(2px) rotate(225deg); }
+.c360-header a:focus-visible, .c360-header button:focus-visible, .c360-nav-item:focus-visible {
+  outline: 2px solid #7FD890; outline-offset: 2px;
+}
+.c360-cta-group { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.c360-tel {
+  position: relative; isolation: isolate;
+  padding: 6px 10px;
+  font-size: 14px; font-weight: 500; color: #fff; text-decoration: none;
+}
+.c360-tel::before, .c360-mi::before {
+  content: ""; position: absolute; z-index: -1;
+  border-radius: 50px; filter: blur(10px); pointer-events: none;
+  background: linear-gradient(90deg, #5C78FF 0%, #5C78FF 55%, #2FBF55 100%);
+}
+.c360-tel::before { left: 4%; right: 4%; top: 20%; bottom: 20%; opacity: 0.32; }
+.c360-login {
+  padding: 11px 22px; border-radius: 50px;
+  font-size: 14px; font-weight: 600; line-height: 18px; color: #fff; text-decoration: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+  transition: background 0.2s ease;
+}
+.c360-login:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.c360-get-started {
+  padding: 11px 24px; border: 0; border-radius: 50px;
+  background: var(--c360-green); color: #fff;
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.c360-get-started:hover { background: #169a30; }
+.c360-get-started:active { transform: scale(0.98); }
+@media (max-width: 1430px) { .c360-tel { display: none; } }
+@media (max-width: 1320px) {
+  .c360-nav-wrapper { gap: 16px; }
+  .c360-nav-items { gap: 4px; }
+  .c360-nav-item { font-size: 15px; padding: 10px; }
+  .c360-nav-link { padding: 10px; }
+  .c360-cta-group { gap: 10px; }
+}
+
+/* ---------- v3.0 Mega menu: dark panel, one column per category ---------- */
+.c360-mega-menu {
+  position: absolute; top: 100%; left: 0; right: 0;
+  z-index: 9997;
+  white-space: normal;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+.c360-mega-menu.c360-open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.c360-mega-inner { max-width: 1440px; margin: 0 auto; padding: 8px 48px 0; }
+.c360-mega-panel {
+  max-height: calc(100vh - 104px); overflow-y: auto;
+  padding: 34px 36px 18px;
+  /* Backdrop: a faint dotted grid, strongest in the top-right corner and
+     faded out to plain charcoal toward the bottom-left, so it never sits
+     heavily behind the long lists. Pure CSS, no image. */
+  background:
+    linear-gradient(215deg, rgba(17, 17, 20, 0) 0%, rgba(17, 17, 20, 0.55) 38%, #111114 78%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.13) 1px, rgba(255, 255, 255, 0) 1.300px) 0 0 / 22px 22px,
+    #111114;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+/* Columns are sized to their content and spread evenly (space-between), so the
+   visible gap between one column's text and the next is the same all the way
+   across. Equal-width grid columns left wide hollow gaps after short columns. */
+.c360-mega-cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.c360-mega-cols > .c360-col { flex: 0 1 auto; max-width: 252px; }
+/* Every link row keeps a 26px slot on its right for the hover icon. Titles get
+   the same slot, so a column whose widest line is its title has the same empty
+   margin as the others. */
+.c360-col-title { padding-right: 38px !important; }
+.c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 251px; }
+.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title { padding-right: 12px !important; white-space: nowrap; }
+.c360-cols-solutions > .c360-col-crm { flex: 0 1 270px; max-width: 270px; min-width: 236px; }
+.c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 17px; }
+/* Industries: every column's widest line is its title, so titles stay on one
+   line and skip the icon slot; that keeps all five margins equal. */
+.c360-cols-industries > .c360-col { max-width: none; }
+.c360-cols-industries .c360-col-title { padding-right: 12px !important; white-space: nowrap; }
+.c360-cols-industries .c360-mi { white-space: nowrap; }
+/* ...and the hover icon sits just outside the row, in the gap, so it needs no slot. */
+.c360-cols-industries a.c360-mi::after { position: absolute; right: -14px; top: 50%; margin-top: -8px; }
+/* Resources: two short lists on the left, four quick-link tiles on the right */
+.c360-cols-resources { justify-content: flex-start; gap: 72px; }
+.c360-cols-resources > .c360-col-tiles { flex: 1 1 auto; max-width: 600px; margin-left: auto; }
+.c360-qt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.c360-qt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 16px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  font-size: 15px; font-weight: 600; line-height: 1.35; color: #fff; text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.25s ease;
+}
+.c360-qt svg {
+  box-sizing: content-box; width: 24px; height: 24px; padding: 9px; margin-bottom: 8px;
+  border-radius: 12px; background: linear-gradient(145deg, #1C9A38, #0E5E1D); color: #fff;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 16px -6px rgba(40, 190, 80, 0.55);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.c360-qt svg .c360-qd { fill: rgba(255, 255, 255, 0.26); }
+.c360-qt:hover, .c360-qt:focus-visible {
+  background: rgba(255, 255, 255, 0.08); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(190, 205, 255, 0.25), -6px 2px 18px -4px rgba(40, 190, 80, 0.4), 6px -2px 20px -4px rgba(95, 120, 255, 0.5);
+}
+.c360-qt:hover svg, .c360-qt:focus-visible svg { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 20px rgba(40, 190, 80, 0.7); }
+.c360-col { min-width: 0; }
+.c360-col-title {
+  width: fit-content; margin: 0 0 12px; padding: 2px 12px;
+  font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.1px;
+  color: #fff; text-transform: none;
+}
+.c360-col-list { list-style: none; margin: 0; padding: 0; }
+.c360-col-list li { margin: 0; padding: 0; }
+.c360-mi {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border-radius: 8px;
+  font-size: 15px; font-weight: 500; line-height: 1.4;
+  color: #E8E8E8; text-decoration: none; overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.c360-mi::before { left: 2%; right: 6%; top: 22%; bottom: 22%; opacity: 0; transition: opacity 0.25s ease; }
+a.c360-mi::after {
+  content: ""; flex: none; width: 16px; height: 16px;
+  background: currentColor; opacity: 0; transition: opacity 0.2s ease;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+a.c360-mi:hover, a.c360-mi:focus-visible { color: #fff; }
+a.c360-mi:hover::before, a.c360-mi:focus-visible::before { opacity: 0.36; }
+a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
+.c360-mi-t { min-width: 0; }
+.c360-mi-p { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: #A9A9B2; }
+.c360-mi-soon { color: #8E8E96; cursor: default; }
+.c360-flip { display: flex; gap: 4px; margin: 8px 4px 8px; padding: 4px; border-radius: 50px; background: rgba(255, 255, 255, 0.06); }
+.c360-flip-tab {
+  flex: 1; min-height: 32px; padding: 4px 6px; border: 0; border-radius: 50px;
+  background: none; color: #C3C3C8;
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.c360-flip-tab:hover { color: #fff; }
+.c360-flip-tab.c360-flip-on { background: #fff; color: #18181C; }
+.c360-flip-pane[hidden] { display: none; }
+.c360-col-more { display: inline-block; margin: 8px 0 0 12px; font-size: 13px; font-weight: 600; color: #7FD890; text-decoration: none; }
+.c360-col-more:hover { color: #7FD890; text-decoration: underline; }
+.c360-badge {
+  display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 50px;
+  font-size: 10px; font-weight: 600; line-height: 1.4; letter-spacing: 0.4px; text-transform: uppercase; vertical-align: middle;
+}
+.c360-badge-new { background: var(--c360-green, #127825); color: #fff; }
+.c360-badge-soon { background: rgba(255, 255, 255, 0.12); color: #C3C3C8; }
+.c360-price-tag { font-weight: 600; color: #7FD890; }
+.c360-ai-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 44px; margin: 2px 0 10px; padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(190, 205, 255, 0.28), -6px 1px 16px -6px rgba(40, 190, 80, 0.45), 6px -1px 18px -6px rgba(95, 120, 255, 0.55);
+  font-size: 15px; font-weight: 600; color: #fff; text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.25s ease;
+}
+.c360-ai-btn:hover, .c360-ai-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.1); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(190, 205, 255, 0.45), -8px 2px 20px -4px rgba(40, 190, 80, 0.6), 8px -2px 22px -4px rgba(95, 120, 255, 0.75);
+}
+.c360-bolt { flex: none; filter: drop-shadow(0 0 5px rgba(95, 120, 255, 0.85)) drop-shadow(0 0 10px rgba(40, 190, 80, 0.45)); animation: c360bolt 2.6s ease-in-out infinite; }
+@keyframes c360bolt { 50% { filter: drop-shadow(0 0 8px rgba(95, 120, 255, 1)) drop-shadow(0 0 16px rgba(40, 190, 80, 0.75)); } }
+@media (prefers-reduced-motion: reduce) { .c360-bolt { animation: none; } }
+.c360-mega-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 16px;
+  margin-top: 22px; padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px; color: #A9A9B2;
+}
+.c360-mega-foot a { padding: 8px 12px; border-radius: 8px; font-size: 15px; font-weight: 600; color: #fff; text-decoration: none; transition: background 0.15s ease; }
+.c360-mega-foot a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+@media (max-width: 1320px) {
+  .c360-mega-inner { padding-left: 24px !important; padding-right: 24px !important; }
+  .c360-mega-panel { padding: 28px 22px 14px; }
+  .c360-mega-cols { gap: 14px; }
+  .c360-cols-resources { gap: 40px; }
+  .c360-mi { font-size: 14.5px; padding: 8px 10px; }
+  .c360-col-title, .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 16px; padding: 2px 10px; }
+  .c360-cols-industries .c360-col-title, .c360-cols-industries .c360-mi { white-space: normal; }
+}
+@media (hover: none) { a.c360-mi::after { opacity: 0.45; } }
+
+/* ========================================
+   MOBILE HEADER + PANEL (≤1180px)
+   ======================================== */
+.c360-mobile-header { display: none; }
+.c360-mobile-backdrop,
+.c360-mobile-panel { display: none; }
+
+@media (max-width: 1180px) {
+  .c360-header { display: none !important; }
+
+  .c360-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 9998;
+    background: #fff;
+    border-bottom: 1px solid var(--c360-border);
+    padding: 14px 20px;
+    box-shadow: 0 2px 8px rgba(18, 32, 120, 0.04);
+  }
+
+  .c360-mobile-logo {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+  }
+  .c360-mobile-logo .c-blue { color: var(--c360-blue); }
+  .c360-mobile-logo .c-green { color: var(--c360-green); }
+
+  .c360-mobile-toggle {
+    background: transparent;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--c360-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .c360-mobile-toggle:hover { background: var(--c360-grey-light); }
+
+  .c360-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 32, 120, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 9998;
+  }
+  .c360-mobile-backdrop.c360-mobile-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .c360-mobile-panel {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(420px, 88vw);
+    background: #fff;
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: -8px 0 32px rgba(18, 32, 120, 0.2);
+    /* v2.0 PERF — the panel is display:flex and merely translated off-screen,
+       so its ~138 links and 5 accordion groups were fully laid out on every
+       mobile page load. This skips that until it is actually opened. */
+    content-visibility: hidden;
+  }
+  .c360-mobile-panel.c360-mobile-open {
+    transform: translateX(0);
+    content-visibility: visible;
+  }
+
+  .c360-mobile-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--c360-border);
+    flex-shrink: 0;
+  }
+
+  .c360-mobile-close {
+    background: transparent;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--c360-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+  .c360-mobile-close:hover { background: var(--c360-grey-light); }
+
+  .c360-mobile-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 12px 20px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .c360-mobile-group { border-bottom: 1px solid var(--c360-border); }
+  .c360-mobile-group:last-child { border-bottom: none; }
+
+  /* v1.9 — Home. Every other mobile item is an accordion that expands rather
+     than navigates, so there was no way to reach the homepage from this panel
+     except the small logo above. */
+  .c360-mobile-group-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--c360-text);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .c360-mobile-group-link:active { color: var(--c360-green); }
+  .c360-mobile-group-link i { font-size: 12px; color: var(--c360-grey); }
+
+  .c360-mobile-group-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    padding: 18px 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--c360-text);
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.15s ease;
+  }
+  .c360-mobile-group-trigger:active { color: var(--c360-green); }
+  .c360-mobile-group-trigger i {
+    font-size: 12px;
+    color: var(--c360-grey);
+    transition: transform 0.25s ease, color 0.15s ease;
+  }
+  .c360-mobile-group.c360-mobile-expanded .c360-mobile-group-trigger { color: var(--c360-green); }
+  .c360-mobile-group.c360-mobile-expanded .c360-mobile-group-trigger i {
+    transform: rotate(90deg);
+    color: var(--c360-green);
+  }
+
+  .c360-mobile-group-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding-left: 6px;
+  }
+  .c360-mobile-group.c360-mobile-expanded .c360-mobile-group-content {
+    max-height: 3000px;
+  }
+
+  .c360-mobile-cat { margin-bottom: 4px; }
+
+  .c360-mobile-cat-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--c360-text);
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+  .c360-mobile-cat-trigger:hover,
+  .c360-mobile-cat-trigger:active {
+    background: var(--c360-grey-light);
+  }
+  .c360-mobile-cat-trigger i {
+    font-size: 11px;
+    color: var(--c360-grey);
+    transition: transform 0.25s ease;
+  }
+  .c360-mobile-cat.c360-mobile-expanded .c360-mobile-cat-trigger i {
+    transform: rotate(90deg);
+  }
+
+  .c360-mobile-cat-items {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .c360-mobile-cat.c360-mobile-expanded .c360-mobile-cat-items {
+    max-height: 1200px;
+  }
+
+  .c360-mobile-cat-items li { margin: 0; }
+  .c360-mobile-cat-items a,
+  .c360-mobile-cat-items .c360-mobile-disabled {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px 11px 22px;
+    font-size: 13px;
+    color: var(--c360-text);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+  .c360-mobile-cat-items a:active {
+    background: var(--c360-green-light);
+    color: var(--c360-green);
+  }
+  .c360-mobile-cat-items a i,
+  .c360-mobile-cat-items .c360-mobile-disabled i {
+    font-size: 12px;
+    color: var(--c360-grey);
+    width: 16px;
+    text-align: center;
+  }
+
+  .c360-mobile-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* *** NEW v1.7 — CRM overview link in mobile CRM section *** */
+  .c360-mobile-crm-overview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 12px;
+    margin-bottom: 4px;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid var(--c360-blue-light);
+    background: var(--c360-blue-light);
+    margin-top: 8px;
+    transition: background 0.15s ease;
+  }
+  .c360-mobile-crm-overview:active {
+    background: #d8eaf9;
+  }
+  .c360-mobile-crm-overview-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--c360-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .c360-mobile-crm-overview-label {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c360-blue);
+  }
+  .c360-mobile-crm-overview-arrow {
+    font-size: 11px;
+    color: var(--c360-blue);
+    font-weight: 600;
+  }
+
+  .c360-mobile-crm-section {
+    margin-top: 14px;
+    padding: 0 10px;
+  }
+  .c360-mobile-crm-section:first-of-type { margin-top: 8px; }
+
+  .c360-mobile-crm-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--c360-border);
+  }
+  .c360-mobile-crm-section-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .c360-mobile-crm-section-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--c360-text);
+    flex: 1;
+  }
+  .c360-mobile-crm-section-view {
+    font-size: 11px;
+    color: var(--c360-green);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .c360-mobile-crm-section-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .c360-mobile-crm-section-list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px;
+    font-size: 13px;
+    color: var(--c360-text);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+  .c360-mobile-crm-section-list a:active {
+    background: var(--c360-green-light);
+    color: var(--c360-green);
+  }
+  .c360-mobile-crm-section-list a i {
+    font-size: 11px;
+    color: var(--c360-grey);
+    width: 14px;
+    text-align: center;
+  }
+
+  .c360-mobile-footer {
+    padding: 16px 20px 22px;
+    border-top: 1px solid var(--c360-border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+    background: #fff;
+  }
+  .c360-mobile-cta {
+    background: var(--c360-green);
+    color: #fff;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .c360-mobile-cta:active { background: var(--c360-green-hover); }
+
+  .c360-mobile-cta-secondary {
+    display: block;
+    text-align: center;
+    background: #fff;
+    color: var(--c360-green);
+    border: 2px solid var(--c360-green);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .c360-mobile-cta-secondary:active {
+    background: var(--c360-green-light);
+  }
+
+  body.c360-mobile-locked {
+    overflow: hidden;
+    position: relative;
+  }
+}
+
+@media (min-width: 1181px) {
+  .c360-mobile-header,
+  .c360-mobile-panel,
+  .c360-mobile-backdrop { display: none !important; }
+}
+
+/* ---------- Get Started Modal ---------- */
+.c360-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.c360-modal.c360-modal-open { display: flex; }
+
+.c360-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 32, 120, 0.55);
+  backdrop-filter: blur(3px);
+  animation: c360fadeIn 0.2s ease;
+}
+
+.c360-modal-content {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 92vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  animation: c360slideUp 0.25s ease;
+}
+
+.c360-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--c360-grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  z-index: 2;
+}
+.c360-modal-close:hover { background: var(--c360-grey-light); color: var(--c360-text); }
+
+.c360-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 32px 28px;
+}
+
+.c360-form-intro { margin-bottom: 22px; }
+.c360-form-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--c360-green);
+  background: var(--c360-green-light);
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.c360-form-heading {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--c360-text);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+.c360-form-subheading {
+  font-size: 13px;
+  color: var(--c360-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* GHL form iframe wrapper */
+.c360-ghl-form-wrap {
+  width: 100%;
+  min-height: 560px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.c360-ghl-form-wrap iframe {
+  width: 100% !important;
+  min-height: 560px;
+  display: block;
+  border: none;
+}
+
+.c360-form-footer {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--c360-text-muted);
+}
+.c360-form-footer i { font-size: 11px; }
+
+@keyframes c360fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes c360slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 520px) {
+  .c360-modal-body { padding: 28px 22px 22px; }
+}
+
+/* ---------- v3.0 Mobile header + panel: dark ----------
+   The mobile rules above are written against the colour tokens, so the dark
+   look is mostly these tokens re-pointed inside the two mobile containers. */
+@media (max-width: 1180px) {
+  html { scroll-padding-top: 80px; }
+  .c360-hdr-spacer { height: 64px; }
+  .c360-mobile-header, .c360-mobile-panel {
+    --c360-text: #fff;
+    --c360-text-muted: #B4B4BC;
+    --c360-blue: #fff;
+    --c360-grey: #9A9AA3;
+    --c360-border: rgba(255, 255, 255, 0.1);
+    --c360-grey-light: rgba(255, 255, 255, 0.08);
+    --c360-green-light: rgba(47, 191, 85, 0.16);
+    --c360-blue-light: rgba(255, 255, 255, 0.06);
+  }
+  .c360-mobile-header {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 4px;
+    height: 64px; padding: 0 20px;
+    background: #18181C;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+  .c360-mobile-logo { display: flex; margin-right: auto; }
+  .c360-mobile-logo img { display: block; height: 46px; width: auto; max-width: none; }
+  .c360-mobile-bar-cta {
+    margin-right: 4px; padding: 10px 18px; border: 0; border-radius: 50px;
+    background: var(--c360-green); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap;
+    cursor: pointer;
+  }
+  .c360-mobile-bar-cta:active { background: var(--c360-green-hover); }
+  .c360-mobile-toggle, .c360-mobile-close { min-width: 44px; min-height: 44px; }
+  .c360-mobile-backdrop { background: rgba(0, 0, 0, 0.6); }
+  .c360-mobile-panel { background: #18181C; box-shadow: -30px 0 60px rgba(0, 0, 0, 0.45); }
+  .c360-mobile-footer { background: #18181C; }
+  .c360-mobile-cta-secondary { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.85); }
+  .c360-mobile-cta-secondary:active { background: rgba(255, 255, 255, 0.1); }
+  .c360-mobile-group-link:active, .c360-mobile-group-trigger:active,
+  .c360-mobile-group.c360-mobile-expanded .c360-mobile-group-trigger,
+  .c360-mobile-group.c360-mobile-expanded .c360-mobile-group-trigger i,
+  .c360-mobile-cat-items a:active, .c360-mobile-crm-section-list a:active,
+  .c360-mobile-crm-section-view { color: #7FD890; }
+  .c360-mobile-crm-overview:active { background: rgba(255, 255, 255, 0.1); }
+  .c360-mobile-crm-overview-icon { background: var(--c360-green); color: #fff; }
+  .c360-mobile-cat-items a.c360-ai-btn { display: inline-flex; width: auto; margin: 6px 0 8px; color: #fff; }
+  .c360-mobile-panel .c360-badge-soon { background: rgba(255, 255, 255, 0.12); color: #C3C3C8; }
+}
+@media (max-width: 359px) {
+  .c360-mobile-header { padding: 0 14px; }
+  .c360-mobile-logo img { height: 40px; }
+  .c360-mobile-bar-cta { padding: 10px 12px; font-size: 13px; }
+}
+</style>
+
+<!-- ============ DESKTOP HEADER (≥1181px) ============ -->
+<div class="c360-header" id="c360Header">
+  <div class="c360-nav-wrapper">
+    <a href="/" class="c360-logo" aria-label="Complete360 home">
+      <img src="https://files.leadconnectorhq.com/file/6afcd4e1893246071ff85707/complete360-logo-white-text-hd.png" alt="Complete360" width="105" height="58" decoding="async" fetchpriority="high">
+    </a>
+
+    <ul class="c360-nav-items">
+      <li class="c360-nav-item"><a href="/" class="c360-nav-link">Home</a></li>
+      <li class="c360-nav-item" data-menu="solutions" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="c360-mega-solutions">Solutions</li>
+      <li class="c360-nav-item" data-menu="industries" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="c360-mega-industries">Industries</li>
+      <li class="c360-nav-item" data-menu="pricing" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="c360-mega-pricing">Pricing</li>
+      <li class="c360-nav-item" data-menu="resources" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="c360-mega-resources">Resources</li>
+    </ul>
+
+    <div class="c360-cta-group">
+      <a href="tel:+18665276205" class="c360-tel">Sales: (866) 527-6205</a>
+      <a href="https://app.complete360.org" class="c360-login">Login</a>
+      <button type="button" class="c360-get-started c360-popup-trigger">Get Started</button>
+    </div>
+  </div>
+
+  <!-- ============ SOLUTIONS MEGA MENU ============ -->
+  <div class="c360-mega-menu" data-panel="solutions" id="c360-mega-solutions">
+    <div class="c360-mega-inner">
+      <div class="c360-mega-panel">
+        <div class="c360-mega-cols c360-cols-solutions">
+          <div class="c360-col" data-hint="8 services" data-ico="0">
+            <h3 class="c360-col-title">Get Found Organically</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/gbp-management" data-d="Monthly profile optimization"><span class="c360-mi-t">Google Business Profile Management</span></a></li>
+              <li><a class="c360-mi" href="https://complete360.org/google-business-profile" data-d="One-time profile launch/optimization"><span class="c360-mi-t">Google Business Profile Setup/Optimization</span></a></li>
+              <li><a class="c360-mi" href="/reputation-management" data-d="Review requests, auto-responses &amp; feedback capture"><span class="c360-mi-t">Reputation Management</span></a></li>
+              <li><a class="c360-mi" href="/local-seo-booster" data-d="70+ listing integrations"><span class="c360-mi-t">Local SEO Booster</span></a></li>
+              <li><a class="c360-mi" href="/seo-services" data-d="Website SEO for Google &amp; AI search"><span class="c360-mi-t">SEO Services <span class="c360-badge c360-badge-new">New</span></span></a></li>
+              <li><a class="c360-mi" href="/geo-fencing" data-d="Hyper-local audience targeting"><span class="c360-mi-t">Geo-Fencing Ads</span></a></li>
+              <li><a class="c360-mi" href="https://complete360.org/meta-social-posting" data-d="Managed Facebook &amp; Instagram posts"><span class="c360-mi-t">Meta Social Posting</span></a></li>
+              <li><a class="c360-mi" href="https://complete360.org/google-social-posting" data-d="Google Business Profile posts &amp; updates"><span class="c360-mi-t">Google Social Posting</span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="3 services" data-ico="1">
+            <h3 class="c360-col-title">Paid Lead Generation</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/local-service-ads" data-d="Google Guaranteed leads"><span class="c360-mi-t">Local Service Ads</span></a></li>
+              <li><a class="c360-mi" href="/google-ppc" data-d="PPC · Search campaign management"><span class="c360-mi-t">Google Pay-Per-Click</span></a></li>
+              <li><a class="c360-mi" href="/meta-ads" data-d="Facebook &amp; Instagram campaigns"><span class="c360-mi-t">Meta Ads</span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Websites &amp; digital cards" data-ico="2">
+            <h3 class="c360-col-title">Web Presence</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/websites-home" data-d="Overview &amp; process"><span class="c360-mi-t">Website Design</span></a></li>
+              <li><a class="c360-mi" href="/websites-home#templates" data-d="20+ industry-ready designs"><span class="c360-mi-t">Browse Templates</span></a></li>
+              <li><a class="c360-mi" href="/procard" data-d="Mobile-optimized digital business card"><span class="c360-mi-t">ProCard <span class="c360-badge c360-badge-new">New</span></span></a></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Portfolio <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="5 agents · voice, chat &amp; workflow" data-ico="4">
+            <h3 class="c360-col-title">AI Agents <span class="c360-badge c360-badge-new">New</span></h3>
+            <a class="c360-ai-btn" href="/ai-agents" data-d="See all five agents, hear a live demo, and compare plans">AI Employee<svg class="c360-bolt" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="c360bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#3FD468"/></linearGradient></defs><path d="M13.5 1.5L4 13.5h6.5L9.5 22.5 20 10h-6.800z" fill="url(#c360bg1)"/></svg></a>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/ai-agents#voice-agent" data-d="24/7 inbound call handling"><span class="c360-mi-t">Voice Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#chat-agent" data-d="Website &amp; SMS lead qualification"><span class="c360-mi-t">Chat Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#booking-agent" data-d="Automated appointment scheduling"><span class="c360-mi-t">Booking Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#reviews-agent" data-d="Automatic review requests &amp; replies"><span class="c360-mi-t">Reviews Agent</span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#custom-agents" data-d="Built to your workflow"><span class="c360-mi-t">Custom Agents</span></a></li>
+            </ul>
+            <a class="c360-col-more" href="/ai-agents#pricing">View Pricing →</a>
+          </div>
+          <div class="c360-col c360-col-crm" data-hint="Capture · Nurture · Close" data-ico="3">
+            <h3 class="c360-col-title">CRM Platform</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/crm-home"><span class="c360-mi-t">CRM Platform Overview</span></a></li>
+            </ul>
+            <div class="c360-flip" role="tablist" aria-label="CRM Platform stages"><button type="button" class="c360-flip-tab c360-flip-on" role="tab" data-flip="0" aria-selected="true">Capture</button><button type="button" class="c360-flip-tab" role="tab" data-flip="1" aria-selected="false">Nurture</button><button type="button" class="c360-flip-tab" role="tab" data-flip="2" aria-selected="false">Close</button></div>
+            <ul class="c360-col-list c360-flip-pane" data-flip-pane="0">
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/capture">Capture Overview</a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/capture#section--jUucpMd-O"><span class="c360-mi-t">Social Media Management</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/chat-widget-feature-page"><span class="c360-mi-t">Website Chat Widget</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/forms-feature-page"><span class="c360-mi-t">Forms &amp; Surveys</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/calendar-feature"><span class="c360-mi-t">Online Appointment Booking</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/website-templates-home"><span class="c360-mi-t">Website Templates</span></a></li>
+            </ul>
+            <ul class="c360-col-list c360-flip-pane" data-flip-pane="1" hidden>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture">Nurture Overview</a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture"><span class="c360-mi-t">Automated Nurture Sequence</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture#section-rzT06fEwVX"><span class="c360-mi-t">Email &amp; SMS Marketing</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture#section-npaJ_SciNU"><span class="c360-mi-t">Phone System &amp; AutoDialer</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/all-in-one-inbox-feature-page"><span class="c360-mi-t">All In One Inbox</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture#section-NuOoXkaZ-e"><span class="c360-mi-t">Automate Tasks</span></a></li>
+            </ul>
+            <ul class="c360-col-list c360-flip-pane" data-flip-pane="2" hidden>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close">Close Overview</a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-lvLmGmzqf8"><span class="c360-mi-t">CRM &amp; Sales Pipeline</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-2vrc2jEfxR"><span class="c360-mi-t">Invoicing &amp; Payments</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/review-reputation-management-features-page"><span class="c360-mi-t">Review &amp; Reputation Management</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-99aPORIMTz"><span class="c360-mi-t">Reporting &amp; Analytics</span></a></li>
+            </ul>
+            <a class="c360-col-more" href="{{ custom_values.sub_domain_url }}/pricing">View Pricing →</a>
+          </div>
+        </div>
+        <div class="c360-mega-foot"><span>Not sure which service fits?</span><a href="/schedule-demo">Schedule a Call →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INDUSTRIES MEGA MENU ============ -->
+  <div class="c360-mega-menu" data-panel="industries" id="c360-mega-industries">
+    <div class="c360-mega-inner">
+      <div class="c360-mega-panel">
+        <div class="c360-mega-cols c360-cols-industries">
+          <div class="c360-col" data-hint="Plumbing, HVAC, roofing +7" data-ico="6">
+            <h3 class="c360-col-title">Contractors &amp; Trades</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/industries/plumbing" data-d="Emergency calls, drains, water heaters"><span class="c360-mi-t">Plumbing</span></a></li>
+              <li><a class="c360-mi" href="/industries/hvac" data-d="Heating &amp; cooling contractors"><span class="c360-mi-t">HVAC</span></a></li>
+              <li><a class="c360-mi" href="/industries/electrical" data-d="Service calls, panels, EV chargers"><span class="c360-mi-t">Electrical</span></a></li>
+              <li><a class="c360-mi" href="/industries/roofing" data-d="Repair, replace, storm calls"><span class="c360-mi-t">Roofing</span></a></li>
+              <li><a class="c360-mi" href="/industries/general-contractors" data-d="Remodels &amp; additions"><span class="c360-mi-t">General Contractors</span></a></li>
+              <li><a class="c360-mi" href="/industries/painting" data-d="Interior &amp; exterior pros"><span class="c360-mi-t">Painting</span></a></li>
+              <li><a class="c360-mi" href="/industries/garage-door-repair" data-d="Springs, openers, new doors"><span class="c360-mi-t">Garage Door Repair</span></a></li>
+              <li><a class="c360-mi" href="/industries/locksmiths" data-d="Lockouts, rekeys, lock changes"><span class="c360-mi-t">Locksmiths</span></a></li>
+              <li><a class="c360-mi" href="/industries/water-damage-restoration" data-d="Burst pipes &amp; dry-outs"><span class="c360-mi-t">Water Damage Restoration</span></a></li>
+              <li><a class="c360-mi" href="/industries/handyman" data-d="Small fixes, bigger jobs"><span class="c360-mi-t">Handyman</span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Lawn, landscaping, pool +6" data-ico="7">
+            <h3 class="c360-col-title">Home Services</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/industries/lawn-care" data-d="Weekly routes &amp; treatments"><span class="c360-mi-t">Lawn Care</span></a></li>
+              <li><a class="c360-mi" href="/industries/landscaping" data-d="Design-build, patios, pavers"><span class="c360-mi-t">Landscaping &amp; Hardscaping</span></a></li>
+              <li><a class="c360-mi" href="/industries/pool-service" data-d="Cleaning routes &amp; repairs"><span class="c360-mi-t">Pool Service</span></a></li>
+              <li><a class="c360-mi" href="/industries/cleaning-services" data-d="Recurring &amp; deep cleans"><span class="c360-mi-t">Cleaning Services</span></a></li>
+              <li><a class="c360-mi" href="/industries/pest-control" data-d="Treatments &amp; quarterly plans"><span class="c360-mi-t">Pest Control</span></a></li>
+              <li><a class="c360-mi" href="/industries/tree-service" data-d="Trimming, removals, storm cleanup"><span class="c360-mi-t">Tree Service</span></a></li>
+              <li><a class="c360-mi" href="/industries/junk-removal" data-d="Cleanouts &amp; haul-aways"><span class="c360-mi-t">Junk Removal</span></a></li>
+              <li><a class="c360-mi" href="/industries/movers" data-d="Local &amp; long-distance moves"><span class="c360-mi-t">Movers</span></a></li>
+              <li><a class="c360-mi" href="/industries/appliance-repair" data-d="Washers, fridges, ovens"><span class="c360-mi-t">Appliance Repair</span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Insurance, real estate +3" data-ico="8">
+            <h3 class="c360-col-title">Professional &amp; Financial</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/industries/insurance-agencies" data-d="Auto, home &amp; business (P&amp;C)"><span class="c360-mi-t">Insurance Agencies</span></a></li>
+              <li><a class="c360-mi" href="/industries/real-estate" data-d="Agents, brokers, teams"><span class="c360-mi-t">Real Estate</span></a></li>
+              <li><a class="c360-mi" href="/industries/mortgage" data-d="Loan officers &amp; brokers"><span class="c360-mi-t">Mortgage</span></a></li>
+              <li><a class="c360-mi" href="/industries/health-insurance" data-d="Agents &amp; brokerages"><span class="c360-mi-t">Health Insurance</span></a></li>
+              <li><a class="c360-mi" href="/industries/medicare-agents" data-d="Talk to us about your agency"><span class="c360-mi-t">Medicare Agents</span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Auto, restaurants +2" data-ico="5">
+            <h3 class="c360-col-title">Specialty Businesses</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/industries/auto-shops" data-d="Mechanics, detail, body shops"><span class="c360-mi-t">Auto Shops</span></a></li>
+              <li><a class="c360-mi" href="/industries/restaurants" data-d="Local dining &amp; franchises"><span class="c360-mi-t">Restaurants</span></a></li>
+              <li><a class="c360-mi" href="/industries/funeral-homes" data-d="Dignified local presence"><span class="c360-mi-t">Funeral Homes</span></a></li>
+              <li><a class="c360-mi" href="/dispensary" data-d="Compliant cannabis marketing"><span class="c360-mi-t">Dispensaries</span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Farmers Insurance +more" data-ico="11">
+            <h3 class="c360-col-title">Cost-Share Partners</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/farmers-insurance" data-d="Mobile &amp; CTV geo-fencing with approved co-op"><span class="c360-mi-t">Farmers Insurance Agents</span></a></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">More partners <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="c360-mega-foot"><span>Not sure which plan fits your trade?</span><a href="/industries">All Industries →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRICING MEGA MENU ============ -->
+  <div class="c360-mega-menu" data-panel="pricing" id="c360-mega-pricing">
+    <div class="c360-mega-inner">
+      <div class="c360-mega-panel">
+        <div class="c360-mega-cols c360-cols-pricing">
+          <div class="c360-col" data-hint="From $199/mo" data-ico="0">
+            <h3 class="c360-col-title">Get Found Organically</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/gbp-management#pricing"><span class="c360-mi-t">Google Business Profile Management<span class="c360-mi-p">From $399/mo</span></span></a></li>
+              <li><a class="c360-mi" href="https://complete360.org/google-business-profile" target="_blank" rel="noopener"><span class="c360-mi-t">Google Business Profile Setup<span class="c360-mi-p">$399 one-time</span></span></a></li>
+              <li><a class="c360-mi" href="/reputation-management#c360-rep-pricing"><span class="c360-mi-t">Reputation Management<span class="c360-mi-p">From $199/mo</span></span></a></li>
+              <li><a class="c360-mi" href="/local-seo-booster#pricing"><span class="c360-mi-t">Local SEO Booster<span class="c360-mi-p">From $1,198/yr</span></span></a></li>
+              <li><a class="c360-mi" href="/seo-services#c360-seo-pricing"><span class="c360-mi-t">SEO Services<span class="c360-mi-p">From $599/mo</span></span></a></li>
+              <li><a class="c360-mi" href="/geo-fencing#pricing"><span class="c360-mi-t">Geo-Fencing<span class="c360-mi-p">Starter / Growth / Pro</span></span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="From $499/mo" data-ico="1">
+            <h3 class="c360-col-title">Paid Lead Generation</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/local-service-ads#pricing"><span class="c360-mi-t">Local Service Ads<span class="c360-mi-p">From $499 setup</span></span></a></li>
+              <li><a class="c360-mi" href="/google-ppc#pricing"><span class="c360-mi-t">Google Pay-Per-Click<span class="c360-mi-p">From $399/mo</span></span></a></li>
+              <li><a class="c360-mi" href="/meta-ads#pricing"><span class="c360-mi-t">Meta Ads<span class="c360-mi-p">From $399/mo</span></span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="From $299 · Websites from $999" data-ico="2">
+            <h3 class="c360-col-title">Web Presence</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/website-pricing"><span class="c360-mi-t">Essentials<span class="c360-mi-p">$999 + $97/mo</span></span></a></li>
+              <li><a class="c360-mi" href="/website-pricing"><span class="c360-mi-t">Pro <span class="c360-badge c360-badge-new">Popular</span><span class="c360-mi-p">$1,499 + $97/mo</span></span></a></li>
+              <li><a class="c360-mi" href="/website-pricing"><span class="c360-mi-t">Premium<span class="c360-mi-p">$1,999 + $197/mo</span></span></a></li>
+              <li><a class="c360-mi" href="/procard#pricing"><span class="c360-mi-t">ProCard Basic<span class="c360-mi-p">$299 one-time</span></span></a></li>
+              <li><a class="c360-mi" href="/procard#pricing"><span class="c360-mi-t">ProCard Premium<span class="c360-mi-p">$399 one-time</span></span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Multiple tiers" data-ico="3">
+            <h3 class="c360-col-title">CRM Platform</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/pricing"><span class="c360-mi-t">Compare all tiers<span class="c360-mi-p">See full comparison</span></span></a></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="From $399/mo" data-ico="4">
+            <h3 class="c360-col-title">AI Agents <span class="c360-badge c360-badge-new">New</span></h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/ai-agents#pricing"><span class="c360-mi-t">AI Voice Agent<span class="c360-mi-p">$399/mo + $2,000 setup</span></span></a></li>
+              <li><a class="c360-mi" href="/ai-agents#pricing"><span class="c360-mi-t">AI Assistant <span class="c360-badge c360-badge-new">Popular</span><span class="c360-mi-p">$599/mo + $2,000 setup</span></span></a></li>
+            </ul>
+            <a class="c360-col-more" href="/ai-checkout">Get Started →</a>
+          </div>
+        </div>
+        <div class="c360-mega-foot"><span>Bundle &amp; save</span><a href="/schedule-demo">Get a Quote →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RESOURCES MEGA MENU ============ -->
+  <div class="c360-mega-menu" data-panel="resources" id="c360-mega-resources">
+    <div class="c360-mega-inner">
+      <div class="c360-mega-panel">
+        <div class="c360-mega-cols c360-cols-resources">
+          <div class="c360-col" data-hint="Videos, tools, guides, FAQ" data-ico="9">
+            <h3 class="c360-col-title">Resources</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="/video-library" data-d="Browse ready-to-run video ads by industry"><span class="c360-mi-t">Ad Video Library <span class="c360-badge c360-badge-new">New</span></span></a></li>
+              <li><a class="c360-mi" href="/faq" data-d="Common questions answered"><span class="c360-mi-t">FAQ</span></a></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Blog <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Free Tools <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Case Studies <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+            </ul>
+          </div>
+          <div class="c360-col" data-hint="Geo portal login, payments" data-ico="10">
+            <h3 class="c360-col-title">Company</h3>
+            <ul class="c360-col-list">
+              <li><a class="c360-mi" href="https://portal.cmpusa.org/" target="_blank" rel="noopener" data-d="Geo ads, analytics &amp; approvals"><span class="c360-mi-t">Geo Portal Login</span></a></li>
+              <li><a class="c360-mi" href="https://complete360.org/payments" target="_blank" rel="noopener" data-d="Pay your invoice securely online"><span class="c360-mi-t">Payments</span></a></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">About Us <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+              <li><span class="c360-mi c360-mi-soon"><span class="c360-mi-t">Careers <span class="c360-badge c360-badge-soon">Soon</span></span></span></li>
+            </ul>
+          </div>
+          <div class="c360-col c360-col-tiles" data-hint="Contact, CRM login, mobile app" data-ico="2">
+            <h3 class="c360-col-title">Quick Links</h3>
+            <div class="c360-qt-grid">
+              <a class="c360-qt" href="/contact-us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 14v-2a7.500 7.500 0 0 1 15 0v2"/><rect class="c360-qd" x="3" y="13" width="4" height="6" rx="1.500"/><rect class="c360-qd" x="17" y="13" width="4" height="6" rx="1.500"/><path d="M19 19c0 1.500-1.500 2.500-4 2.500h-2"/></svg><span class="c360-mi-t">Contact Us<span class="c360-mi-p">Get in touch with our team</span></span></a>
+              <a class="c360-qt" href="https://app.complete360.org"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="c360-qd" d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5z"/><path d="M3 12h11M10 8l4 4-4 4"/></svg><span class="c360-mi-t">CRM Login<span class="c360-mi-p">Access your Complete360 dashboard</span></span></a>
+              <a class="c360-qt" href="https://apps.apple.com/us/app/lead-connector/id1564302502" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="c360-qd" x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/></svg><span class="c360-mi-t">Mobile App for iPhone<span class="c360-mi-p">Manage on the go · App Store</span></span></a>
+              <a class="c360-qt" href="https://play.google.com/store/apps/details?id=com.LeadConnector&hl=en_US&gl=US" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="c360-qd" x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.500h2"/></svg><span class="c360-mi-t">Mobile App for Android<span class="c360-mi-p">Manage on the go · Google Play</span></span></a>
+            </div>
+          </div>
+        </div>
+        <div class="c360-mega-foot"><span>Questions before you sign up?</span><a href="/schedule-demo">Schedule a Call →</a></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /.c360-header -->
+<!-- v3.0: the header is fixed to the top of the window; this reserves its height -->
+<div class="c360-hdr-spacer" aria-hidden="true"></div>
+
+
+<!-- ============ MOBILE HEADER (≤1180px) ============ -->
+<div class="c360-mobile-header" id="c360MobileHeader">
+  <a href="/" class="c360-mobile-logo">
+    <img src="https://files.leadconnectorhq.com/file/6afcd4e1893246071ff85707/complete360-logo-white-text-hd.png" alt="Complete360" width="83" height="46" decoding="async">
+  </a>
+  <button type="button" class="c360-mobile-bar-cta c360-popup-trigger">Get Started</button>
+  <button type="button" class="c360-mobile-toggle" id="c360MobileToggle" aria-label="Open menu">
+    <svg class="c360-ico" viewBox="0 0 448 512" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M0 96c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24C10.7 120 0 109.3 0 96zm0 160c0-13.3 10.7-24 24-24H424c13.3 0 24 10.7 24 24s-10.7 24-24 24H24c-13.3 0-24-10.7-24-24zM448 416c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24s10.7-24 24-24H424c13.3 0 24 10.7 24 24z"/></svg>
+  </button>
+</div>
+
+<div class="c360-mobile-backdrop" id="c360MobileBackdrop"></div>
+
+<div class="c360-mobile-panel" id="c360MobilePanel" aria-hidden="true">
+  <div class="c360-mobile-panel-header">
+    <a href="/" class="c360-mobile-logo">
+      <img src="https://files.leadconnectorhq.com/file/6afcd4e1893246071ff85707/complete360-logo-white-text-hd.png" alt="Complete360" width="83" height="46" decoding="async">
+    </a>
+    <button type="button" class="c360-mobile-close" id="c360MobileClose" aria-label="Close menu">
+      <svg class="c360-ico" viewBox="0 0 384 512" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+    </button>
+  </div>
+
+  <nav class="c360-mobile-nav">
+
+    <!-- HOME (v1.9) -->
+    <div class="c360-mobile-group">
+      <a href="/" class="c360-mobile-group-link">
+        Home
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </div>
+
+    <!-- SOLUTIONS GROUP -->
+    <div class="c360-mobile-group">
+      <button class="c360-mobile-group-trigger" type="button">
+        Solutions
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="c360-mobile-group-content">
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Get Found Organically
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/gbp-management"><i class="fa-solid fa-location-dot"></i>Google Business Management</a></li>
+            <li><a href="https://complete360.org/google-business-profile" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i>Google Business Setup</a></li>
+            <li><a href="/reputation-management"><i class="fa-solid fa-star"></i>Reputation Management</a></li>
+            <li><a href="/local-seo-booster"><i class="fa-solid fa-chart-line"></i>Local SEO Booster</a></li>
+            <li><a href="/seo-services"><i class="fa-solid fa-magnifying-glass"></i>SEO Services</a></li>
+            <li><a href="/geo-fencing"><i class="fa-solid fa-location-crosshairs"></i>Geo-Fencing Ads</a></li>
+            <li><a href="https://complete360.org/meta-social-posting"><i class="fa-solid fa-share-nodes"></i>Meta Social Posting</a></li>
+            <li><a href="https://complete360.org/google-social-posting"><i class="fa-solid fa-pen-nib"></i>Google Social Posting</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Paid Lead Generation
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/local-service-ads"><i class="fa-solid fa-shield-halved"></i>Local Service Ads</a></li>
+            <li><a href="/google-ppc"><i class="fa-solid fa-bullseye"></i>Google Pay-Per-Click</a></li>
+            <li><a href="/meta-ads"><i class="fa-solid fa-bullhorn"></i>Meta Ads</a></li>
+          </ul>
+        </div>
+
+        <!-- *** RENAMED + ProCard added, Website Pricing removed *** -->
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Web Presence
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/websites-home"><i class="fa-solid fa-desktop"></i>Website Design</a></li>
+            <li><a href="/websites-home#templates"><i class="fa-solid fa-table-cells-large"></i>Browse Templates</a></li>
+            <li><a href="/procard"><i class="fa-solid fa-address-card"></i>ProCard — Digital Business Card</a></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-images"></i>Portfolio <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+          </ul>
+        </div>
+
+        <!-- *** CRM Platform: overview link added at top *** -->
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            AI Agents <span class="c360-badge c360-badge-new" style="margin-left:6px;">New</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/ai-agents" class="c360-ai-btn">AI Employee<svg class="c360-bolt" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="c360bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2FF"/><stop offset="1" stop-color="#3FD468"/></linearGradient></defs><path d="M13.5 1.5L4 13.5h6.5L9.5 22.5 20 10h-6.800z" fill="url(#c360bg2)"/></svg></a></li>
+            <li><a href="/ai-agents#voice-agent"><i class="fa-solid fa-phone-volume"></i>Voice Agent</a></li>
+            <li><a href="/ai-agents#chat-agent"><i class="fa-solid fa-comments"></i>Chat Agent</a></li>
+            <li><a href="/ai-agents#booking-agent"><i class="fa-solid fa-calendar-check"></i>Booking Agent</a></li>
+            <li><a href="/ai-agents#reviews-agent"><i class="fa-solid fa-star"></i>Reviews Agent</a></li>
+            <li><a href="/ai-agents#custom-agents"><i class="fa-solid fa-wand-magic-sparkles"></i>Custom Agents</a></li>
+          </ul>
+        </div>
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            CRM Platform
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <div class="c360-mobile-cat-items" style="padding-bottom: 8px;">
+
+            <!-- Platform overview link -->
+            <a href="/crm-home" class="c360-mobile-crm-overview">
+              <div class="c360-mobile-crm-overview-icon"><i class="fa-solid fa-table-columns"></i></div>
+              <span class="c360-mobile-crm-overview-label">Platform Overview</span>
+              <span class="c360-mobile-crm-overview-arrow">Explore →</span>
+            </a>
+
+            <div class="c360-mobile-crm-section">
+              <div class="c360-mobile-crm-section-header">
+                <div class="c360-mobile-crm-section-icon c360-icon-blue"><i class="fa-solid fa-filter"></i></div>
+                <div class="c360-mobile-crm-section-title">Capture</div>
+                <a href="{{ custom_values.sub_domain_url }}/capture" class="c360-mobile-crm-section-view">View →</a>
+              </div>
+              <ul class="c360-mobile-crm-section-list">
+                <li><a href="{{ custom_values.sub_domain_url }}/capture#section--jUucpMd-O"><i class="fa-solid fa-hashtag"></i>Social Media Management</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/chat-widget-feature-page"><i class="fa-solid fa-comments"></i>Website Chat Widget</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/forms-feature-page"><i class="fa-solid fa-clipboard-list"></i>Forms & Surveys</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/calendar-feature"><i class="fa-solid fa-calendar-check"></i>Online Appointment Booking</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/website-templates-home"><i class="fa-solid fa-layer-group"></i>Website Templates</a></li>
+              </ul>
+            </div>
+
+            <div class="c360-mobile-crm-section">
+              <div class="c360-mobile-crm-section-header">
+                <div class="c360-mobile-crm-section-icon c360-icon-green"><i class="fa-solid fa-seedling"></i></div>
+                <div class="c360-mobile-crm-section-title">Nurture</div>
+                <a href="{{ custom_values.sub_domain_url }}/nurture" class="c360-mobile-crm-section-view">View →</a>
+              </div>
+              <ul class="c360-mobile-crm-section-list">
+                <li><a href="{{ custom_values.sub_domain_url }}/nurture"><i class="fa-solid fa-diagram-project"></i>Automated Nurture Sequence</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/nurture#section-rzT06fEwVX"><i class="fa-solid fa-envelope"></i>Email & SMS Marketing</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/nurture#section-npaJ_SciNU"><i class="fa-solid fa-phone"></i>Phone System & AutoDialer</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/all-in-one-inbox-feature-page"><i class="fa-solid fa-inbox"></i>All In One Inbox</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/nurture#section-NuOoXkaZ-e"><i class="fa-solid fa-list-check"></i>Automate Tasks</a></li>
+              </ul>
+            </div>
+
+            <div class="c360-mobile-crm-section">
+              <div class="c360-mobile-crm-section-header">
+                <div class="c360-mobile-crm-section-icon c360-icon-blue"><i class="fa-solid fa-handshake"></i></div>
+                <div class="c360-mobile-crm-section-title">Close</div>
+                <a href="{{ custom_values.sub_domain_url }}/close" class="c360-mobile-crm-section-view">View →</a>
+              </div>
+              <ul class="c360-mobile-crm-section-list">
+                <li><a href="{{ custom_values.sub_domain_url }}/close#section-lvLmGmzqf8"><i class="fa-solid fa-chart-column"></i>CRM & Sales Pipeline</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/close#section-2vrc2jEfxR"><i class="fa-solid fa-file-invoice-dollar"></i>Invoicing & Payments</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/review-reputation-management-features-page"><i class="fa-solid fa-star"></i>Review & Reputation Management</a></li>
+                <li><a href="{{ custom_values.sub_domain_url }}/close#section-99aPORIMTz"><i class="fa-solid fa-chart-line"></i>Reporting & Analytics</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- INDUSTRIES GROUP -->
+    <div class="c360-mobile-group">
+      <button class="c360-mobile-group-trigger" type="button">
+        Industries
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="c360-mobile-group-content">
+
+        <div class="c360-mobile-cat c360-mobile-expanded">
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/industries"><i class="fa-solid fa-table-cells-large"></i>All Industries</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Contractors & Trades
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/industries/plumbing"><i class="fa-solid fa-wrench"></i>Plumbing</a></li>
+            <li><a href="/industries/hvac"><i class="fa-solid fa-fan"></i>HVAC</a></li>
+            <li><a href="/industries/electrical"><i class="fa-solid fa-bolt"></i>Electrical</a></li>
+            <li><a href="/industries/roofing"><i class="fa-solid fa-house-chimney"></i>Roofing</a></li>
+            <li><a href="/industries/general-contractors"><i class="fa-solid fa-helmet-safety"></i>General Contractors</a></li>
+            <li><a href="/industries/painting"><i class="fa-solid fa-paint-roller"></i>Painting</a></li>
+            <li><a href="/industries/garage-door-repair"><i class="fa-solid fa-warehouse"></i>Garage Door Repair</a></li>
+            <li><a href="/industries/locksmiths"><i class="fa-solid fa-key"></i>Locksmiths</a></li>
+            <li><a href="/industries/water-damage-restoration"><i class="fa-solid fa-house-flood-water"></i>Water Damage Restoration</a></li>
+            <li><a href="/industries/handyman"><i class="fa-solid fa-hammer"></i>Handyman</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Home Services
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/industries/lawn-care"><i class="fa-solid fa-seedling"></i>Lawn Care</a></li>
+            <li><a href="/industries/landscaping"><i class="fa-solid fa-trowel-bricks"></i>Landscaping & Hardscaping</a></li>
+            <li><a href="/industries/pool-service"><i class="fa-solid fa-water-ladder"></i>Pool Service</a></li>
+            <li><a href="/industries/cleaning-services"><i class="fa-solid fa-broom"></i>Cleaning Services</a></li>
+            <li><a href="/industries/pest-control"><i class="fa-solid fa-bug"></i>Pest Control</a></li>
+            <li><a href="/industries/tree-service"><i class="fa-solid fa-tree"></i>Tree Service</a></li>
+            <li><a href="/industries/junk-removal"><i class="fa-solid fa-dumpster"></i>Junk Removal</a></li>
+            <li><a href="/industries/movers"><i class="fa-solid fa-truck-moving"></i>Movers</a></li>
+            <li><a href="/industries/appliance-repair"><i class="fa-solid fa-plug"></i>Appliance Repair</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Professional & Financial
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/industries/insurance-agencies"><i class="fa-solid fa-shield-halved"></i>Insurance Agencies</a></li>
+            <li><a href="/industries/real-estate"><i class="fa-solid fa-house"></i>Real Estate</a></li>
+            <li><a href="/industries/mortgage"><i class="fa-solid fa-file-signature"></i>Mortgage</a></li>
+            <li><a href="/industries/health-insurance"><i class="fa-solid fa-heart-pulse"></i>Health Insurance</a></li>
+            <li><a href="/industries/medicare-agents"><i class="fa-solid fa-stethoscope"></i>Medicare Agents</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Specialty Businesses
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/industries/auto-shops"><i class="fa-solid fa-car"></i>Auto Shops</a></li>
+            <li><a href="/industries/restaurants"><i class="fa-solid fa-utensils"></i>Restaurants</a></li>
+            <li><a href="/industries/funeral-homes"><i class="fa-solid fa-dove"></i>Funeral Homes</a></li>
+            <li><a href="/dispensary"><i class="fa-solid fa-cannabis"></i>Dispensaries</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Cost-Share Partners
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/farmers-insurance"><i class="fa-solid fa-shield"></i>Farmers Insurance Agents</a></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-handshake-angle"></i>More partners <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PRICING GROUP -->
+    <div class="c360-mobile-group">
+      <button class="c360-mobile-group-trigger" type="button">
+        Pricing
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="c360-mobile-group-content">
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Get Found Organically
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/gbp-management#pricing"><i class="fa-solid fa-location-dot"></i>Google Business Management — <span class="c360-price-tag">$399/mo</span></a></li>
+            <li><a href="https://complete360.org/google-business-profile" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i>Google Business Setup — <span class="c360-price-tag">$399</span></a></li>
+            <li><a href="/reputation-management#c360-rep-pricing"><i class="fa-solid fa-star"></i>Reputation Management — <span class="c360-price-tag">From $199/mo</span></a></li>
+            <li><a href="/local-seo-booster#pricing"><i class="fa-solid fa-chart-line"></i>Local SEO — <span class="c360-price-tag">$1,198/yr</span></a></li>
+            <li><a href="/seo-services#c360-seo-pricing"><i class="fa-solid fa-magnifying-glass"></i>SEO Services — <span class="c360-price-tag">From $599/mo</span></a></li>
+            <li><a href="/geo-fencing#pricing"><i class="fa-solid fa-location-crosshairs"></i>Geo-Fencing — <span class="c360-price-tag">Custom</span></a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Paid Lead Generation
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/local-service-ads#pricing"><i class="fa-solid fa-shield-halved"></i>Local Service Ads — <span class="c360-price-tag">From $499</span></a></li>
+            <li><a href="/google-ppc#pricing"><i class="fa-solid fa-bullseye"></i>Google Pay-Per-Click — <span class="c360-price-tag">From $399/mo</span></a></li>
+            <li><a href="/meta-ads#pricing"><i class="fa-solid fa-bullhorn"></i>Meta Ads — <span class="c360-price-tag">From $399/mo</span></a></li>
+          </ul>
+        </div>
+
+        <!-- *** RENAMED + ProCard pricing added *** -->
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Web Presence
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/website-pricing"><i class="fa-solid fa-desktop"></i>Essentials — <span class="c360-price-tag">$999</span></a></li>
+            <li><a href="/website-pricing"><i class="fa-solid fa-star"></i>Pro — <span class="c360-price-tag">$1,499</span></a></li>
+            <li><a href="/website-pricing"><i class="fa-solid fa-crown"></i>Premium — <span class="c360-price-tag">$1,999</span></a></li>
+            <li><a href="/procard#pricing"><i class="fa-solid fa-address-card"></i>ProCard Basic — <span class="c360-price-tag">$299</span></a></li>
+            <li><a href="/procard#pricing"><i class="fa-solid fa-id-card"></i>ProCard Premium — <span class="c360-price-tag">$399</span></a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            CRM Platform
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/pricing"><i class="fa-solid fa-layer-group"></i>Compare all tiers</a></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            AI Agents <span class="c360-badge c360-badge-new" style="margin-left:6px;">New</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/ai-agents#pricing"><i class="fa-solid fa-phone-volume"></i>AI Voice Agent — <span class="c360-price-tag">$399/mo</span></a></li>
+            <li><a href="/ai-agents#pricing"><i class="fa-solid fa-wand-magic-sparkles"></i>AI Assistant — <span class="c360-price-tag">$599/mo</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RESOURCES GROUP -->
+    <div class="c360-mobile-group">
+      <button class="c360-mobile-group-trigger" type="button">
+        Resources
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="c360-mobile-group-content">
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Learn
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/video-library"><i class="fa-solid fa-film"></i>Ad Video Library</a></li>
+            <li><a href="/faq"><i class="fa-solid fa-circle-question"></i>FAQ</a></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-newspaper"></i>Blog <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-toolbox"></i>Free Tools <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-chart-simple"></i>Case Studies <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+          </ul>
+        </div>
+
+        <div class="c360-mobile-cat">
+          <button class="c360-mobile-cat-trigger" type="button">
+            Company
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <ul class="c360-mobile-cat-items">
+            <li><a href="/contact-us"><i class="fa-solid fa-envelope"></i>Contact Us</a></li>
+            <li><a href="https://portal.cmpusa.org/" target="_blank" rel="noopener"><i class="fa-solid fa-satellite-dish"></i>Geo Portal Login</a></li>
+            <li><a href="https://complete360.org/payments" target="_blank" rel="noopener"><i class="fa-solid fa-credit-card"></i>Payments</a></li>
+            <li><a href="https://apps.apple.com/us/app/lead-connector/id1564302502" target="_blank" rel="noopener"><i class="fa-solid fa-mobile-screen-button"></i>Mobile App for iPhone</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.LeadConnector&hl=en_US&gl=US" target="_blank" rel="noopener"><i class="fa-solid fa-mobile-screen-button"></i>Mobile App for Android</a></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-building"></i>About Us <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+            <li><span class="c360-mobile-disabled"><i class="fa-solid fa-briefcase"></i>Careers <span class="c360-badge c360-badge-soon" style="margin-left:auto;">Soon</span></span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="c360-mobile-footer">
+    <a href="/schedule-demo" class="c360-mobile-cta-secondary">Schedule a Call</a>
+    <button type="button" class="c360-mobile-cta c360-popup-trigger">Get Started</button>
+  </div>
+</div>
+
+<!-- ============ GET STARTED MODAL (shared desktop + mobile) ============ -->
+<div class="c360-modal" id="c360Modal" aria-hidden="true">
+  <div class="c360-modal-backdrop" data-close-modal></div>
+  <div class="c360-modal-content" role="dialog" aria-modal="true" aria-labelledby="c360ModalTitle">
+    <button type="button" class="c360-modal-close" data-close-modal aria-label="Close">&times;</button>
+    <div class="c360-modal-body">
+
+      <div class="c360-form-intro">
+        <span class="c360-form-eyebrow">Let's Talk</span>
+        <h2 class="c360-form-heading" id="c360ModalTitle">Let's grow your business.</h2>
+        <p class="c360-form-subheading">Tell us a bit about your business and we'll reach out within 1 business day to schedule a free strategy call.</p>
+      </div>
+
+      <!-- v2.0 PERF — src is deliberately data-src, NOT src.
+           A display:none iframe still downloads its src in every browser, so
+           the old markup pulled the whole GHL form app (HTML + CSS + JS +
+           fonts) on EVERY page view of the entire site, for a modal most
+           visitors never open. It is now injected on first modal open by
+           c360LoadForm() at the bottom of this block.
+           DO NOT change data-src back to src. -->
+      <div class="c360-ghl-form-wrap">
+        <iframe
+          data-src="https://link.complete360.org/widget/form/LdQRuUPar7Zwt5MhbBxi"
+          id="inline-LdQRuUPar7Zwt5MhbBxi"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="Complete360 Popup Modal <> Main Menu"
+          data-height="545"
+          data-layout-iframe-id="inline-LdQRuUPar7Zwt5MhbBxi"
+          data-form-id="LdQRuUPar7Zwt5MhbBxi"
+          title="Complete360 Popup Modal <> Main Menu">
+        </iframe>
+      </div>
+
+      <div class="c360-form-footer">
+        <i class="fa-solid fa-lock"></i>
+        <span>Your info stays private. We never share or sell data.</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- v2.0 PERF — form_embed.js used to sit here as a parser-blocking
+     <script src> with no defer, stalling HTML parsing on every page while it
+     fetched from link.complete360.org. Its only job is sizing the modal
+     iframe, so it is now loaded alongside that iframe on first modal open.
+     See c360LoadForm() below. -->
+
+<script>
+(function() {
+  /* ============ DESKTOP MEGA MENU ============ */
+  var header = document.getElementById('c360Header');
+  if (header) {
+    var navItems = header.querySelectorAll('.c360-nav-item[data-menu]');
+    var megaMenus = header.querySelectorAll('.c360-mega-menu');
+    var closeTimer = null;
+
+    function closeAllMenus() {
+      megaMenus.forEach(function(m) { m.classList.remove('c360-open'); });
+      navItems.forEach(function(n) { n.classList.remove('c360-active'); n.setAttribute('aria-expanded', 'false'); });
+    }
+
+    function openMenu(menuName) {
+      clearTimeout(closeTimer);
+      closeAllMenus();
+      var panel = header.querySelector('.c360-mega-menu[data-panel="' + menuName + '"]');
+      var navItem = header.querySelector('.c360-nav-item[data-menu="' + menuName + '"]');
+      if (panel) panel.classList.add('c360-open');
+      if (navItem) { navItem.classList.add('c360-active'); navItem.setAttribute('aria-expanded', 'true'); }
+    }
+
+    function scheduleClose() { closeTimer = setTimeout(closeAllMenus, 180); }
+
+    navItems.forEach(function(item) {
+      item.addEventListener('mouseenter', function() { openMenu(item.getAttribute('data-menu')); });
+      item.addEventListener('mouseleave', scheduleClose);
+      item.addEventListener('click', function() {
+        var menuName = item.getAttribute('data-menu');
+        var panel = header.querySelector('.c360-mega-menu[data-panel="' + menuName + '"]');
+        if (panel && panel.classList.contains('c360-open')) closeAllMenus();
+        else openMenu(menuName);
+      });
+      // v2.7: keyboard. Enter/Space toggles like a click; Escape closes.
+      item.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+        else if (e.key === 'Escape') { closeAllMenus(); item.focus(); }
+      });
+    });
+
+    megaMenus.forEach(function(menu) {
+      menu.addEventListener('mouseenter', function() { clearTimeout(closeTimer); });
+      menu.addEventListener('mouseleave', scheduleClose);
+    });
+
+    /* v3.0: Capture / Nurture / Close flipper in the CRM Platform column.
+       Hover, focus or click a pill to show that stage's links. */
+    function flip(tab) {
+      var col = tab.closest('.c360-col');
+      if (!col || tab.classList.contains('c360-flip-on')) return;
+      var n = tab.getAttribute('data-flip');
+      col.querySelectorAll('.c360-flip-tab').forEach(function(t) {
+        var on = t === tab;
+        t.classList.toggle('c360-flip-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      col.querySelectorAll('.c360-flip-pane').forEach(function(p) {
+        p.hidden = p.getAttribute('data-flip-pane') !== n;
+      });
+    }
+    ['mouseover', 'focusin', 'click'].forEach(function(evt) {
+      header.addEventListener(evt, function(e) {
+        var tab = e.target.closest && e.target.closest('.c360-flip-tab');
+        if (tab) flip(tab);
+      });
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!header.contains(e.target)) closeAllMenus();
+    });
+    // v2.7: Escape inside an open panel closes it and returns focus to its opener.
+    megaMenus.forEach(function(menu) {
+      menu.addEventListener('keydown', function(e) {
+        if (e.key !== 'Escape') return;
+        var opener = header.querySelector('.c360-nav-item[data-menu="' + menu.getAttribute('data-panel') + '"]');
+        closeAllMenus(); if (opener) opener.focus();
+      });
+    });
+  }
+
+  /* ============ MOBILE PANEL ============ */
+  var mobileToggle = document.getElementById('c360MobileToggle');
+  var mobileClose = document.getElementById('c360MobileClose');
+  var mobileBackdrop = document.getElementById('c360MobileBackdrop');
+  var mobilePanel = document.getElementById('c360MobilePanel');
+
+  function openMobilePanel() {
+    if (!mobilePanel) return;
+    mobilePanel.classList.add('c360-mobile-open');
+    mobileBackdrop.classList.add('c360-mobile-open');
+    mobilePanel.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('c360-mobile-locked');
+  }
+
+  function closeMobilePanel() {
+    if (!mobilePanel) return;
+    mobilePanel.classList.remove('c360-mobile-open');
+    mobileBackdrop.classList.remove('c360-mobile-open');
+    mobilePanel.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('c360-mobile-locked');
+  }
+
+  if (mobileToggle) mobileToggle.addEventListener('click', openMobilePanel);
+  if (mobileClose) mobileClose.addEventListener('click', closeMobilePanel);
+  if (mobileBackdrop) mobileBackdrop.addEventListener('click', closeMobilePanel);
+
+  /* v2.0 PERF — one delegated handler replaces ~163 individual listeners.
+     The old code attached a click listener to every <a> in the mobile panel
+     (138 of them), plus one per group trigger and per category trigger, at
+     page load — on every page, including desktop where the panel is
+     display:none and can never be clicked. */
+  if (mobilePanel) {
+    mobilePanel.addEventListener('click', function(e) {
+      var groupTrigger = e.target.closest('.c360-mobile-group-trigger');
+      if (groupTrigger) {
+        groupTrigger.closest('.c360-mobile-group').classList.toggle('c360-mobile-expanded');
+        return;
+      }
+      var catTrigger = e.target.closest('.c360-mobile-cat-trigger');
+      if (catTrigger) {
+        catTrigger.closest('.c360-mobile-cat').classList.toggle('c360-mobile-expanded');
+        return;
+      }
+      if (e.target.closest('a[href]')) setTimeout(closeMobilePanel, 50);
+    });
+  }
+
+  /* ============ GET STARTED MODAL ============ */
+  var modal = document.getElementById('c360Modal');
+
+  /* v2.0 PERF — the form iframe and form_embed.js are fetched the first time
+     the modal opens, not on page load. Previously both loaded on every page
+     view sitewide for a modal most visitors never touch.
+     Order matters: the script registers the postMessage listener that resizes
+     the iframe, so it goes in before the iframe starts loading. */
+  var formLoaded = false;
+  function c360LoadForm() {
+    if (formLoaded) return;
+    formLoaded = true;
+    var frame = document.getElementById('inline-LdQRuUPar7Zwt5MhbBxi');
+    if (!frame) return;
+    var s = document.createElement('script');
+    s.src = 'https://link.complete360.org/js/form_embed.js';
+    s.onload = s.onerror = function () {
+      /* load the form even if the sizing script fails — a form that is the
+         wrong height still works; a form that never loads does not. */
+      if (!frame.src) frame.src = frame.getAttribute('data-src');
+    };
+    document.body.appendChild(s);
+    /* safety net: if the script hangs, don't leave the user staring at a
+       blank modal. */
+    setTimeout(function () {
+      if (!frame.src) frame.src = frame.getAttribute('data-src');
+    }, 1200);
+  }
+
+  /* Warm the connection on intent (hover/touch of any Get Started button) so
+     the lazy load doesn't pay DNS + TLS from cold when it fires. */
+  var warmed = false;
+  function c360Warm() {
+    if (warmed) return;
+    warmed = true;
+    ['preconnect', 'dns-prefetch'].forEach(function (rel) {
+      var l = document.createElement('link');
+      l.rel = rel;
+      l.href = 'https://link.complete360.org';
+      l.crossOrigin = '';
+      document.head.appendChild(l);
+    });
+  }
+  document.addEventListener('mouseover', function (e) {
+    if (e.target.closest && e.target.closest('.c360-popup-trigger')) c360Warm();
+  }, { passive: true, once: false });
+  document.addEventListener('touchstart', function (e) {
+    if (e.target.closest && e.target.closest('.c360-popup-trigger')) c360Warm();
+  }, { passive: true });
+
+  function openModal() {
+    if (!modal) return;
+    c360LoadForm();
+    modal.classList.add('c360-modal-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('c360-modal-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  /* v2.0 PERF — delegated. Also means any .c360-popup-trigger added to a page
+     AFTER this script runs still works, which the old querySelectorAll loop
+     could not do. */
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.c360-popup-trigger')) {
+      e.preventDefault();
+      var isMobileOpen = mobilePanel && mobilePanel.classList.contains('c360-mobile-open');
+      if (isMobileOpen) {
+        closeMobilePanel();
+        setTimeout(openModal, 320);
+      } else {
+        openModal();
+      }
+      return;
+    }
+    if (e.target.closest('[data-close-modal]')) closeModal();
+  });
+
+  /* ============ GLOBAL ESC KEY ============ */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (header) header.querySelectorAll('.c360-mega-menu').forEach(function(m) { m.classList.remove('c360-open'); });
+      closeMobilePanel();
+      closeModal();
+    }
+  });
+})();
+</script>
+<!-- ============================================================
+     END COMPLETE360 MEGA MENU v3.0
+
+     FOOTER UPDATE REQUIRED (c360-footer):
+     In Column 2 (Marketing Services), add ProCard after Website Pricing:
+       <li><a href="/procard"><i class="fa-solid fa-address-card"></i>ProCard</a></li>
+     ============================================================ -->
+
+
+
+
+<!-- ============================================================
+     COMPLETE360 HEADER SEARCH (Command Palette) — v2.0  (dark, tabs + tiles)
+     Requires the main header v3.0 on the page: it reads the column markup
+     (.c360-col / .c360-mi) of the four mega menus at runtime, so it stays in
+     sync as links are added or renamed. Injects its own trigger buttons.
+
+     Prefix: c360s-
+
+     v2.0 (2026-12-02):
+     - Dark restyle to match header v3.0.
+     - Opening the palette shows four tabs (Solutions, Industries, Pricing,
+       Resources) with one tile per menu category. A tile opens that
+       category's links; "← All ..." goes back. Typing searches as before.
+     - Typed results still leave Pricing out (INDEXED_PANELS): its rows
+       duplicate Solutions and sales wants results to open the product page.
+       The Pricing TAB is browse-only.
+     - Result rows no longer show Font Awesome icons (the menu has none now).
+     - Keyboard unchanged: Cmd/Ctrl+K or "/" opens; Up/Down move; Enter
+       opens; Esc closes.
+     ============================================================ -->
+
+<style>
+.c360s-root { font-family: 'Poppins', 'Helvetica Neue', sans-serif; }
+.c360s-root *, .c360s-overlay * { box-sizing: border-box; }
+.c360s-overlay { position: fixed; inset: 0; z-index: 10000; display: none; }
+.c360s-overlay.c360s-open { display: block; }
+.c360s-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); }
+.c360s-panel {
+  position: relative;
+  width: calc(100% - 32px); max-width: 640px; max-height: 76vh;
+  margin: 12vh auto 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #111114; color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.c360s-inputwrap { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #C3C3C8; }
+.c360s-input {
+  flex: 1; min-width: 0; height: auto; margin: 0; padding: 0;
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important;
+  color: #fff !important; font-family: inherit; font-size: 17px; font-weight: 500; line-height: 1.3;
+}
+.c360s-input::placeholder { color: #8E8E96; }
+.c360s-esc { padding: 4px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #C3C3C8; font-size: 11px; font-weight: 500; cursor: pointer; }
+.c360s-tabs { display: flex; gap: 4px; margin: 12px 16px 4px; padding: 4px; border-radius: 50px; background: rgba(255, 255, 255, 0.06); }
+.c360s-tab {
+  flex: 1; min-height: 36px; padding: 6px 8px; border: 0; border-radius: 50px;
+  background: none; color: #C3C3C8;
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.c360s-tab:hover { color: #fff; }
+.c360s-tab[aria-selected="true"] { background: #fff; color: #18181C; }
+.c360s-results { overflow-y: auto; padding: 8px; }
+.c360s-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 8px; }
+.c360s-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  min-height: 140px; padding: 16px; border: 0; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1.35; text-align: left;
+  cursor: pointer; transition: background 0.2s ease, box-shadow 0.25s ease;
+}
+.c360s-tile svg {
+  box-sizing: content-box; width: 26px; height: 26px; padding: 10px; margin-bottom: 8px;
+  border-radius: 13px; background: linear-gradient(145deg, #1C9A38, #0E5E1D); color: #fff;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 16px -6px rgba(40, 190, 80, 0.55);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.c360s-tile svg .c360s-d { fill: rgba(255, 255, 255, 0.26); }
+.c360s-tile small { font-size: 12px; font-weight: 400; line-height: 1.4; color: #A9A9B2; }
+.c360s-tile:hover, .c360s-tile:focus-visible {
+  background: rgba(255, 255, 255, 0.08); outline: 0;
+  box-shadow: inset 0 0 0 1px rgba(190, 205, 255, 0.25), -6px 2px 18px -4px rgba(40, 190, 80, 0.4), 6px -2px 20px -4px rgba(95, 120, 255, 0.5);
+}
+.c360s-tile:hover svg, .c360s-tile:focus-visible svg { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 20px rgba(40, 190, 80, 0.7); }
+.c360s-back { margin: 4px 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: #C3C3C8; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.c360s-back:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.c360s-label { padding: 10px 12px 4px; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #8E8E96; }
+.c360s-result {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 8px 12px; border-radius: 8px;
+  color: #E8E8E8; text-decoration: none;
+}
+.c360s-result.c360s-active { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.c360s-result-text { min-width: 0; }
+.c360s-result-title { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: inherit; }
+.c360s-result-title mark { background: none; color: #7FD890; }
+.c360s-result-meta { margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: #8E8E96; }
+.c360s-result-crumb { color: #A9A9B2; }
+.c360s-result-arrow { flex: none; opacity: 0; color: #C3C3C8; }
+.c360s-result.c360s-active .c360s-result-arrow { opacity: 1; }
+.c360s-hint, .c360s-empty { padding: 18px 12px; font-size: 14px; color: #8E8E96; }
+.c360s-legend { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #8E8E96; }
+.c360s-legend kbd { display: inline-block; margin-right: 4px; padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); color: #C3C3C8; font-family: inherit; font-size: 11px; }
+.c360s-trigger {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px 9px 14px; border: 0; border-radius: 50px;
+  background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #E8E8E8; font-size: 14px; font-weight: 500; line-height: 18px; cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.c360s-trigger:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), -6px 1px 16px -4px rgba(40, 190, 80, 0.4), 6px -1px 18px -4px rgba(95, 120, 255, 0.5);
+}
+.c360s-kbd { padding: 2px 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #C3C3C8; font-size: 11px; font-weight: 500; }
+.c360s-mtrigger {
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px;
+  background: none; color: #fff; cursor: pointer;
+}
+.c360s-mtrigger:hover { background: rgba(255, 255, 255, 0.08); }
+/* The bar is capped at 1440px, so there is never room for the word "Search" next to the icon. */
+.c360s-trigger-label { display: none; }
+@media (max-width: 1180px) {
+  .c360s-mtrigger { display: inline-flex; }
+  .c360s-legend { display: none; }
+}
+@media (max-width: 699px) {
+  .c360s-panel { margin-top: 8vh; max-height: 84vh; }
+  .c360s-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c360s-tab { font-size: 12px; padding: 6px 4px; }
+}
+</style>
+
+<!-- Overlay markup (built once; triggers injected via JS) -->
+<div class="c360s-root">
+  <div class="c360s-overlay" id="c360sOverlay" aria-hidden="true">
+    <div class="c360s-backdrop" data-c360s-close></div>
+    <div class="c360s-panel" role="dialog" aria-modal="true" aria-label="Search Complete360">
+      <div class="c360s-inputwrap">
+        <svg class="c360-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" class="c360s-input" id="c360sInput"
+               placeholder="Search services, pricing, tools…"
+               autocomplete="off" spellcheck="false"
+               aria-label="Search" aria-controls="c360sResults">
+        <span class="c360s-esc" data-c360s-close>Esc</span>
+      </div>
+      <div class="c360s-tabs" id="c360sTabs" role="tablist" aria-label="Browse by menu"></div>
+      <div class="c360s-results" id="c360sResults"></div>
+      <div class="c360s-legend">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function init() {
+    var header = document.querySelector('.c360-header');
+    var overlay = document.getElementById('c360sOverlay');
+    var input = document.getElementById('c360sInput');
+    var resultsEl = document.getElementById('c360sResults');
+    var tabsEl = document.getElementById('c360sTabs');
+    if (!overlay || !input || !resultsEl || !tabsEl) return;
+
+    var SEARCH_ICON = '<svg class="c360-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+    var ARROW = '<svg class="c360s-result-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    /* Tile icons, picked by data-ico on each .c360-col in the header. */
+    var ICONS = [
+      '<path class="c360s-d" d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+      '<path class="c360s-d" d="M4 9.500v5h3l8 4.500V5L7 9.500z"/><path d="M18 9a4 4 0 0 1 0 6M7 14.500l1 5h2.500l-.8-4"/>',
+      '<rect class="c360s-d" x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M6.500 6.500h.01M9.500 6.500h.01"/><path d="M11 12.500l5.500 2-2.300.9-.9 2.300z"/>',
+      '<path class="c360s-d" d="M3.500 4.500h17l-6.500 8v6l-4 2v-8z"/>',
+      '<path class="c360s-d" d="M10 3.500l1.800 4.700 4.700 1.800-4.700 1.800L10 16.500l-1.800-4.700L3.500 10l4.700-1.800z"/><path d="M18 14l.9 2.100 2.100.9-2.100.9L18 20l-.9-2.100L15 17l2.100-.9z"/>',
+      '<path class="c360s-d" d="M4 10v10h16V10"/><path d="M3 10l1.500-5.500h15L21 10a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/>',
+      '<path class="c360s-d" d="M14.500 5.500a4 4 0 0 0-5 5L3 17l4 4 6.500-6.500a4 4 0 0 0 5-5l-2.500 2.500-3-3z"/>',
+      '<path class="c360s-d" d="M5 10.500V20h14v-9.500"/><path d="M3 11.500l9-7.500 9 7.500M10 20v-5.500h4V20"/>',
+      '<rect class="c360s-d" x="3" y="7" width="18" height="13" rx="2.500"/><path d="M9 7V5.500A1.500 1.500 0 0 1 10.500 4h3A1.500 1.500 0 0 1 15 5.500V7M3 13h18M12 12v2"/>',
+      '<rect class="c360s-d" x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/>',
+      '<path d="M4.500 14v-2a7.500 7.500 0 0 1 15 0v2"/><rect class="c360s-d" x="3" y="13" width="4" height="6" rx="1.500"/><rect class="c360s-d" x="17" y="13" width="4" height="6" rx="1.500"/><path d="M19 19c0 1.500-1.500 2.500-4 2.500h-2"/>',
+      '<circle class="c360s-d" cx="9" cy="12" r="5.500"/><circle cx="15" cy="12" r="5.500"/>'
+    ];
+
+    /* ---------- helpers ---------- */
+    function txt(node) {
+      return node ? node.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+    function cleanTitle(node) {
+      // clone so we can strip badges/price lines/icons without touching the DOM
+      var c = node.cloneNode(true);
+      c.querySelectorAll('.c360-badge, .c360-mi-p, .c360-price-tag, svg')
+        .forEach(function (b) { b.remove(); });
+      return txt(c);
+    }
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    }
+    var MENU_LABELS = { solutions: 'Solutions', industries: 'Industries', pricing: 'Pricing', resources: 'Resources' };
+
+    /* ---------- build the index + the browse data from the mega-menu DOM ----------
+       Built on FIRST OPEN, not at page load (v1.2 perf rule, unchanged). */
+    var INDEX = [];
+    var BROWSE = [];          // [{key, label, cols:[{title, hint, ico, items:[...] }]}]
+    var indexBuilt = false;
+    function buildIndex() {
+      if (indexBuilt) return;
+      indexBuilt = true;
+      var seen = {};
+      function push(item) {
+        if (!item.title || !item.href || item.href === '#') return;
+        var key = item.href + '|' + item.title.toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        INDEX.push(item);
+      }
+
+      // Which mega-menus feed TYPED search. 'pricing' is intentionally OFF:
+      // its rows duplicate Solutions (e.g. "google" would list a product
+      // twice) and the sales team wants results to land on the PRODUCT page,
+      // not a #pricing anchor. The Pricing tab still lets people browse it.
+      var INDEXED_PANELS = ['solutions', 'industries', 'resources'];
+
+      if (header) {
+        header.querySelectorAll('.c360-mega-menu').forEach(function (menu) {
+          var panelKey = menu.getAttribute('data-panel');
+          var top = MENU_LABELS[panelKey] || '';
+          var tab = { key: panelKey, label: top, cols: [] };
+          menu.querySelectorAll('.c360-col').forEach(function (col) {
+            var section = cleanTitle(col.querySelector('.c360-col-title'));
+            var c = { title: section, hint: col.getAttribute('data-hint') || '', ico: parseInt(col.getAttribute('data-ico'), 10) || 0, items: [] };
+            col.querySelectorAll('a[href]').forEach(function (a) {
+              if (a.classList.contains('c360-col-more')) return;   // skip "View Pricing →" style links
+              var price = a.querySelector('.c360-mi-p');
+              var item = {
+                title: cleanTitle(a),
+                desc: a.getAttribute('data-d') || (price ? txt(price) : ''),
+                href: a.getAttribute('href'),
+                blank: a.getAttribute('target') === '_blank',
+                top: top, section: section
+              };
+              c.items.push(item);
+              if (INDEXED_PANELS.indexOf(panelKey) !== -1) push(item);
+            });
+            tab.cols.push(c);
+          });
+          BROWSE.push(tab);
+        });
+      }
+
+      // Curated supplements — destinations that only exist as CTAs / logo.
+      [
+        { title: 'Home', href: '/', top: '', section: '' },
+        { title: 'Schedule a Demo', href: '/schedule-demo', top: 'Company', section: '' },
+        { title: 'Contact Us', href: '/contact-us', top: 'Company', section: '' }
+      ].forEach(function (i) { i.desc = i.desc || ''; push(i); });
+
+      tabsEl.innerHTML = BROWSE.map(function (t, n) {
+        return '<button type="button" class="c360s-tab" role="tab" data-tab="' + n + '">' + esc(t.label) + '</button>';
+      }).join('');
+    }
+
+    /* ---------- search ---------- */
+    function runSearch(q) {
+      q = q.trim().toLowerCase();
+      if (!q) return [];
+      var toks = q.split(/\s+/);
+      var scored = [];
+      INDEX.forEach(function (it) {
+        var hay = (it.title + ' ' + it.desc + ' ' + it.section + ' ' + it.top).toLowerCase();
+        if (!toks.every(function (t) { return hay.indexOf(t) !== -1; })) return;
+        var tl = it.title.toLowerCase();
+        var score = 0;
+        if (tl.indexOf(q) === 0) score = 3;
+        else if (tl.indexOf(q) !== -1) score = 2;
+        else if (tl.indexOf(toks[0]) !== -1) score = 1;
+        scored.push({ it: it, score: score });
+      });
+      scored.sort(function (a, b) {
+        return b.score - a.score || a.it.title.length - b.it.title.length;
+      });
+      return scored.slice(0, 8).map(function (s) { return s.it; });
+    }
+
+    function highlight(title, q) {
+      var i = title.toLowerCase().indexOf(q.trim().toLowerCase());
+      if (i === -1 || !q.trim()) return esc(title);
+      var len = q.trim().length;
+      return esc(title.slice(0, i)) + '<mark>' +
+             esc(title.slice(i, i + len)) + '</mark>' + esc(title.slice(i + len));
+    }
+
+    /* ---------- render ---------- */
+    var current = [];
+    var activeIdx = -1;
+    var tabIdx = 0;      // which tab the browse view shows
+    var colIdx = -1;     // -1 = tiles; otherwise the open category
+
+    function rowsHTML(items, q, withCrumb) {
+      return items.map(function (it, idx) {
+        var crumb = withCrumb ? [it.top, it.section].filter(Boolean).join(' › ') : '';
+        var meta = crumb
+          ? '<span class="c360s-result-crumb">' + esc(crumb) + '</span>' + (it.desc ? ' · ' + esc(it.desc) : '')
+          : esc(it.desc || '');
+        return '<a class="c360s-result' + (idx === 0 ? ' c360s-active' : '') +
+          '" href="' + esc(it.href) + '"' + (it.blank ? ' target="_blank" rel="noopener"' : '') +
+          ' data-idx="' + idx + '">' +
+          '<span class="c360s-result-text">' +
+          '<p class="c360s-result-title">' + highlight(it.title, q) + '</p>' +
+          (meta ? '<p class="c360s-result-meta">' + meta + '</p>' : '') +
+          '</span>' + ARROW + '</a>';
+      }).join('');
+    }
+
+    function setTabs(on) {
+      tabsEl.querySelectorAll('.c360s-tab').forEach(function (b, n) {
+        b.setAttribute('aria-selected', on && n === tabIdx ? 'true' : 'false');
+      });
+    }
+
+    /* Browse view: tiles for the current tab, or one category's links. */
+    function renderBrowse() {
+      var tab = BROWSE[tabIdx];
+      setTabs(true);
+      if (!tab) { current = []; activeIdx = -1; resultsEl.innerHTML = '<div class="c360s-hint">Start typing to search services, pricing, and tools…</div>'; return; }
+      if (colIdx > -1 && tab.cols[colIdx]) {
+        var col = tab.cols[colIdx];
+        current = col.items;
+        activeIdx = current.length ? 0 : -1;
+        resultsEl.innerHTML =
+          '<button type="button" class="c360s-back" data-back="1">← All ' + esc(tab.label.toLowerCase()) + '</button>' +
+          '<div class="c360s-label">' + esc(col.title) + '</div>' + rowsHTML(col.items, '', false);
+        return;
+      }
+      current = []; activeIdx = -1;
+      resultsEl.innerHTML = '<div class="c360s-tiles">' + tab.cols.map(function (c, n) {
+        return '<button type="button" class="c360s-tile" data-tile="' + n + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[c.ico] || ICONS[0]) + '</svg>' +
+          esc(c.title) + (c.hint ? '<small>' + esc(c.hint) + '</small>' : '') + '</button>';
+      }).join('') + '</div>';
+    }
+
+    function render(items, q) {
+      if (!q.trim()) { renderBrowse(); return; }
+      setTabs(false);
+      current = items;
+      activeIdx = items.length ? 0 : -1;
+      if (!items.length) {
+        resultsEl.innerHTML = '<div class="c360s-empty">No matches for “' + esc(q) + '”</div>';
+        return;
+      }
+      resultsEl.innerHTML = rowsHTML(items, q, true);
+    }
+
+    function setActive(idx) {
+      var nodes = resultsEl.querySelectorAll('.c360s-result');
+      if (!nodes.length) return;
+      activeIdx = Math.max(0, Math.min(idx, nodes.length - 1));
+      nodes.forEach(function (n, i) {
+        n.classList.toggle('c360s-active', i === activeIdx);
+      });
+      var active = nodes[activeIdx];
+      if (active) active.scrollIntoView({ block: 'nearest' });
+    }
+
+    function go() {
+      if (activeIdx > -1 && current[activeIdx]) {
+        var it = current[activeIdx];
+        if (it.blank) window.open(it.href, '_blank', 'noopener');
+        else window.location.href = it.href;
+      }
+    }
+
+    /* ---------- open / close ---------- */
+    function open() {
+      buildIndex();               /* deferred until now (no-op after 1st) */
+      overlay.classList.add('c360s-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      tabIdx = 0; colIdx = -1;
+      render([], '');
+      setTimeout(function () { input.focus(); }, 30);
+    }
+    function close() {
+      overlay.classList.remove('c360s-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    function isOpen() { return overlay.classList.contains('c360s-open'); }
+
+    /* ---------- wiring ---------- */
+    input.addEventListener('input', function () {
+      colIdx = -1;
+      render(runSearch(input.value), input.value);
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(); }
+    });
+
+    /* One delegated listener each for the tabs and the results area. */
+    tabsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tab]');
+      if (!b) return;
+      tabIdx = parseInt(b.getAttribute('data-tab'), 10);
+      colIdx = -1;
+      input.value = '';
+      renderBrowse();
+    });
+    resultsEl.addEventListener('click', function (e) {
+      var tile = e.target.closest('[data-tile]');
+      if (tile) { colIdx = parseInt(tile.getAttribute('data-tile'), 10); renderBrowse(); return; }
+      if (e.target.closest('[data-back]')) { colIdx = -1; renderBrowse(); }
+    });
+    resultsEl.addEventListener('mousemove', function (e) {
+      var r = e.target.closest('.c360s-result');
+      if (r) {
+        var i = parseInt(r.getAttribute('data-idx'), 10);
+        if (i !== activeIdx) setActive(i);
+      }
+    });
+
+    overlay.querySelectorAll('[data-c360s-close]').forEach(function (el) {
+      el.addEventListener('click', close);
+    });
+
+    // Inject desktop trigger into the CTA group (first, before the phone number)
+    var ctaGroup = header && header.querySelector('.c360-cta-group');
+    if (ctaGroup) {
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'c360s-trigger c360s-root';
+      trigger.setAttribute('aria-label', 'Search');
+      trigger.innerHTML = SEARCH_ICON +
+        '<span class="c360s-trigger-label">Search</span>' +
+        '<span class="c360s-kbd">⌘K</span>';
+      ctaGroup.insertBefore(trigger, ctaGroup.firstChild);
+      trigger.addEventListener('click', open);
+    }
+
+    // Inject mobile trigger before the bar's Get Started button / hamburger
+    var mHeader = document.querySelector('.c360-mobile-header');
+    var mToggle = document.getElementById('c360MobileToggle');
+    if (mHeader && mToggle) {
+      var mBtn = document.createElement('button');
+      mBtn.type = 'button';
+      mBtn.className = 'c360s-mtrigger c360s-root';
+      mBtn.setAttribute('aria-label', 'Search');
+      mBtn.innerHTML = SEARCH_ICON;
+      mHeader.insertBefore(mBtn, mHeader.querySelector('.c360-mobile-bar-cta') || mToggle);
+      mBtn.addEventListener('click', open);
+    }
+
+    // Global shortcuts: Cmd/Ctrl+K and "/"
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        isOpen() ? close() : open();
+        return;
+      }
+      if (e.key === 'Escape' && isOpen()) { close(); return; }
+      if (e.key === '/' && !isOpen()) {
+        var t = e.target;
+        var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || (t && t.isContentEditable)) return;
+        e.preventDefault();
+        open();
+      }
+    });
+
+    // Swap the ⌘/Ctrl label on non-Mac
+    if (!/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+      var kbd = document.querySelector('.c360s-kbd');
+      if (kbd) kbd.textContent = 'Ctrl K';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- ============================================================
+     END COMPLETE360 HEADER SEARCH v2.1
+     ============================================================ -->
+
+<script>
+/* Site-wide motion (header v2.4): ease <details> FAQ items open/closed.
+   Delegated on document so it works for every page section, whenever it
+   loads. Skips anything that isn't "summary + one answer element". */
+(function(){
+  window.c360Motion=true;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('animate' in Element.prototype)) return;
+  document.addEventListener('click',function(e){
+    var sum=e.target.closest('summary'); if(!sum) return;
+    var d=sum.parentElement; if(!d||d.tagName!=='DETAILS') return;
+    var body=sum.nextElementSibling; if(!body||body.nextElementSibling) return;
+    if(e.target.closest('a,button,input')) return;
+    e.preventDefault();
+    if(d._c360anim) d._c360anim.cancel();
+    d.classList.add('c360-anim');
+    var h;
+    if(d.open){
+      h=body.offsetHeight;
+      d._c360anim=body.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)'});
+      d._c360anim.onfinish=function(){ d.open=false; d.classList.remove('c360-anim'); d._c360anim=null; };
+    }else{
+      d.open=true; h=body.offsetHeight;
+      d._c360anim=body.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:320,easing:'cubic-bezier(.22,.8,.3,1)'});
+      d._c360anim.onfinish=function(){ d.classList.remove('c360-anim'); d._c360anim=null; };
+    }
+  });
+})();
+</script>
