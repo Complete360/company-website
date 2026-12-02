@@ -1,9 +1,34 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Local SEO Booster
-     c360-local-seo-booster-v2.7.html
+     c360-local-seo-booster-v2.8.html
      GHL: Paste into Custom Code block on /local-seo-booster page.
      Poppins + Font Awesome 6.5.1 loaded via global header.
      Pairs visually with: Homepage v3.9
+
+     v2.8 (2026-12-01): PageSpeed fixes only (report 2026-12-01: desktop 75
+       with layout shift 0.424; mobile 91; Accessibility 96). No content or
+       design change.
+       1. Hero image: width/height added (1384 x 1184) so its space is held
+          before it loads. It was the cause of the desktop layout shift (the
+          whole hero grew when the 700 KB image arrived). fetchpriority=high.
+          Wrapped in <picture> so phones/tablets (<= 980px, where the image
+          is hidden) no longer download it at all.
+       2. Free audit widget script loads after the visitor's first scroll,
+          when its section is near (was loading Vue, Flowbite and the Inter
+          font on page open).
+       3. Reviews widget (script + iframe) loads the same way; iframe titled
+          (Accessibility: frame-title); noscript fallback.
+       4. Eight brand icons (Google, Apple, Microsoft, Yelp, Facebook) are
+          inline SVG, so the page no longer downloads fa-brands-400 (116 KB).
+       5. Background orbs: the page-wide decorative circles were placed by
+          "top: N%" of the whole page, so every time the page got taller while
+          loading (widgets, images) they all slid down. PageSpeed counted
+          that as the layout shift (0.413 of the 0.424). A small script now
+          holds each orb in place with a transform and re-places it when the
+          page height changes. The orbs also stay hidden for the instant the
+          page is still being built, then appear already in position.
+       STILL TO DO (needs new files): the three PNGs on this page are
+       0.6-0.7 MB each; convert to WebP and swap the URLs.
 
      v2.7 (2026-11-10): policy alignment (Return & Refund Policy v2.1): 10 days' written notice to cancel, prepaid plans non-refundable from purchase. 
        Monthly card tagline and the cancellation FAQ updated (was "cancel anytime",
@@ -178,6 +203,10 @@
    read as an organic scatter. White sections are transparent so they show
    through; navy/tint sections cover the ones behind them. */
 .c360-lsb-orbfield { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+/* v2.8: orbs stay hidden until the whole page has been read and the script at
+   the end has pinned them (they were sliding down as the page built up). */
+.c360-lsb-js .c360-lsb-orbfield { visibility: hidden; }
+.c360-lsb-js .c360-lsb-orbfield.c360-lsb-orbs-ready { visibility: visible; }
 .c360-lsb-depth { background: transparent; position: relative; overflow: hidden; }
 .c360-lsb-depth::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 /* Washes stay edge-safe (centred + faded) so sections still meet white-on-white. */
@@ -362,13 +391,16 @@ section.c360-lsb-hero {
 .c360-lsb-micro-item i { color: #2ecc52; }
 /* Hero image panel */
 .c360-lsb-hero-img-wrap { position: relative; }
+/* v2.8: inline SVG brand marks (replace fa-brands glyphs); size/colour inherit */
+.c360-lsb-bi { display: inline-block; line-height: 1; font-style: normal; vertical-align: -0.125em; }
+.c360-lsb-bi svg { display: block; height: 1em; }
 /* v2.2 — the graphic carries its own dark background, so the radius + the glow
    behind it read as a blue framed box on the hero. Both removed. A light 4%
    edge feather melts the image's own edges into the hero so there's no visible
    rectangle. (For a perfectly clean edge, export this graphic as a transparent
    PNG and the mask can be dropped entirely.) */
 .c360-lsb-hero-img-wrap img {
-  width: 100%; display: block;
+  width: 100%; height: auto; display: block; /* v2.8: height auto + width/height attrs hold the space */
   -webkit-mask-image:
     linear-gradient(to right,  transparent 0, #000 4%, #000 96%, transparent 100%),
     linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
@@ -1244,11 +1276,16 @@ section.c360-lsb-cta {
 
       <!-- RIGHT — Hero image (enlarged; self-contained graphic, soft glow) -->
       <div class="c360-lsb-hero-img-wrap">
-        <img
-          src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/662ef1cf8f22b94e5a389fc8.png"
-          alt="Local SEO Booster — 70+ directory and AI platform listings"
-          loading="eager"
-        >
+        <!-- v2.8: phones/tablets hide this image, so they get a 1px blank instead of the download -->
+        <picture>
+          <source media="(max-width: 980px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          <img
+            src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/662ef1cf8f22b94e5a389fc8.png"
+            alt="Local SEO Booster — 70+ directory and AI platform listings"
+            width="1384" height="1184"
+            loading="eager" fetchpriority="high" decoding="async"
+          >
+        </picture>
         <!-- v2.2 — banner pill restored (HTML overlay, not baked into the image). -->
         <div class="c360-lsb-hero-img-badge">
           <div class="c360-lsb-hero-img-badge-item">
@@ -1344,7 +1381,8 @@ section.c360-lsb-cta {
         </div>
       </div>
       <div class="c360-lsb-audit-widget c360-lsb-reveal" style="--rd:0.12s;">
-        <script src="https://services.leadconnectorhq.com/prospecting/client/widget-embed.js" data-widget-id="699344169ea04eda0c083b63"></script>
+        <!-- v2.8: audit widget script is added here after the first scroll (see script at the end) -->
+        <span id="c360LsbAuditSlot" hidden></span>
       </div>
     </div>
   </div>
@@ -1466,21 +1504,21 @@ section.c360-lsb-cta {
             </div>
           </div>
           <div class="c360-lsb-platform-pill">
-            <div class="c360-lsb-platform-ico" style="background:#ea4335;"><i class="fa-brands fa-google"></i></div>
+            <div class="c360-lsb-platform-ico" style="background:#ea4335;"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false" style="width:0.953em"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i></div>
             <div class="c360-lsb-platform-text">
               <strong>Google &amp; Google Maps</strong>
               <span>Local Pack &amp; map rankings</span>
             </div>
           </div>
           <div class="c360-lsb-platform-pill">
-            <div class="c360-lsb-platform-ico" style="background:#555;"><i class="fa-brands fa-apple"></i></div>
+            <div class="c360-lsb-platform-ico" style="background:#555;"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 384 512" fill="currentColor" focusable="false" style="width:0.75em"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></i></div>
             <div class="c360-lsb-platform-text">
               <strong>Apple Maps &amp; Siri</strong>
               <span>Every iPhone local search</span>
             </div>
           </div>
           <div class="c360-lsb-platform-pill">
-            <div class="c360-lsb-platform-ico" style="background:#0078d4;"><i class="fa-brands fa-microsoft"></i></div>
+            <div class="c360-lsb-platform-ico" style="background:#0078d4;"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false" style="width:0.875em"><path d="M0 32h214.6v214.6H0V32zm233.4 0H448v214.6H233.4V32zM0 265.4h214.6V480H0V265.4zm233.4 0H448V480H233.4V265.4z"/></svg></i></div>
             <div class="c360-lsb-platform-text">
               <strong>Bing &amp; Copilot</strong>
               <span>Microsoft search ecosystem</span>
@@ -1582,11 +1620,11 @@ section.c360-lsb-cta {
             <div class="c360-lsb-dir-count-label">Directories &amp; AI<br>platforms covered</div>
           </div>
           <div class="c360-lsb-dir-icons">
-            <div class="c360-lsb-dir-dot"><i class="fa-brands fa-google"></i></div>
-            <div class="c360-lsb-dir-dot"><i class="fa-brands fa-apple"></i></div>
-            <div class="c360-lsb-dir-dot"><i class="fa-brands fa-microsoft"></i></div>
-            <div class="c360-lsb-dir-dot"><i class="fa-brands fa-yelp"></i></div>
-            <div class="c360-lsb-dir-dot"><i class="fa-brands fa-facebook"></i></div>
+            <div class="c360-lsb-dir-dot"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false" style="width:0.953em"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i></div>
+            <div class="c360-lsb-dir-dot"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 384 512" fill="currentColor" focusable="false" style="width:0.75em"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></i></div>
+            <div class="c360-lsb-dir-dot"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor" focusable="false" style="width:0.875em"><path d="M0 32h214.6v214.6H0V32zm233.4 0H448v214.6H233.4V32zM0 265.4h214.6V480H0V265.4zm233.4 0H448V480H233.4V265.4z"/></svg></i></div>
+            <div class="c360-lsb-dir-dot"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 384 512" fill="currentColor" focusable="false" style="width:0.75em"><path d="M42.9 240.32l99.62 48.61c19.2 9.4 16.2 37.51-4.5 42.71L30.5 358.45a22.79 22.79 0 0 1-28.21-19.6 197.16 197.16 0 0 1 9-85.32 22.8 22.8 0 0 1 31.61-13.21zm44 239.25a199.45 199.45 0 0 0 79.42 32.11A22.78 22.78 0 0 0 192.94 490l3.9-110.82c.7-21.3-25.5-31.91-39.81-16.1l-74.21 82.4a22.82 22.82 0 0 0 4.09 34.09zm145.34-109.92l58.81 94a22.93 22.93 0 0 0 34 5.5 198.36 198.36 0 0 0 52.71-67.61A23 23 0 0 0 364.17 370l-105.42-34.26c-20.31-6.5-37.81 15.8-26.51 33.91zm148.33-132.23a197.44 197.44 0 0 0-50.41-69.31 22.85 22.85 0 0 0-34 4.4l-62 91.92c-11.9 17.7 4.7 40.61 25.2 34.71L366 268.63a23 23 0 0 0 14.61-31.21zM62.11 30.18a22.86 22.86 0 0 0-9.9 32l104.12 180.44c11.7 20.2 42.61 11.9 42.61-11.4V22.88a22.67 22.67 0 0 0-24.5-22.8 320.37 320.37 0 0 0-112.33 30.1z"/></svg></i></div>
+            <div class="c360-lsb-dir-dot"><i class="c360-lsb-bi" aria-hidden="true"><svg viewBox="0 0 512 512" fill="currentColor" focusable="false" style="width:1.0em"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"/></svg></i></div>
             <div class="c360-lsb-dir-dot" style="font-size:9px;font-family:'Poppins',sans-serif;font-weight:700;color:rgba(255,255,255,0.5);">+65</div>
           </div>
         </div>
@@ -1897,14 +1935,15 @@ section.c360-lsb-cta {
       <h2>Real results from real businesses</h2>
       <p>147 Google reviews from local business owners across the country.</p>
     </div>
-    <script type='text/javascript' defer src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-    <iframe
-      class='lc_reviews_widget'
-      loading='lazy'
-      src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u'
-      frameborder='0' scrolling='no'
-      style='min-width:100%;width:100%;min-height:420px;display:block;'>
-    </iframe>
+    <!-- v2.8: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360LsbReviewsSlot" style="min-height:420px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -2064,5 +2103,78 @@ section.c360-lsb-cta {
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   Array.prototype.forEach.call(targets, function(el) { io.observe(el); });
+})();
+</script>
+
+<script>
+/* v2.8: page-wide background orbs. Their CSS position is "top: N%" of the
+   whole page, so they moved whenever the page height changed during load.
+   Here each orb is pinned at top:0 and moved to the same spot with a
+   transform; a ResizeObserver keeps it in step with the page height. */
+(function () {
+  var field = document.querySelector('.c360-lsb-orbfield');
+  if (!field) return;
+  if (!('ResizeObserver' in window)) { field.classList.add('c360-lsb-orbs-ready'); return; }
+  var orbs = [].slice.call(field.querySelectorAll('.c360-lsb-orb')).map(function (el) {
+    var pct = parseFloat(el.style.top);
+    return isNaN(pct) ? null : { el: el, pct: pct / 100 };
+  }).filter(Boolean);
+  if (!orbs.length) { field.classList.add('c360-lsb-orbs-ready'); return; }
+  function place() {
+    var h = field.offsetHeight;
+    orbs.forEach(function (o) {
+      o.el.style.top = '0';
+      o.el.style.transform = 'translateY(' + Math.round(h * o.pct) + 'px) translateY(-50%)';
+    });
+  }
+  place();
+  field.classList.add('c360-lsb-orbs-ready');
+  new ResizeObserver(place).observe(field);
+})();
+</script>
+
+<script>
+/* v2.8: the free-audit widget and the reviews widget load only after the
+   visitor's first scroll/touch/key AND when their section is near the screen. */
+(function () {
+  var H = 'https://';
+  var AUDIT_JS  = H + 'services.leadconnectorhq.com/prospecting/client/widget-embed' + '.js';
+  var AUDIT_ID  = '699344169ea04eda0c083b63';
+  var REVIEW_JS = H + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  function whenNear(el, fn, margin) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); fn(); }
+    }, { rootMargin: (margin || 800) + 'px 0px' });
+    io.observe(el);
+  }
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], done = false;
+  function go() {
+    if (done) return; done = true;
+    evs.forEach(function (e) { window.removeEventListener(e, go, { passive: true }); });
+    var audit = document.getElementById('c360LsbAuditSlot');
+    whenNear(audit && audit.parentNode, function () {
+      var s = document.createElement('script');
+      s.src = AUDIT_JS;
+      s.setAttribute('data-widget-id', AUDIT_ID);
+      audit.parentNode.insertBefore(s, audit.nextSibling);
+    }, 400);
+    var rev = document.getElementById('c360LsbReviewsSlot');
+    whenNear(rev, function () {
+      var f = document.createElement('iframe');
+      f.className = 'lc_reviews_widget';
+      f.title = 'Complete360 Google reviews';
+      f.src = rev.getAttribute('data-widget-url');
+      f.setAttribute('frameborder', '0');
+      f.setAttribute('scrolling', 'no');
+      f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+      rev.appendChild(f);
+      var s = document.createElement('script');
+      s.src = REVIEW_JS; s.async = true;
+      document.body.appendChild(s);
+    }, 800);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
 })();
 </script>

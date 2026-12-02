@@ -1,6 +1,13 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Google Social Posting (Google Posts Service)
-     c360-google-social-posting-v1.2.html
+     c360-google-social-posting-v1.3.html
+     v1.3 (2026-12-02): PageSpeed fixes only (report 2026-12-02: mobile 83,
+       desktop 83, Accessibility 96). No content or layout change.
+       1. Reviews widget (script + iframe) loads after the visitor's first
+          scroll, when near the screen; space reserved; noscript fallback;
+          iframe titled (Accessibility: frame-title).
+       2. The four Google "G" icons are inline SVG, so the page no longer
+          downloads the brand icon font (fa-brands-400, 116 KB).
      v1.2 (2026-11-10): office hours corrected to Mon–Thu 7am–4pm, Fri 7am–1pm MST
        (pricing note + CTA); review count 144+ -> 147 (hero, trust bar,
        reviews, CTA); header page path corrected to /google-social-posting.
@@ -632,6 +639,9 @@
   .c360-gsp-cta-actions { flex-direction: column; }
   .c360-gsp-process-steps { grid-template-columns: 1fr; }
 }
+/* v1.3: inline SVG Google mark (replaces the fa-brands glyph); size/colour inherit */
+.c360-gsp-bi { display: inline-block; line-height: 1; font-style: normal; vertical-align: -0.125em; }
+.c360-gsp-bi svg { display: block; height: 1em; width: 0.953em; }
 </style>
 
 
@@ -645,7 +655,7 @@
       <!-- LEFT COPY -->
       <div>
         <div class="c360-gsp-hero-badge">
-          <i class="fa-brands fa-google"></i>
+          <i class="c360-gsp-bi" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i>
           Google Business Profile Posting
         </div>
         <h1>
@@ -665,7 +675,7 @@
           </a>
         </div>
         <div class="c360-gsp-hero-micro">
-          <div class="c360-gsp-micro-item"><i class="fa-brands fa-google"></i> Google Partner Agency</div>
+          <div class="c360-gsp-micro-item"><i class="c360-gsp-bi" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i> Google Partner Agency</div>
           <div class="c360-gsp-micro-item"><i class="fa-solid fa-star"></i> 147 Five-Star Reviews</div>
           <div class="c360-gsp-micro-item"><i class="fa-solid fa-calendar-check"></i> Weekly Posts, Done For You</div>
         </div>
@@ -721,7 +731,7 @@
   <div class="c360-gsp-container">
     <div class="c360-gsp-trust-bar-inner">
       <div class="c360-gsp-trust-pill">
-        <div class="c360-gsp-trust-ico"><i class="fa-brands fa-google"></i></div>
+        <div class="c360-gsp-trust-ico"><i class="c360-gsp-bi" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i></div>
         <div class="c360-gsp-trust-text">
           <strong>Google Partner Agency</strong>
           <span>Certified &amp; trained by Google</span>
@@ -1030,13 +1040,15 @@
       <h2>Trusted by local businesses</h2>
       <p>147 Google reviews from business owners just like you.</p>
     </div>
-    <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-    <iframe
-      class='lc_reviews_widget'
-      src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u'
-      frameborder='0' scrolling='no'
-      style='min-width:100%;width:100%;display:block;'>
-    </iframe>
+    <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360GspReviewsSlot" style="min-height:560px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -1062,7 +1074,7 @@
         </a>
       </div>
       <div class="c360-gsp-cta-trust">
-        <span><i class="fa-brands fa-google"></i> Google Partner</span>
+        <span><i class="c360-gsp-bi" aria-hidden="true"><svg viewBox="0 0 488 512" fill="currentColor" focusable="false"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg></i> Google Partner</span>
         <span><i class="fa-solid fa-star"></i> 147 Five-Star Reviews</span>
         <span><i class="fa-solid fa-calendar-check"></i> Weekly Posts Done For You</span>
         <span><i class="fa-solid fa-map-pin"></i> Tucson-Based &amp; Nationwide</span>
@@ -1153,3 +1165,37 @@
     </div>
   </div>
 </section>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360GspReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>

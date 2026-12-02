@@ -56,21 +56,21 @@ anything still to do on a page (🔁 = needs rebuild).
 | File | GHL page | Status | Notes |
 |---|---|---|---|
 | `services/local-service-ads.html` | Local Service Ads | ✅ Code in repo | v1.6 live in GHL (Nov 10) — schema still to paste |
-| `services/gbp-management.html` | Google Business Management | ✅ Code in repo | v1.3.3 live in GHL (Nov 10) — schema still to paste |
-| `services/gbp-setup.html` | Google Business Profile Setup | ✅ Code in repo | Up to date |
-| `services/local-seo-booster.html` | SEO Booster | ✅ Code in repo | v2.7 live in GHL (Nov 10) — schema still to paste |
-| `services/geo-fencing.html` | Geo Fencing | ✅ Code in repo | **🔁 paste into GHL** — 1440px width standard (2026-11-23). v1.1 live in GHL (Nov 10) — schema still to paste |
+| `services/gbp-management.html` | Google Business Management | ✅ Code in repo | **v1.4.2: 🔁 paste into GHL** — audit widget waits for the first scroll and no longer has its URL in the HTML (v1.4.1 removed the <noscript> script). v1.4: PageSpeed: duplicate font/icon stylesheets removed, audit + reviews widgets load on scroll (reviews iframe titled), hero 3-pack shadow animation GPU-only. v1.3.3 live Nov 10 — schema still to paste |
+| `services/gbp-setup.html` | Google Business Profile Setup | ✅ Code in repo | **v1.1: 🔁 paste into GHL** — PageSpeed: reviews widget loads after first scroll (iframe titled), included-card titles h4 → h3, Google/star icons inline SVG (no brand/regular icon fonts). Blank shield icons fixed (Pro icon → free); review count 144 → 147. |
+| `services/local-seo-booster.html` | SEO Booster | ✅ Code in repo | **v2.8: 🔁 paste into GHL** — PageSpeed: hero image dimensions (fixes desktop layout shift) and not downloaded on phones, audit + reviews widgets load after first scroll (iframe titled), brand icons inline SVG. To do: convert the 3 PNGs to WebP. v2.7 live Nov 10 — schema still to paste |
+| `services/geo-fencing.html` | Geo Fencing | ✅ Code in repo | **v1.2: 🔁 paste into GHL** — PageSpeed + accessibility: CTV video no longer downloads during page load, hero image dimensions/priority, reviews widget loads after first scroll (iframe titled), carousel buttons named, heading order, AA contrast. To do: convert 3 PNGs to WebP; page has no SEO title/description in GHL; "144+" reviews (PROJECT.md says 147). Includes 1440px width standard (2026-11-23) — schema still to paste |
 | `services/google-ads.html` | Google Ads | ✅ Code in repo | v2.6 live in GHL (Nov 10) — schema still to paste |
 | `services/meta-ads.html` | Meta Ads | ✅ Code in repo | v2.3 live in GHL (Nov 10) — schema still to paste |
-| `services/google-social-posting.html` | Google Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
-| `services/meta-social-posting.html` | Meta Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
-| `services/reputation-management.html` | Reputation Management | ✅ Code in repo | v1.8 live in GHL (Nov 10) — schema still to paste |
+| `services/google-social-posting.html` | Google Social Posting | ✅ Code in repo | **v1.3: 🔁 paste into GHL** — PageSpeed: reviews widget loads after first scroll (iframe titled), Google icons inline SVG (no brand icon font). v1.2 live Nov 10 — schema still to paste |
+| `services/meta-social-posting.html` | Meta Social Posting | ✅ Code in repo | **v1.4: 🔁 paste into GHL** — brand icons inline SVG (page no longer downloads the 116 KB fa-brands font). v1.3: reviews widget loads after first scroll (iframe titled), Facebook/Instagram tag text passes AA contrast. v1.2 live Nov 10 — schema still to paste |
+| `services/reputation-management.html` | Reputation Management | ✅ Code in repo | **v1.9: 🔁 paste into GHL** — PageSpeed: duplicate font/icon stylesheets removed (mobile layout shift), sticky repair script no longer resizes page-level containers (desktop layout shift), audit + reviews widgets load after first scroll (iframe titled), badge sized + prioritized, typing reveal without re-layout. v1.8 live Nov 10 — schema still to paste |
 | `services/procard.html` | Pro Card | ✅ Code in repo | Up to date |
 | `services/websites-home.html` | Website Home | ✅ Code in repo | Up to date |
 | `services/ai-employee.html` | AI Employee Website | ✅ Code in repo | v1.14 live in GHL (Nov 10) — schema still to paste |
 | `services/local-display-network.html` | Local Display Network | ✅ Code in repo | Up to date |
 | `services/dispensary.html` | Dispensary | ✅ Code in repo | **🔁 paste into GHL** — 1440px width standard (2026-11-23). Up to date |
-| `services/seo-services.html` | SEO Services (new page — create in GHL) | ✅ Code in repo | v1.4 live in GHL; not in nav yet; checkout page created, snippets to build |
+| `services/seo-services.html` | SEO Services (new page — create in GHL) | ✅ Code in repo | **v1.5: 🔁 paste into GHL** — PageSpeed: reviews widget (script + iframe) loads after first scroll. v1.4 live in GHL; checkout page created, snippets to build |
 | `services/chatgpt-ads.html` | ChatGPT Ads Management (new page at /chatgpt-ads — create in GHL) | ✅ Code in repo | **v1.0 draft for Jared's review.** Prices not set: pricing section is a placeholder (strategy-call CTA); no checkout yet. Not in header/footer yet. Meta: `ghl-meta/services/chatgpt-ads.md`; schema generated. |
 | `services/payments.html` | Payments | ✅ Code in repo | v1.1 live in GHL (Nov 10) — schema still to paste |
 
