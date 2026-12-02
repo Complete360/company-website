@@ -22,6 +22,7 @@
          /ai-agents, replacing the "AI Agents Overview" banner. Mobile too.
        - "Social Posting — Meta/Google" renamed "Meta Social Posting" and
          "Google Social Posting" (desktop + mobile).
+       - "New" badge removed from Reputation Management (desktop; mobile had none).
        - Mobile app links added under Resources > Company (desktop + mobile),
          same store links as the footer.
        - Desktop/mobile switch moved from 991/992px to 1180/1181px. Mobile bar
@@ -425,7 +426,12 @@ html { scroll-padding-top: 92px; }
 }
 .c360-mega-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px; align-items: start; }
 .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 17px; }
-.c360-cols-solutions { grid-template-columns: 1.2fr 1fr 1fr 1.2fr 1fr; }
+/* Solutions: columns sized to their content and spread evenly, so short
+   columns (Web Presence) don't leave a wide empty gap before the next one. */
+.c360-cols-solutions { display: flex; justify-content: space-between; gap: 20px; }
+.c360-cols-solutions > .c360-col { flex: 0 0 auto; }
+.c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 290px; }
+.c360-cols-solutions > .c360-col:nth-child(4) { flex: 0 1 270px; min-width: 236px; }
 .c360-cols-resources { grid-template-columns: repeat(2, minmax(0, 300px)); }
 .c360-col { min-width: 0; }
 .c360-col-title {
@@ -1130,7 +1136,7 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
             <ul class="c360-col-list">
               <li><a class="c360-mi" href="/gbp-management" data-d="Monthly profile optimization"><span class="c360-mi-t">Google Business Profile Management</span></a></li>
               <li><a class="c360-mi" href="https://complete360.org/google-business-profile" data-d="One-time profile launch/optimization"><span class="c360-mi-t">Google Business Profile Setup/Optimization</span></a></li>
-              <li><a class="c360-mi" href="/reputation-management" data-d="Review requests, auto-responses &amp; feedback capture"><span class="c360-mi-t">Reputation Management <span class="c360-badge c360-badge-new">New</span></span></a></li>
+              <li><a class="c360-mi" href="/reputation-management" data-d="Review requests, auto-responses &amp; feedback capture"><span class="c360-mi-t">Reputation Management</span></a></li>
               <li><a class="c360-mi" href="/local-seo-booster" data-d="70+ listing integrations"><span class="c360-mi-t">Local SEO Booster</span></a></li>
               <li><a class="c360-mi" href="/seo-services" data-d="Website SEO for Google &amp; AI search"><span class="c360-mi-t">SEO Services <span class="c360-badge c360-badge-new">New</span></span></a></li>
               <li><a class="c360-mi" href="/geo-fencing" data-d="Hyper-local audience targeting"><span class="c360-mi-t">Geo-Fencing Ads</span></a></li>
