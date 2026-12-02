@@ -1,8 +1,42 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Google Business Profile Management
-     c360-gbp-management-v1.3.3.html
+     c360-gbp-management-v1.4.2.html
      GHL: Paste into Custom Code block on /gbp-management page.
      Poppins + Font Awesome 6.5.1 loaded via global header.
+
+     v1.4.2 (2026-11-25): the audit widget STILL loaded on page open after
+       v1.4.1 (PageSpeed tree: widget-embed.js at ~0.2 s, + Vue, Flowbite,
+       Inter). Two more guards:
+       - No widget URL left in the HTML at all (the slot carried it in a
+         data-src attribute, which GHL's script optimizer may treat as a
+         script to lazy-load). URL and widget id now live only in the JS.
+       - The widget loads only after the visitor's first scroll/touch/key
+         AND when its section is near the screen. It is below the fold on
+         every screen size, so nobody can see it without scrolling.
+       Reviews slot attributes renamed the same way (data-widget-url).
+
+     v1.4.1 (2026-11-25): the free-audit widget was still loading on page
+       open. GHL runs every <script> it finds in a Custom Code block, even
+       one inside <noscript>, so v1.4's no-JS fallback loaded the widget
+       immediately — and with it Vue (110 KB), Flowbite CSS and the Inter
+       font. Fallback removed; the widget now truly waits for the scroll.
+
+     v1.4 (2026-11-25): PageSpeed fixes only (report 2026-11-25: mobile 69,
+       desktop 96, accessibility 96). No content or layout change.
+       1. Removed the page's own Google Fonts + Font Awesome stylesheet links
+          (render-blocking, and duplicates: GHL loads Poppins and the global
+          header loads Font Awesome on every page).
+       2. Reviews widget (script + iframe) loads when scrolled near; space
+          reserved; noscript fallback; iframe titled (Accessibility:
+          frame-title).
+       3. Free audit widget script loads when its section nears the screen
+          instead of on page open (less main-thread work up front).
+       4. Hero 3-pack "auto-hover": the moving shadow was animated with
+          box-shadow (repainted every frame, "non-composited animation").
+          The shadow now lives on a layer that fades in and out (opacity),
+          so the motion is GPU-only. Looks the same.
+       5. Google Partner badge gets width/height (108.64 x 104 -> 109 x 104)
+          so space is reserved before it loads (mobile layout shift).
 
      v1.3.3 (2026-11-10): policy alignment (Return & Refund Policy v2.1): 10 days' written notice to cancel, prepaid plans non-refundable from purchase. 
        Pricing note no longer says "cancel anytime"; FAQ "Can I cancel at any time?"
@@ -78,11 +112,8 @@
        minor hero + pricing refinements.
      ══════════════════════════════════════════════════════════════ -->
 
-<!-- These two lines let the block render standalone. The global header already
-     loads them, so they're a harmless no-op in GHL — remove if you prefer. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- v1.4: Poppins (GHL site font) and Font Awesome (global header) are already
+     loaded on every page, so this block no longer loads them again. -->
 
 <style>
 /* ══════════════════════════════════════════════════════
@@ -534,14 +565,30 @@
   0%   { transform: scale(0.5); opacity: 0.55; }
   100% { transform: scale(2.7); opacity: 0; }
 }
+/* v1.4: transform-only lift; the shadow is a ::after layer that fades
+   (opacity), so the whole loop stays on the compositor. */
 @keyframes c360autohover {
-  0%, 28%, 100% { transform: translateX(0) translateY(0);    box-shadow: 0 2px 6px rgba(18,32,120,0.05); }
-  6%, 20%       { transform: translateX(8px) translateY(-3px); box-shadow: 0 11px 24px rgba(18,32,120,0.18); }
+  0%, 28%, 100% { transform: translateX(0) translateY(0); }
+  6%, 20%       { transform: translateX(8px) translateY(-3px); }
 }
 @keyframes c360autohoverTop {
-  0%, 28%, 100% { transform: translateX(0) translateY(0);    box-shadow: 0 2px 6px rgba(18,120,37,0.08); }
-  6%, 20%       { transform: translateX(8px) translateY(-3px); box-shadow: 0 13px 28px rgba(18,120,37,0.32); }
+  0%, 28%, 100% { transform: translateX(0) translateY(0); }
+  6%, 20%       { transform: translateX(8px) translateY(-3px); }
 }
+@keyframes c360autohoverShadow {
+  0%, 28%, 100% { opacity: 0; }
+  6%, 20%       { opacity: 1; }
+}
+.c360-gbp-serp-card { box-shadow: 0 2px 6px rgba(18,32,120,0.05); }
+.c360-gbp-serp-card--top { box-shadow: 0 2px 6px rgba(18,120,37,0.08); }
+.c360-gbp-serp-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 11px 24px rgba(18,32,120,0.18);
+  opacity: 0; animation: c360autohoverShadow 4.2s ease-in-out infinite;
+  animation-delay: inherit; will-change: opacity;
+}
+.c360-gbp-serp-card--top::after { box-shadow: 0 13px 28px rgba(18,120,37,0.32); }
+@media (prefers-reduced-motion: reduce) { .c360-gbp-serp-card::after { animation: none; opacity: 0; } }
 @keyframes c360twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
 @keyframes c360livedot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.72); } }
 
@@ -1293,7 +1340,7 @@
              class="c360-gbp-partner-badge"
              aria-label="Google Partner — view our Google Partners profile">
             <img src="https://www.gstatic.com/partners/badge/images/2026/PartnerBadgeClickable.svg"
-                 alt="Google Partner">
+                 alt="Google Partner" width="109" height="104">
           </a>
           <div class="c360-gbp-cred-divider"></div>
           <div class="c360-gbp-cred-list">
@@ -1508,7 +1555,8 @@
         </div>
       </div>
       <div class="c360-gbp-audit-widget">
-        <script src="https://services.leadconnectorhq.com/prospecting/client/widget-embed.js" data-widget-id="699344169ea04eda0c083b63"></script>
+        <!-- v1.4: script injected when this section nears the screen (see SCRIPTS) -->
+        <div id="c360GbpAuditSlot"></div>
       </div>
     </div>
   </div>
@@ -1968,13 +2016,15 @@
       <h2>Real results from real Arizona businesses</h2>
       <p>147+ Google reviews from local business owners just like you.</p>
     </div>
-    <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-    <iframe
-      class='lc_reviews_widget'
-      src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u'
-      frameborder='0' scrolling='no'
-      style='min-width:100%;width:100%;display:block;'>
-    </iframe>
+    <!-- v1.4: widget loads when scrolled near (see SCRIPTS); min-height reserves space -->
+    <div id="c360GbpReviewsSlot" style="min-height:560px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -2096,3 +2146,58 @@
 <!-- ══════════════════════════════════════════════════════
      SCRIPT — Modal trigger (wire to global Get Started modal if desired)
      ══════════════════════════════════════════════════════ -->
+
+<script>
+/* v1.4.2: the free-audit widget and the reviews widget load only when the
+   visitor has started scrolling AND the section is close to the screen.
+   URLs are built here (not in the HTML) so nothing else can pick them up. */
+(function () {
+  var H = 'https://';
+  var AUDIT_JS  = H + 'services.leadconnectorhq.com/prospecting/client/widget-embed' + '.js';
+  var AUDIT_ID  = '699344169ea04eda0c083b63';
+  var REVIEW_JS = H + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+
+  function whenNear(el, fn, margin) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); fn(); }
+    }, { rootMargin: (margin || 800) + 'px 0px' });
+    io.observe(el);
+  }
+  /* run fn once, on the first sign of a real visitor */
+  function onFirstInteraction(fn) {
+    var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], done = false;
+    function go() {
+      if (done) return; done = true;
+      evs.forEach(function (e) { window.removeEventListener(e, go, { passive: true }); });
+      fn();
+    }
+    evs.forEach(function (e) { window.addEventListener(e, go, { passive: true }); });
+  }
+
+  onFirstInteraction(function () {
+    var audit = document.getElementById('c360GbpAuditSlot');
+    whenNear(audit, function () {
+      var s = document.createElement('script');
+      s.src = AUDIT_JS;
+      s.setAttribute('data-widget-id', AUDIT_ID);
+      audit.parentNode.insertBefore(s, audit.nextSibling);
+    }, 400);
+    var rev = document.getElementById('c360GbpReviewsSlot');
+    whenNear(rev, function () {
+      var f = document.createElement('iframe');
+      f.className = 'lc_reviews_widget';
+      f.title = 'Complete360 Google reviews';
+      f.src = rev.getAttribute('data-widget-url');
+      f.setAttribute('frameborder', '0');
+      f.setAttribute('scrolling', 'no');
+      f.style.cssText = 'min-width:100%;width:100%;display:block;';
+      rev.appendChild(f);
+      var s = document.createElement('script');
+      s.src = REVIEW_JS; s.async = true;
+      document.body.appendChild(s);
+    });
+  });
+})();
+</script>

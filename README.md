@@ -56,7 +56,7 @@ anything still to do on a page (🔁 = needs rebuild).
 | File | GHL page | Status | Notes |
 |---|---|---|---|
 | `services/local-service-ads.html` | Local Service Ads | ✅ Code in repo | v1.6 live in GHL (Nov 10) — schema still to paste |
-| `services/gbp-management.html` | Google Business Management | ✅ Code in repo | v1.3.3 live in GHL (Nov 10) — schema still to paste |
+| `services/gbp-management.html` | Google Business Management | ✅ Code in repo | **v1.4.2: 🔁 paste into GHL** — audit widget waits for the first scroll and no longer has its URL in the HTML (v1.4.1 removed the <noscript> script). v1.4: PageSpeed: duplicate font/icon stylesheets removed, audit + reviews widgets load on scroll (reviews iframe titled), hero 3-pack shadow animation GPU-only. v1.3.3 live Nov 10 — schema still to paste |
 | `services/gbp-setup.html` | Google Business Profile Setup | ✅ Code in repo | Up to date |
 | `services/local-seo-booster.html` | SEO Booster | ✅ Code in repo | v2.7 live in GHL (Nov 10) — schema still to paste |
 | `services/geo-fencing.html` | Geo Fencing | ✅ Code in repo | **🔁 paste into GHL** — 1440px width standard (2026-11-23). v1.1 live in GHL (Nov 10) — schema still to paste |
