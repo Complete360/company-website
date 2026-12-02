@@ -2,7 +2,7 @@
 
 > Read this first. It is the shared context for any AI agent (Claude Code, Claude
 > Projects, Cowork, or other assistants) working on Complete360's website, AI agents,
-> or customer-facing copy. Last updated: 2026-11-12.
+> or customer-facing copy. Last updated: 2026-12-02.
 >
 > If something here conflicts with an older page, prompt, or knowledge base, **this
 > document and the legal pages (ToS / Return Policy v2.1) win.** If you change a fact
@@ -118,6 +118,8 @@ Source: Terms of Service and Return & Refund Policy v2.1 (`ghl-snippets/legal/`)
   discounts, free builds, or special offers. Sales-only offers live in private sales docs, not this repo.
 - **Colors:** navy `#122078` · green `#127825` · sand `#F1EFE8`. **Font:** Poppins.
   **Icons:** Font Awesome 6.5.1 (loaded by the global header).
+- **Header (v3.0):** charcoal `#18181C` bar, `#111114` menus, white text, green buttons; hover glows use faded
+  green and blue. Pages still use navy; a site-wide move to charcoal/white/green is undecided.
 
 ---
 
@@ -221,6 +223,9 @@ PROJECT.md       this file
 
 ## 7. Known issues and open decisions
 
+- **Header v3.0 (dark)** is in the repo but not pasted into GHL. After pasting, check on a live page that the
+  bar stays fixed while scrolling and that no page content sits under it. Its logo is a 3000px image; replace
+  it with a small copy for page speed. Footer restyle to match is next.
 - **ChatGPT Ads (new service):** page built (v1.0 draft), prices TBD, no checkout. Decide whether it's covered by the satisfaction guarantee (ToS lists GBP Mgmt + advertising campaigns: PPC, Meta, Geo-Fencing, LDN, LSA); the page makes no guarantee until the ToS says so. Agents (Dakota, Riley, Live Chat) don't know this product yet.
 
 - **Checkout open items (decide at the end of the checkout imports; details in each README row):**
