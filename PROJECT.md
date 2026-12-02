@@ -229,8 +229,7 @@ PROJECT.md       this file
   (v2.8), which is kept unchanged as the fallback. v3.0 is in GHL preview, not live.
 - **Footer v2.0 (dark)** is in the repo as `global/footer-v2.html`, next to the current `global/footer.html`
   (v1.9, kept as the fallback). Not pasted into GHL yet. After pasting, check on a live page that the
-  bar stays fixed while scrolling and that no page content sits under it. 
-  it with a small copy for page speed.
+  bar stays fixed while scrolling and that no page content sits under it.
 - **ChatGPT Ads (new service):** page built (v1.0 draft), prices TBD, no checkout. Decide whether it's covered by the satisfaction guarantee (ToS lists GBP Mgmt + advertising campaigns: PPC, Meta, Geo-Fencing, LDN, LSA); the page makes no guarantee until the ToS says so. Agents (Dakota, Riley, Live Chat) don't know this product yet.
 
 - **Checkout open items (decide at the end of the checkout imports; details in each README row):**
