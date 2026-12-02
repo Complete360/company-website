@@ -15,6 +15,21 @@
        Demo CTAs   → /schedule-demo
 
      NOTES:
+     - v1.2 (2026-12-02): PageSpeed + accessibility (report 2026-12-02: mobile
+       58, LCP 11.9 s, blocking 1,250 ms, Accessibility 82). No content change.
+       1. CTV example video no longer downloads while the page loads
+          (was autoplay + preload=auto, competing with everything else). It
+          starts when the page has finished loading or the carousel reaches it.
+       2. Hero ad image: width/height + fetchpriority=high. Dashboard
+          screenshots: width/height + lazy loading.
+       3. Reviews widget (script + iframe) loads after the first scroll, when
+          near; iframe titled; noscript fallback.
+       4. Carousel arrows and dots have names (buttons had none).
+       5. Heading order: industry cards and platform features h4 -> h3.
+       6. Text contrast raised to AA where it failed (see CSS notes "v1.2").
+       7. Carousel cards animate transform/opacity only (was "all") and the
+          caption's blur was dropped (it sat on a 93% opaque bar).
+       STILL TO DO: convert the hero ad PNG and both dashboard PNGs to WebP.
      - v1.1 (2026-11-10): policy alignment (Return & Refund Policy v2.1): 10 days' written notice to cancel, prepaid plans non-refundable from purchase. 
        Monthly plan note was "Cancel anytime with 30 days' notice".
      - Version not recorded before this header was added (2026-11-09).
@@ -30,7 +45,7 @@
     --navy:#122078;--navy-dark:#0d1654;--navy-mid:#1a2e8a;
     --green:#127825;--green-dark:#0e5e1d;--green-glow:rgba(18,120,37,0.15);
     --green-light:#EAF3DE;--blue-light:#E6F1FB;--white:#FFFFFF;
-    --off-white:#F1EFE8;--gray-light:#E2E8F4;--gray-text:#6B7A9D;
+    --off-white:#F1EFE8;--gray-light:#E2E8F4;--gray-text:#525F86;/* v1.2: was #6B7A9D (4.3:1 on white, 3.7:1 on sand); now 5.5:1+ */
     --body-text:#0F1F5E;
     --font-head:var(--headlinefont,'Poppins'),sans-serif;
     --font-body:var(--contentfont,'Poppins'),sans-serif;
@@ -91,7 +106,7 @@
   .carousel-label{position:relative;z-index:20;text-align:center;margin-bottom:14px;pointer-events:none;}
   .carousel-label .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(18,32,120,0.07);border:1px solid rgba(18,32,120,0.18);padding:6px 16px;border-radius:50px;font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);transition:all 0.35s;}
   .carousel-scene{width:100%;height:540px;perspective:1100px;position:relative;isolation:isolate;}
-  .c-card{position:absolute;left:50%;top:50%;border-radius:18px;overflow:hidden;cursor:pointer;transition:all 0.6s cubic-bezier(0.4,0,0.2,1);user-select:none;will-change:transform,opacity;}
+  .c-card{position:absolute;left:50%;top:50%;border-radius:18px;overflow:hidden;cursor:pointer;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1),opacity 0.6s cubic-bezier(0.4,0,0.2,1);user-select:none;will-change:transform,opacity;}
   .c-card.pos-center{transform:translate(-50%,-50%) translateX(0) rotateY(0deg) scale(1);z-index:10;opacity:1;box-shadow:0 24px 64px rgba(0,0,0,.5),0 0 0 2px rgba(18,120,37,.5),0 0 40px rgba(18,120,37,.2);}
   .c-card.pos-left{transform:translate(-50%,-50%) translateX(-200px) rotateY(30deg) scale(0.82);z-index:5;opacity:0.6;box-shadow:0 12px 32px rgba(0,0,0,.4);}
   .c-card.pos-right{transform:translate(-50%,-50%) translateX(200px) rotateY(-30deg) scale(0.82);z-index:5;opacity:0.6;box-shadow:0 12px 32px rgba(0,0,0,.4);}
@@ -104,7 +119,7 @@
   .c-card--mobile .c-card-img-wrap{height:400px;background:var(--navy);}
   .c-card--ctv .c-card-img-wrap{height:240px;background:#0a0a0a;}
   .c-card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
-  .c-card-cap{background:rgba(18,32,120,0.93);backdrop-filter:blur(8px);padding:12px 16px;display:flex;align-items:center;gap:10px;}
+  .c-card-cap{background:rgba(18,32,120,0.95);padding:12px 16px;display:flex;align-items:center;gap:10px;}
   .c-card-cap .cap-icon{font-size:1.2rem;flex-shrink:0;}
   .c-card-cap .cap-text{font-family:var(--font-head);font-size:0.82rem;font-weight:700;color:var(--white);line-height:1.3;}
   .c-card-cap .cap-text span{display:block;font-size:0.7rem;font-weight:500;color:rgba(255,255,255,0.52);margin-top:2px;}
@@ -162,7 +177,7 @@
   .industry-card{background:var(--white);border-radius:var(--radius);padding:24px 20px;text-align:center;box-shadow:0 4px 16px rgba(18,32,120,.06);transition:var(--transition);border:1px solid transparent;}
   .industry-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--green);}
   .industry-icon{font-size:2rem;margin-bottom:10px;}
-  .industry-card h4{font-size:0.92rem;color:var(--navy);}
+  .industry-card h3{font-size:0.92rem;font-weight:600;color:var(--navy);}
   #platform{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);position:relative;overflow:hidden;}
   #platform::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
   #platform::after{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(18,120,37,.14) 0%,transparent 65%);pointer-events:none;}
@@ -185,7 +200,7 @@
   .plat-feature-item{display:flex;align-items:flex-start;gap:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:var(--radius);padding:20px;transition:var(--transition);}
   .plat-feature-item:hover{background:rgba(18,120,37,0.1);border-color:rgba(61,216,112,0.25);transform:translateX(4px);}
   .plat-feat-ico{width:44px;height:44px;min-width:44px;background:rgba(18,120,37,0.2);border:1px solid rgba(61,216,112,0.25);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
-  .plat-feature-item h4{color:var(--white);font-size:0.98rem;margin-bottom:4px;}
+  .plat-feature-item h3{color:var(--white);font-size:0.98rem;font-weight:600;margin-bottom:4px;}
   .plat-feature-item p{color:rgba(255,255,255,0.55);font-size:0.86rem;line-height:1.55;}
   .plat-cta-trusts{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
   .plat-cta-trust{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.45);}
@@ -195,7 +210,7 @@
   .pricing-toggle-pill{display:inline-flex;align-items:center;background:#f0ede6;border-radius:100px;padding:5px;gap:4px;border:1px solid #e2ddd4;}
   .toggle-seg{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:100px;font-family:var(--font-head);font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--gray-text);transition:all 0.25s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;line-height:1;}
   .toggle-seg .seg-icon{font-size:16px;}
-  .toggle-seg .seg-badge{font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border-radius:100px;background:var(--green-glow);border:1px solid rgba(18,120,37,0.2);color:var(--green);line-height:1.4;}
+  .toggle-seg .seg-badge{font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border-radius:100px;background:var(--green-glow);border:1px solid rgba(18,120,37,0.2);color:#0B5A19;/* v1.2 AA */line-height:1.4;}
   .toggle-seg.seg-active{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(18,32,120,0.28);}
   .toggle-seg.seg-active .seg-badge{background:rgba(61,216,112,0.18);border-color:rgba(61,216,112,0.35);color:#3dd870;}
   .toggle-seg:hover:not(.seg-active){background:rgba(18,32,120,0.07);color:var(--navy);}
@@ -264,11 +279,11 @@
   .geo-network-inner{max-width:1440px;margin:0 auto;padding:0 64px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:18px;}
 @media (max-width:1100px){.geo-network-inner{padding-left:40px;padding-right:40px}}
 @media (max-width:640px){.geo-network-inner{padding-left:24px;padding-right:24px}}
-  .geo-network-label{font-family:var(--font-head);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+  .geo-network-label{font-family:var(--font-head);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.62);/* v1.2 AA */}
   .geo-network-logos{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
   .geo-net-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 14px;border-radius:8px;font-family:var(--font-head);font-size:12px;font-weight:800;letter-spacing:-0.2px;white-space:nowrap;line-height:1;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;transition:all 0.2s ease;cursor:default;}
   .geo-net-badge:hover{background:rgba(255,255,255,0.1);transform:translateY(-1px);}
-  .geo-net-cnn{border-color:rgba(204,0,0,0.5);color:#cc0000;background:rgba(204,0,0,0.08);font-size:14px;}
+  .geo-net-cnn{border-color:rgba(204,0,0,0.5);color:#ff5a5a;/* v1.2 AA on dark */background:rgba(204,0,0,0.08);font-size:14px;}
   .geo-net-espn{border-color:rgba(204,0,0,0.4);color:#fff;background:rgba(0,0,0,0.4);font-size:13px;font-style:italic;}
   .geo-net-x{color:#fff;}
   .geo-net-weather{color:#4db6e8;border-color:rgba(77,182,232,0.35);background:rgba(0,48,135,0.3);font-size:9px;min-width:72px;text-align:center;}
@@ -277,7 +292,7 @@
   .geo-net-spotify{color:#1DB954;border-color:rgba(29,185,84,0.35);background:rgba(25,20,20,0.6);font-size:11px;}
   .geo-net-google{color:#fff;font-size:11px;}
   .geo-net-more{color:rgba(255,255,255,0.65);font-size:10px;text-align:center;line-height:1.3;border-style:dashed;border-color:rgba(255,255,255,0.2);}
-  .geo-network-sub{font-family:var(--font-body);font-size:13px;color:rgba(255,255,255,0.4);text-align:center;max-width:700px;line-height:1.6;}
+  .geo-network-sub{font-family:var(--font-body);font-size:13px;color:rgba(255,255,255,0.66);/* v1.2 AA */text-align:center;max-width:700px;line-height:1.6;}
   .geo-network-sub strong{color:rgba(255,255,255,0.75);font-weight:700;}
 
   /* ============================================================
@@ -376,26 +391,26 @@
                 <div style="font-size:8px;color:rgba(255,255,255,0.45);font-family:sans-serif;text-transform:uppercase;letter-spacing:0.06em;">Current Conditions · Tucson</div>
                 <div style="display:flex;align-items:center;gap:8px;"><div style="font-size:36px;line-height:1;">&#9728;&#65039;</div><div><div style="font-size:32px;font-weight:800;color:#fff;font-family:sans-serif;line-height:1;">94°</div><div style="font-size:8px;color:rgba(255,255,255,0.5);font-family:sans-serif;margin-top:2px;">Feels like 101° · Clear skies</div></div></div>
               </div>
-              <div style="flex-shrink:0;position:relative;border-top:1px solid rgba(255,255,255,0.08);"><div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:rgba(255,255,255,0.7);font-size:6px;font-family:sans-serif;padding:2px 7px;border-radius:2px;white-space:nowrap;z-index:2;letter-spacing:0.06em;">ADVERTISEMENT</div><img src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/69f16cac590487fe5797eddd.png" style="width:100%;display:block;" alt="Plumbing ad" /></div>
+              <div style="flex-shrink:0;position:relative;border-top:1px solid rgba(255,255,255,0.08);"><div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:rgba(255,255,255,0.7);font-size:6px;font-family:sans-serif;padding:2px 7px;border-radius:2px;white-space:nowrap;z-index:2;letter-spacing:0.06em;">ADVERTISEMENT</div><img src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/69f16cac590487fe5797eddd.png" width="600" height="500" fetchpriority="high" decoding="async" style="width:100%;height:auto;display:block;" alt="Plumbing ad" /></div>
             </div>
             <div class="c-card-cap"><span class="cap-icon">&#128241;</span><div class="cap-text">Mobile Banner Ad<span>Weather Channel app placement</span></div></div>
           </div>
           <div class="c-card c-card--ctv pos-right" data-index="1" onclick="carouselClick(1)">
             <div class="c-card-img-wrap" style="position:relative;background:#0a0a0a;flex-direction:column;align-items:stretch;justify-content:flex-start;">
               <div style="background:#000;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;"><div style="display:flex;align-items:center;gap:6px;"><div style="font-size:13px;font-weight:900;color:#1ce783;font-family:sans-serif;letter-spacing:-0.5px;">hulu</div></div></div>
-              <div style="flex:1;position:relative;background:#000;display:flex;align-items:center;justify-content:center;min-height:155px;"><video id="ctvVideo" src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/6a73a00147e61ee43aa2ce66.mp4" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;display:block;"></video><div style="position:absolute;bottom:7px;right:7px;background:rgba(0,0,0,0.8);color:#fff;font-size:7px;font-family:sans-serif;padding:3px 8px;border-radius:3px;font-weight:700;">NON-SKIPPABLE</div></div>
+              <div style="flex:1;position:relative;background:#000;display:flex;align-items:center;justify-content:center;min-height:155px;"><video id="ctvVideo" data-src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/6a73a00147e61ee43aa2ce66.mp4" muted loop playsinline preload="none" aria-label="Example connected TV streaming ad" style="width:100%;height:100%;object-fit:cover;display:block;"></video><div style="position:absolute;bottom:7px;right:7px;background:rgba(0,0,0,0.8);color:#fff;font-size:7px;font-family:sans-serif;padding:3px 8px;border-radius:3px;font-weight:700;">NON-SKIPPABLE</div></div>
               <div style="background:#111;padding:6px 14px 5px;flex-shrink:0;"><div style="height:2px;background:rgba(255,255,255,0.12);border-radius:1px;position:relative;"><div style="position:absolute;left:0;top:0;height:100%;width:38%;background:#1ce783;border-radius:1px;"></div></div></div>
             </div>
             <div class="c-card-cap"><span class="cap-icon">&#128250;</span><div class="cap-text">CTV / Streaming Ad<span>Hulu, Roku &amp; streaming apps</span></div></div>
           </div>
         </div>
         <div class="carousel-arrows">
-          <button class="c-arrow" onclick="carouselPrev()">&#8592;</button>
-          <button class="c-arrow" onclick="carouselNext()">&#8594;</button>
+          <button type="button" class="c-arrow" onclick="carouselPrev()" aria-label="Previous ad example"><span aria-hidden="true">&#8592;</span></button>
+          <button type="button" class="c-arrow" onclick="carouselNext()" aria-label="Next ad example"><span aria-hidden="true">&#8594;</span></button>
         </div>
         <div class="carousel-dots">
-          <button class="c-dot active" onclick="carouselGo(0)"></button>
-          <button class="c-dot" onclick="carouselGo(1)"></button>
+          <button type="button" class="c-dot active" onclick="carouselGo(0)" aria-label="Show the mobile banner ad example"></button>
+          <button type="button" class="c-dot" onclick="carouselGo(1)" aria-label="Show the CTV streaming ad example"></button>
         </div>
       </div>
     </div>
@@ -476,18 +491,18 @@
       <span class="geolb-tap-cue"><span class="cue-ico">👆</span> Tap any industry below to see real ad examples</span>
     </div>
     <div class="industries-grid">
-      <div class="industry-card fade-up" data-geo="contractors"><span class="geolb-corner">🔍</span><div class="industry-icon">🏠</div><h4>Contractors &amp; Home Services</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="health"><span class="geolb-corner">🔍</span><div class="industry-icon">🏥</div><h4>Health &amp; Wellness</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="insurance"><span class="geolb-corner">🔍</span><div class="industry-icon">🛡️</div><h4>Insurance Agencies</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="financial"><span class="geolb-corner">🔍</span><div class="industry-icon">💰</div><h4>Financial Services</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="tax"><span class="geolb-corner">🔍</span><div class="industry-icon">📋</div><h4>Tax &amp; Accounting</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="realestate"><span class="geolb-corner">🔍</span><div class="industry-icon">🏡</div><h4>Real Estate</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="funeral"><span class="geolb-corner">🔍</span><div class="industry-icon">⚱️</div><h4>Funeral Homes</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="cleaning"><span class="geolb-corner">🔍</span><div class="industry-icon">🧹</div><h4>Cleaning Services</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="senior"><span class="geolb-corner">🔍</span><div class="industry-icon">👴</div><h4>Senior Care</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="pet"><span class="geolb-corner">🔍</span><div class="industry-icon">🐾</div><h4>Pet Services</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="hvac"><span class="geolb-corner">🔍</span><div class="industry-icon">🔧</div><h4>HVAC &amp; Plumbing</h4><span class="geolb-hint">View ad templates</span></div>
-      <div class="industry-card fade-up" data-geo="electrical"><span class="geolb-corner">🔍</span><div class="industry-icon">⚡</div><h4>Electrical &amp; Roofing</h4><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="contractors"><span class="geolb-corner">🔍</span><div class="industry-icon">🏠</div><h3>Contractors &amp; Home Services</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="health"><span class="geolb-corner">🔍</span><div class="industry-icon">🏥</div><h3>Health &amp; Wellness</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="insurance"><span class="geolb-corner">🔍</span><div class="industry-icon">🛡️</div><h3>Insurance Agencies</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="financial"><span class="geolb-corner">🔍</span><div class="industry-icon">💰</div><h3>Financial Services</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="tax"><span class="geolb-corner">🔍</span><div class="industry-icon">📋</div><h3>Tax &amp; Accounting</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="realestate"><span class="geolb-corner">🔍</span><div class="industry-icon">🏡</div><h3>Real Estate</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="funeral"><span class="geolb-corner">🔍</span><div class="industry-icon">⚱️</div><h3>Funeral Homes</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="cleaning"><span class="geolb-corner">🔍</span><div class="industry-icon">🧹</div><h3>Cleaning Services</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="senior"><span class="geolb-corner">🔍</span><div class="industry-icon">👴</div><h3>Senior Care</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="pet"><span class="geolb-corner">🔍</span><div class="industry-icon">🐾</div><h3>Pet Services</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="hvac"><span class="geolb-corner">🔍</span><div class="industry-icon">🔧</div><h3>HVAC &amp; Plumbing</h3><span class="geolb-hint">View ad templates</span></div>
+      <div class="industry-card fade-up" data-geo="electrical"><span class="geolb-corner">🔍</span><div class="industry-icon">⚡</div><h3>Electrical &amp; Roofing</h3><span class="geolb-hint">View ad templates</span></div>
     </div>
   </div>
 </section>
@@ -505,17 +520,17 @@
         <button onclick="showDashTab(0)" id="dashTab0" style="flex:1;padding:12px 0;background:rgba(255,255,255,0.08);border:none;border-bottom:2px solid #3dd870;color:#fff;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;">📊 Clicks Analytics</button>
         <button onclick="showDashTab(1)" id="dashTab1" style="flex:1;padding:12px 0;background:transparent;border:none;border-bottom:2px solid transparent;color:rgba(255,255,255,0.45);font-family:inherit;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;">🗺️ Distribution Heatmap</button>
       </div>
-      <div id="dashPanel0" style="overflow:hidden;border-radius:0 0 18px 18px;"><img src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/69f246c5fc17decc45f53e65.png" alt="Campaign clicks analytics" style="width:100%;display:block;" /></div>
-      <div id="dashPanel1" style="display:none;overflow:hidden;border-radius:0 0 18px 18px;"><img src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/69f246c56630fc6c0b568711.png" alt="Campaign distribution heatmap" style="width:100%;display:block;" /></div>
+      <div id="dashPanel0" style="overflow:hidden;border-radius:0 0 18px 18px;"><img src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/69f246c5fc17decc45f53e65.png" alt="Campaign clicks analytics" width="1867" height="817" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;" /></div>
+      <div id="dashPanel1" style="display:none;overflow:hidden;border-radius:0 0 18px 18px;"><img src="https://assets.cdn.filesafe.space/1pBjHBEIsKGbwvAUTY9u/media/69f246c56630fc6c0b568711.png" alt="Campaign distribution heatmap" width="1867" height="817" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;" /></div>
     </div>
     <script>
     function showDashTab(idx){document.getElementById("dashPanel0").style.display=idx===0?"block":"none";document.getElementById("dashPanel1").style.display=idx===1?"block":"none";document.getElementById("dashTab0").style.background=idx===0?"rgba(255,255,255,0.08)":"transparent";document.getElementById("dashTab0").style.borderBottom=idx===0?"2px solid #3dd870":"2px solid transparent";document.getElementById("dashTab0").style.color=idx===0?"#fff":"rgba(255,255,255,0.45)";document.getElementById("dashTab1").style.background=idx===1?"rgba(255,255,255,0.08)":"transparent";document.getElementById("dashTab1").style.borderBottom=idx===1?"2px solid #3dd870":"2px solid transparent";document.getElementById("dashTab1").style.color=idx===1?"#fff":"rgba(255,255,255,0.45)";}
     </script>
     <div class="plat-features-grid fade-up">
-      <div class="plat-feature-item"><div class="plat-feat-ico">🗺️</div><div><h4>Blueprint Technology</h4><p>Patented mapping down to the exact parking lot, storefront, or building — not a radius guess. 10M+ locations precisely blueprinted in the US.</p></div></div>
-      <div class="plat-feature-item"><div class="plat-feat-ico">📍</div><div><h4>On-Premise Targeting</h4><p>Detect when someone is physically inside a competitor's location, your service area, or any event — and serve ads in real time.</p></div></div>
-      <div class="plat-feature-item"><div class="plat-feat-ico">📊</div><div><h4>Foot Traffic Attribution</h4><p>See exactly how many people who were served your ad actually visited your location. Close the loop between ad spend and physical visits.</p></div></div>
-      <div class="plat-feature-item"><div class="plat-feat-ico">🌦️</div><div><h4>Weather &amp; Contextual Targeting</h4><p>Trigger ads automatically based on real-time weather conditions — perfect for HVAC, roofing, cleaning services, and other weather-sensitive businesses.</p></div></div>
+      <div class="plat-feature-item"><div class="plat-feat-ico">🗺️</div><div><h3>Blueprint Technology</h3><p>Patented mapping down to the exact parking lot, storefront, or building — not a radius guess. 10M+ locations precisely blueprinted in the US.</p></div></div>
+      <div class="plat-feature-item"><div class="plat-feat-ico">📍</div><div><h3>On-Premise Targeting</h3><p>Detect when someone is physically inside a competitor's location, your service area, or any event — and serve ads in real time.</p></div></div>
+      <div class="plat-feature-item"><div class="plat-feat-ico">📊</div><div><h3>Foot Traffic Attribution</h3><p>See exactly how many people who were served your ad actually visited your location. Close the loop between ad spend and physical visits.</p></div></div>
+      <div class="plat-feature-item"><div class="plat-feat-ico">🌦️</div><div><h3>Weather &amp; Contextual Targeting</h3><p>Trigger ads automatically based on real-time weather conditions — perfect for HVAC, roofing, cleaning services, and other weather-sensitive businesses.</p></div></div>
     </div>
     <div class="plat-cta-center fade-up">
       <a href="https://complete360.org/schedule-demo" target="_blank" class="btn btn-primary">Start a Campaign</a>
@@ -580,7 +595,7 @@
           <span class="card-format-pill">📱 Mobile Banner</span>
           <h3>6-Month Package</h3>
           <p>Paid in full upfront. Ideal for businesses ready to commit to consistent local presence.</p>
-          <div class="price-original" style="color:rgba(255,255,255,0.35);">$299/mo · $1,794 total</div>
+          <div class="price-original" style="color:rgba(255,255,255,0.7);">$299/mo · $1,794 total</div>
           <div class="price-main-row"><span class="price-currency">$</span><span class="price-amount">1,435.20</span></div>
           <div class="price-effective"><span style="background:rgba(61,216,112,0.2);border-radius:100px;padding:2px 10px;">$239.20/mo effective · Save $358.80</span></div>
           <div class="price-period">One-time upfront payment · 20% off monthly rate</div>
@@ -598,7 +613,7 @@
           <span class="card-format-pill">📺 CTV Video</span>
           <h3>18k Impressions</h3>
           <p>Our most popular CTV package. Maximum exposure across streaming platforms at a lower CPM.</p>
-          <div class="price-original" style="color:rgba(255,255,255,0.35);">$1,399 for 10k · $139.90 CPM</div>
+          <div class="price-original" style="color:rgba(255,255,255,0.7);">$1,399 for 10k · $139.90 CPM</div>
           <div class="price-main-row"><span class="price-currency">$</span><span class="price-amount">1,799</span></div>
           <div class="price-effective"><span style="background:rgba(61,216,112,0.2);border-radius:100px;padding:2px 10px;">$99.94 per 1,000 · Save $719.20 vs. 10k rate</span></div>
           <div class="price-period">One-time impression package · Flexible delivery</div>
@@ -662,8 +677,15 @@
   <div class="container">
     <div class="section-header fade-up"><p class="label">Client Reviews</p><h2>What Our Clients Are Saying</h2><p>Don't take our word for it. See what local business owners are experiencing with Complete360's geo-fencing campaigns.</p></div>
     <div class="reviews-wrapper fade-up">
-      <script type='text/javascript' src='https://reputationhub.site/reputation/assets/review-widget.js'></script>
-      <iframe class='lc_reviews_widget' src='https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u' frameborder='0' scrolling='no' style='min-width:100%;width:100%;'></iframe>
+      <!-- v1.2: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360GeoReviewsSlot" style="min-height:560px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;"></iframe>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -720,7 +742,7 @@
   const CARD_DATA=[{label:"📱 Mobile Banner Ad"},{label:"📺 CTV Streaming Ad"}];
   const TOTAL=CARD_DATA.length;let active=0,autoTimer=null;
   function posClass(c,a){const d=(c-a+TOTAL)%TOTAL;if(d===0)return"pos-center";if(d===1)return"pos-right";if(d===TOTAL-1)return"pos-left";return d<TOTAL/2?"pos-hidden-right":"pos-hidden-left";}
-  function updateCarousel(){document.querySelectorAll(".c-card").forEach((c,i)=>{c.className=c.className.replace(/pos-\S+/g,"").trim();c.classList.add(posClass(i,active));});document.querySelectorAll(".c-dot").forEach((d,i)=>d.classList.toggle("active",i===active));document.getElementById("carouselBadge").textContent=CARD_DATA[active].label;}
+  function updateCarousel(){if(active===1&&typeof c360GeoStartVideo==="function")c360GeoStartVideo();document.querySelectorAll(".c-card").forEach((c,i)=>{c.className=c.className.replace(/pos-\S+/g,"").trim();c.classList.add(posClass(i,active));});document.querySelectorAll(".c-dot").forEach((d,i)=>d.classList.toggle("active",i===active));document.getElementById("carouselBadge").textContent=CARD_DATA[active].label;}
   function carouselGo(i){active=i;updateCarousel();resetAuto();}
   function carouselNext(){active=(active+1)%TOTAL;updateCarousel();resetAuto();}
   function carouselPrev(){active=(active-1+TOTAL)%TOTAL;updateCarousel();resetAuto();}
@@ -728,6 +750,13 @@
   function resetAuto(){clearInterval(autoTimer);autoTimer=setInterval(carouselNext,4500);}
   updateCarousel();autoTimer=setInterval(carouselNext,4500);
   (function(){function s(){var v=document.getElementById("ctvVideo");if(v){v.playbackRate=1.75;v.addEventListener("ratechange",function(){if(v.playbackRate!==2.5)v.playbackRate=1.75;});}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",s):s();})();
+  /* v1.2: the CTV example video is not downloaded while the page is loading.
+     It starts once the page has finished loading (it sits on the second
+     carousel card, which first shows ~4.5 s in), or the moment the carousel
+     reaches it, whichever comes first. */
+  var c360GeoVideoStarted=false;
+  function c360GeoStartVideo(){if(c360GeoVideoStarted)return;var v=document.getElementById("ctvVideo");if(!v||!v.getAttribute("data-src"))return;c360GeoVideoStarted=true;v.src=v.getAttribute("data-src");v.playbackRate=1.75;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(document.readyState==="complete")setTimeout(c360GeoStartVideo,300);else window.addEventListener("load",function(){setTimeout(c360GeoStartVideo,300);});
   (function(){const el=document.getElementById("carouselScene");let sx=0;el.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;},{passive:true});el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)dx<0?carouselNext():carouselPrev();});})();
 
   /* ============ PRICING FLIP ============ */
@@ -891,4 +920,38 @@
     // Closing the lightbox when "Get Started" is tapped lets the global header modal sit clean on top
     overlay.querySelectorAll(".c360-popup-trigger").forEach(function(btn){ btn.addEventListener("click", closeLightbox); });
   })();
+</script>
+
+<script>
+/* v1.2: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360GeoReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
 </script>
