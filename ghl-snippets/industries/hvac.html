@@ -1,6 +1,21 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: HVAC
-     c360-ind-hvac-v1.5.html
+     c360-ind-hvac-v1.7.html
+     v1.7 (2026-12-02): photos served at the right size per screen. Both
+       <img> tags keep the original GHL file as src and add a srcset that
+       asks GHL's image service (images.leadconnectorhq.com, confirmed
+       working 2026-12-02) for resized WebP versions; if it ever fails, the
+       onerror handler drops the srcset and the original loads. width/height
+       added. The hero photo fills a tall area behind a dark overlay on
+       phones, so phones get one 1600px-wide version (<picture> source).
+     v1.6 (2026-12-02): PageSpeed fixes only (report 2026-12-02: mobile 77,
+       desktop 98, Accessibility 93-96). No content change.
+       1. Contrast: the competitor card in the mock search result was faded
+          with opacity 0.55 (text below AA). Now muted with grey text and a
+          softer border instead. The "review link" in the example text
+          message is darkened to pass AA.
+       2. Reviews widget: the iframe was lazy but its script loaded on page
+          open. Both now load after the visitor's first scroll, when near.
      v1.5 (2026-11-23): photos added. hvac-hero and hvac-on-the-job now point
        to the GHL Media images (generated in Canva); placeholders filled.
 
@@ -193,7 +208,13 @@
 .c360-ind-hvac-serp-bar i{color:#9AA0A6}
 .c360-ind-hvac-serp-tag{font-size:12px;font-weight:700;color:#202124;margin-bottom:8px}
 .c360-ind-hvac-serp-ad{border:1px solid #E8EAED;border-radius:12px;padding:14px 16px}
-.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad{margin-top:10px;opacity:0.55}
+.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad{margin-top:10px;border-color:#F1F3F4}
+/* v1.6: competitor card muted with colour, not opacity, so its text passes AA */
+.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad .c360-ind-hvac-serp-name,
+.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad .c360-ind-hvac-serp-meta,
+.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad .c360-ind-hvac-serp-rating{color:#6B7075;font-weight:400}
+.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad .c360-ind-hvac-serp-name{font-weight:700}
+.c360-ind-hvac-serp-ad+.c360-ind-hvac-serp-ad .c360-ind-hvac-serp-stars{opacity:0.55}
 .c360-ind-hvac-serp-name{font-size:15px;font-weight:700;color:#1A0DAB;margin-bottom:4px}
 .c360-ind-hvac-serp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:#4D5156}
 .c360-ind-hvac-serp-rating{color:#202124;font-weight:700}
@@ -223,7 +244,7 @@
 .c360-ind-hvac-sms-from strong{display:block;font-size:14px;color:var(--hvac-text)}
 .c360-ind-hvac-sms-in,.c360-ind-hvac-sms-out{font-size:14px;line-height:1.5;padding:10px 14px;border-radius:18px;margin-bottom:10px;max-width:85%}
 .c360-ind-hvac-sms-in{background:#EEF0F4;color:#1C1C1E;border-bottom-left-radius:6px}
-.c360-ind-hvac-sms-in u{color:#1A73E8;text-decoration:none}
+.c360-ind-hvac-sms-in u{color:#0B57D0;text-decoration:none} /* v1.6: was #1A73E8 (3.9:1 on the bubble); now 5.6:1 */
 .c360-ind-hvac-sms-out{background:#127825;color:#fff;margin-left:auto;border-bottom-right-radius:6px}
 
 /* Season strip */
@@ -295,7 +316,15 @@
 <section class="c360-ind-hvac-hero">
   <!-- IMAGE: hvac-hero — HVAC tech servicing an outdoor AC condenser beside a home, space on the left for the headline, 16:9 -->
   <!-- Hero image loads eagerly (it's the largest thing on screen); every other image is lazy. -->
-  <img src="https://files.leadconnectorhq.com/file/6b04944a306ac23751b6563e/aaij33i3lw0wgxih1tab8q-aaij33i3ktp-luegrznnuq.jpg" data-c360-placeholder="hvac-hero" class="c360-ind-hvac-hero-img" alt="HVAC technician servicing an outdoor air conditioning unit at a customer's home" fetchpriority="high">
+  <picture>
+    <!-- phones: one 1600px-wide WebP (the photo sits behind a dark overlay there) -->
+    <source media="(max-width: 700px)" srcset="https://images.leadconnectorhq.com/image/f_webp/q_70/r_1600/u_https://files.leadconnectorhq.com/file/6b04944a306ac23751b6563e/aaij33i3lw0wgxih1tab8q-aaij33i3ktp-luegrznnuq.jpg">
+    <img src="https://files.leadconnectorhq.com/file/6b04944a306ac23751b6563e/aaij33i3lw0wgxih1tab8q-aaij33i3ktp-luegrznnuq.jpg"
+       srcset="https://images.leadconnectorhq.com/image/f_webp/q_70/r_1400/u_https://files.leadconnectorhq.com/file/6b04944a306ac23751b6563e/aaij33i3lw0wgxih1tab8q-aaij33i3ktp-luegrznnuq.jpg 1400w, https://images.leadconnectorhq.com/image/f_webp/q_70/r_2000/u_https://files.leadconnectorhq.com/file/6b04944a306ac23751b6563e/aaij33i3lw0wgxih1tab8q-aaij33i3ktp-luegrznnuq.jpg 2000w, https://images.leadconnectorhq.com/image/f_webp/q_70/r_2652/u_https://files.leadconnectorhq.com/file/6b04944a306ac23751b6563e/aaij33i3lw0wgxih1tab8q-aaij33i3ktp-luegrznnuq.jpg 2652w"
+       sizes="100vw"
+       onerror="this.onerror=null;var s=this.parentNode.querySelector('source');if(s)s.remove();this.removeAttribute('srcset');this.removeAttribute('sizes');"
+       data-c360-placeholder="hvac-hero" class="c360-ind-hvac-hero-img" alt="HVAC technician servicing an outdoor air conditioning unit at a customer's home" width="2652" height="1536" fetchpriority="high" decoding="async">
+  </picture>
 
   <div class="c360-ind-hvac-hero-inner">
     <div class="c360-ind-hvac-hero-copy">
@@ -356,7 +385,11 @@
     </div>
     <div class="c360-ind-hvac-photo">
       <!-- IMAGE: hvac-on-the-job — HVAC tech checking a wall thermostat while talking with a homeowner, 4:3 -->
-      <img src="https://files.leadconnectorhq.com/file/6b04944dd50d9db796aa19fe/aaij33zvwm9rezwbcbaqng-aaij33zvg42wx1jgto2owa.jpg" data-c360-placeholder="hvac-on-the-job" alt="HVAC technician checking a thermostat with a homeowner in their living room" loading="lazy">
+      <img src="https://files.leadconnectorhq.com/file/6b04944dd50d9db796aa19fe/aaij33zvwm9rezwbcbaqng-aaij33zvg42wx1jgto2owa.jpg"
+           srcset="https://images.leadconnectorhq.com/image/f_webp/q_75/r_600/u_https://files.leadconnectorhq.com/file/6b04944dd50d9db796aa19fe/aaij33zvwm9rezwbcbaqng-aaij33zvg42wx1jgto2owa.jpg 600w, https://images.leadconnectorhq.com/image/f_webp/q_75/r_1000/u_https://files.leadconnectorhq.com/file/6b04944dd50d9db796aa19fe/aaij33zvwm9rezwbcbaqng-aaij33zvg42wx1jgto2owa.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_75/r_1600/u_https://files.leadconnectorhq.com/file/6b04944dd50d9db796aa19fe/aaij33zvwm9rezwbcbaqng-aaij33zvg42wx1jgto2owa.jpg 1600w"
+           sizes="(max-width: 900px) 92vw, 40vw"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+           data-c360-placeholder="hvac-on-the-job" alt="HVAC technician checking a thermostat with a homeowner in their living room" width="2336" height="1751" loading="lazy" decoding="async">
       <div class="c360-ind-hvac-photo-fallback" aria-hidden="true"><i class="fa-solid fa-temperature-half"></i></div>
     </div>
   </div>
@@ -563,10 +596,15 @@
       <h2 class="c360-ind-hvac-h2">What our clients say</h2>
       <p class="c360-ind-hvac-lead">147 five-star Google reviews from local business owners across the country.</p>
     </div>
-    <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-    <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-      src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-      frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v1.6: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndHvacReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
   </div>
 </section>
 
@@ -632,3 +670,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.6: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndHvacReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>

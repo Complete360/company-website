@@ -1,6 +1,24 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Plumbing
-     c360-ind-plumb-v2.1.html
+     c360-ind-plumb-v2.4.html
+     v2.4 (2026-12-02): photos served at the right size per screen.
+       - Both <img> tags keep the original GHL file as src and add a srcset
+         that asks GHL's image service (images.leadconnectorhq.com) for
+         resized WebP versions. If that service does not answer, the onerror
+         handler drops the srcset and the original file loads, as before.
+       - On-the-job photo replaced with the new water heater photo.
+       - width/height added to both; on-the-job stays lazy.
+       v2.3 (photos embedded in the code) is withdrawn: GHL writes a Custom
+       Code block into the page twice, so the embedded photos added ~180 KB
+       to the page itself and slowed first paint.
+     v2.2 (2026-12-02): PageSpeed fixes only (report 2026-12-02: mobile 71,
+       LCP 6.0 s; desktop 96; Accessibility 94-97). No content change.
+       1. Contrast: the second (competitor) card in the mock search result
+          was faded with opacity 0.55, which put its text below AA. It is now
+          muted with grey text and a softer border instead: same "this one
+          is not you" read, text passes.
+       2. Reviews widget: the iframe was lazy but its script loaded on page
+          open. Both now load after the visitor's first scroll, when near.
      GHL: Paste into a Custom Code block on the new page at /industries/plumbing
           (page name "Plumbing Marketing"). Meta data: ghl-meta/industries/plumbing.md.
           Schema: schema/pages/industries/plumbing.html (batch paste later).
@@ -189,7 +207,13 @@
 .c360-ind-plumb-serp-bar i{color:#9AA0A6}
 .c360-ind-plumb-serp-tag{font-size:12px;font-weight:700;color:#202124;margin-bottom:8px}
 .c360-ind-plumb-serp-ad{border:1px solid #E8EAED;border-radius:12px;padding:14px 16px}
-.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad{margin-top:10px;opacity:0.55}
+.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad{margin-top:10px;border-color:#F1F3F4}
+/* v2.2: competitor card muted with colour, not opacity, so its text passes AA */
+.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad .c360-ind-plumb-serp-name,
+.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad .c360-ind-plumb-serp-meta,
+.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad .c360-ind-plumb-serp-rating{color:#6B7075;font-weight:400}
+.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad .c360-ind-plumb-serp-name{font-weight:700}
+.c360-ind-plumb-serp-ad+.c360-ind-plumb-serp-ad .c360-ind-plumb-serp-stars{opacity:0.55}
 .c360-ind-plumb-serp-name{font-size:15px;font-weight:700;color:#1A0DAB;margin-bottom:4px}
 .c360-ind-plumb-serp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:#4D5156}
 .c360-ind-plumb-serp-rating{color:#202124;font-weight:700}
@@ -347,7 +371,11 @@
     <div class="c360-ind-plumb-frame">
       <div class="c360-ind-plumb-frame-img">
         <!-- IMAGE: plumb-hero — plumber fixing a pipe under a kitchen sink, subject centered, 16:9 (shown in a 4:3 rounded frame) -->
-        <img src="https://files.leadconnectorhq.com/file/6b04a017d40dd20617d14810/aaikd6wmoihfcxdqhkip3q-aaikd6wmfwtazk4ohauj1a.jpg" data-c360-placeholder="plumb-hero" alt="Plumber repairing a kitchen sink pipe in a customer's home" fetchpriority="high">
+        <img src="https://files.leadconnectorhq.com/file/6b04a017d40dd20617d14810/aaikd6wmoihfcxdqhkip3q-aaikd6wmfwtazk4ohauj1a.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_75/r_900/u_https://files.leadconnectorhq.com/file/6b04a017d40dd20617d14810/aaikd6wmoihfcxdqhkip3q-aaikd6wmfwtazk4ohauj1a.jpg 900w, https://images.leadconnectorhq.com/image/f_webp/q_75/r_1400/u_https://files.leadconnectorhq.com/file/6b04a017d40dd20617d14810/aaikd6wmoihfcxdqhkip3q-aaikd6wmfwtazk4ohauj1a.jpg 1400w, https://images.leadconnectorhq.com/image/f_webp/q_75/r_2000/u_https://files.leadconnectorhq.com/file/6b04a017d40dd20617d14810/aaikd6wmoihfcxdqhkip3q-aaikd6wmfwtazk4ohauj1a.jpg 2000w"
+             sizes="(max-width: 900px) 110vw, 60vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="plumb-hero" alt="Plumber repairing a kitchen sink pipe in a customer's home" width="2720" height="1536" fetchpriority="high" decoding="async">
         <div class="c360-ind-plumb-fallback" aria-hidden="true"><i class="fa-solid fa-faucet-drip"></i></div>
       </div>
       <div class="c360-ind-plumb-chip is-call" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i><div><strong>2:14 AM call answered</strong><span>Burst pipe, booked for 7 AM</span></div></div>
@@ -603,10 +631,15 @@
       </ul>
     </div>
     <div>
-      <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-      <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-        src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-        frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v2.2: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndPlumbReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -617,7 +650,11 @@
     <div class="c360-ind-plumb-cta">
       <div class="c360-ind-plumb-cta-media">
         <!-- IMAGE: plumb-on-the-job — plumber explaining a new water heater to a homeowner in a garage or utility room, 4:3 -->
-        <img src="https://files.leadconnectorhq.com/file/6b04a014d50d9db796abc934/aaikd7cu7mphk-5w-wsymq-aaikd7cui58fgcyszlmndw.jpg" data-c360-placeholder="plumb-on-the-job" alt="Plumber explaining a new water heater to a homeowner" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b1058fa6d2744341e87cf43/professional-water-heater-consultation.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_75/r_800/u_https://files.leadconnectorhq.com/file/6b1058fa6d2744341e87cf43/professional-water-heater-consultation.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_75/r_1448/u_https://files.leadconnectorhq.com/file/6b1058fa6d2744341e87cf43/professional-water-heater-consultation.jpg 1448w"
+             sizes="(max-width: 900px) 100vw, 50vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="plumb-on-the-job" alt="Plumber explaining a new water heater to a homeowner" width="1448" height="1086" loading="lazy" decoding="async">
         <div class="c360-ind-plumb-fallback" aria-hidden="true"><i class="fa-solid fa-fire-flame-simple"></i></div>
       </div>
       <div class="c360-ind-plumb-cta-copy">
@@ -687,3 +724,37 @@
 </section>
 
 </div>
+
+<script>
+/* v2.2: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndPlumbReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>

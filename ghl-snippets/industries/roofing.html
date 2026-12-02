@@ -1,6 +1,16 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Roofing
-     c360-ind-roof-v2.1.html
+     c360-ind-roof-v2.2.html
+     v2.2 (2026-12-02): PageSpeed fixes only (report 2026-12-02: mobile 80,
+       LCP 5.3 s; desktop 98). No content or design change.
+       1. Photos served at the right size per screen: both <img> tags keep
+          the original GHL file as src and add a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails. width/height added. (Originals: hero 273 KB at
+          2720 x 1536, on-the-job 283 KB at 2336 x 1754.)
+       2. Reviews widget: the iframe was lazy but its script loaded on page
+          open. Both now load after the visitor's first scroll, when near.
      GHL: Paste into a Custom Code block on the new page at /industries/roofing
           (page name "Roofing Marketing"). Meta data: ghl-meta/industries/roofing.md.
           Schema: schema/pages/industries/roofing.html (batch paste later).
@@ -299,7 +309,11 @@
 <section class="c360-ind-roof-hero">
   <!-- IMAGE: roof-hero — roofer installing shingles on a pitched residential roof under a clearing sky, subject toward the center, 16:9 -->
   <!-- Hero image loads eagerly (it's the largest thing on screen); every other image is lazy. -->
-  <img src="https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg" data-c360-placeholder="roof-hero" class="c360-ind-roof-hero-img" alt="Roofer installing new shingles on a pitched roof of a family home" fetchpriority="high">
+  <img src="https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg"
+       srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1700/u_https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg 1700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2200/u_https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg 2200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2720/u_https://files.leadconnectorhq.com/file/6b04a457d40dd20617d1db6a/aaikihsjzca06ciye0itba-aaikihsjmkjllhegbstilq.jpg 2720w"
+       sizes="(max-width: 1100px) 100vw, 125vw"
+       onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+       data-c360-placeholder="roof-hero" class="c360-ind-roof-hero-img" alt="Roofer installing new shingles on a pitched roof of a family home" width="2720" height="1536" fetchpriority="high" decoding="async">
 
   <div class="c360-ind-roof-hero-inner">
     <nav class="c360-ind-roof-crumbs" aria-label="Breadcrumb">
@@ -335,7 +349,11 @@
 <section class="c360-ind-roof-reality">
   <div class="c360-ind-roof-reality-media">
     <!-- IMAGE: roof-on-the-job — roof inspector showing photos on a tablet to a homeowner in their driveway, 4:3 (shown filling the right half) -->
-    <img src="https://files.leadconnectorhq.com/file/6b04a452306ac23751b89e16/aaikiichbzb-w1cu6bwb3g-aaikiichaxt15uokawfiaw.jpg" data-c360-placeholder="roof-on-the-job" alt="Roofing inspector showing roof damage photos on a tablet to a homeowner" loading="lazy">
+    <img src="https://files.leadconnectorhq.com/file/6b04a452306ac23751b89e16/aaikiichbzb-w1cu6bwb3g-aaikiichaxt15uokawfiaw.jpg"
+         srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b04a452306ac23751b89e16/aaikiichbzb-w1cu6bwb3g-aaikiichaxt15uokawfiaw.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b04a452306ac23751b89e16/aaikiichbzb-w1cu6bwb3g-aaikiichaxt15uokawfiaw.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1700/u_https://files.leadconnectorhq.com/file/6b04a452306ac23751b89e16/aaikiichbzb-w1cu6bwb3g-aaikiichaxt15uokawfiaw.jpg 1700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2336/u_https://files.leadconnectorhq.com/file/6b04a452306ac23751b89e16/aaikiichbzb-w1cu6bwb3g-aaikiichaxt15uokawfiaw.jpg 2336w"
+         sizes="(max-width: 1100px) 100vw, 60vw"
+         onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+         data-c360-placeholder="roof-on-the-job" alt="Roofing inspector showing roof damage photos on a tablet to a homeowner" width="2336" height="1754" loading="lazy" decoding="async">
     <div class="c360-ind-roof-media-fallback" aria-hidden="true"><i class="fa-solid fa-house-chimney"></i></div>
   </div>
   <div class="c360-ind-roof-reality-copy">
@@ -553,10 +571,15 @@
       <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Since 2018 · Tucson-based</li>
     </ul>
     <div class="c360-ind-roof-review-panel">
-      <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-      <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-        src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-        frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v2.2: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndRoofReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -630,3 +653,37 @@
 </section>
 
 </div>
+
+<script>
+/* v2.2: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndRoofReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>

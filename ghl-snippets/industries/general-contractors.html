@@ -1,6 +1,15 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: General Contractors
-     c360-ind-gc-v1.2.html
+     c360-ind-gc-v1.3.html
+     v1.3 (2026-12-02): PageSpeed fixes only (report 2026-12-02: mobile 81,
+       LCP 5.0 s; desktop 99). No content or design change.
+       1. Photos served at the right size per screen: both <img> tags keep
+          the original GHL file as src and add a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails. (Hero original: 244 KB at 2458 x 1536.)
+       2. Reviews widget: the iframe was lazy but its script loaded on page
+          open. Both now load after the visitor's first scroll, when near.
      GHL: Paste into a Custom Code block on the new page at
           /industries/general-contractors (page name "General Contractor Marketing").
           Meta data: ghl-meta/industries/general-contractors.md.
@@ -336,7 +345,11 @@
   </div>
   <div class="c360-ind-gc-hero-media">
     <!-- IMAGE: gc-hero — kitchen remodel in progress, open framing or new cabinets going in, contractor at work, 16:9 (shown cropped to the right half) -->
-    <img src="https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg" data-c360-placeholder="gc-hero" alt="General contractor working on a kitchen remodel in progress" fetchpriority="high">
+    <img src="https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg"
+         srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg 1600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2000/u_https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg 2000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2458/u_https://files.leadconnectorhq.com/file/6b04abf7ca280c4de3cdf204/aaikprqj6furx-wrafy1gq-aaikprqjldjj5erzspa6nw-1.jpg 2458w"
+         sizes="(max-width: 900px) 100vw, 115vw"
+         onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+         data-c360-placeholder="gc-hero" alt="General contractor working on a kitchen remodel in progress" width="2458" height="1536" fetchpriority="high" decoding="async">
     <div class="c360-ind-gc-hero-fallback" aria-hidden="true"><i class="fa-solid fa-helmet-safety"></i></div>
   </div>
 </section>
@@ -463,7 +476,11 @@
       </div>
       <div class="c360-ind-gc-photo">
         <!-- IMAGE: gc-on-the-job — contractor reviewing plans with a couple at their kitchen island, 4:3 -->
-        <img src="https://files.leadconnectorhq.com/file/6b04ac1ee83b600a23467d91/aaikpsdqjq8z9u-4cd8i3q-aaikpsdq1w56ouihprrn5q-1.jpg" data-c360-placeholder="gc-on-the-job" alt="General contractor reviewing remodel plans with homeowners at their kitchen island" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b04ac1ee83b600a23467d91/aaikpsdqjq8z9u-4cd8i3q-aaikpsdq1w56ouihprrn5q-1.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_600/u_https://files.leadconnectorhq.com/file/6b04ac1ee83b600a23467d91/aaikpsdqjq8z9u-4cd8i3q-aaikpsdq1w56ouihprrn5q-1.jpg 600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b04ac1ee83b600a23467d91/aaikpsdqjq8z9u-4cd8i3q-aaikpsdq1w56ouihprrn5q-1.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b04ac1ee83b600a23467d91/aaikpsdqjq8z9u-4cd8i3q-aaikpsdq1w56ouihprrn5q-1.jpg 1600w"
+             sizes="(max-width: 900px) 92vw, 45vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="gc-on-the-job" alt="General contractor reviewing remodel plans with homeowners at their kitchen island" loading="lazy" decoding="async">
         <div class="c360-ind-gc-photo-fallback" aria-hidden="true"><i class="fa-solid fa-compass-drafting"></i></div>
       </div>
     </div>
@@ -573,10 +590,15 @@
       <li><strong>Certified Google Partner</strong><span>With a Google Product Expert on the team</span></li>
       <li><strong>Since 2018</strong><span>Tucson-based, serving nationwide</span></li>
     </ul>
-    <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-    <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-      src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-      frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndGcReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
   </div>
 </section>
 
@@ -648,3 +670,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndGcReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>

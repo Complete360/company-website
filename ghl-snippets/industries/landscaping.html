@@ -1,6 +1,14 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Landscaping & Hardscaping
-     c360-ind-land-v1.2.html
+     c360-ind-land-v1.3.html
+     v1.3 (2026-12-02): PageSpeed fixes (report 2026-12-02: mobile 86, LCP 4.1 s; desktop 99).
+       No content or design change.
+       1. Photos served at the right size per screen: each photo <img> keeps
+          the original GHL file as src and adds a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails.
+       2. Reviews widget (script + iframe) loads after the first scroll.
      v1.2 (2026-11-24): photos added. land-hero (crew setting pavers) and
        land-on-the-job (twilight patio with fire pit) now point to the GHL
        Media images (generated in ChatGPT); placeholders filled.
@@ -297,7 +305,11 @@
       </div>
       <div class="c360-ind-land-tile c360-ind-land-img c360-ind-land-tile-big">
         <!-- IMAGE: land-hero — landscape crew in navy shirts laying pavers for a backyard patio, retaining wall behind, sunny day, 16:9 (big bento tile; keep the crew in the middle) -->
-        <img src="https://files.leadconnectorhq.com/file/6b05ea39adc6dbbbbda5c21c/teamwork-on-a-backyard-paver-patio.jpg" data-c360-placeholder="land-hero" alt="Landscape crew laying pavers for a new backyard patio" fetchpriority="high">
+        <img src="https://files.leadconnectorhq.com/file/6b05ea39adc6dbbbbda5c21c/teamwork-on-a-backyard-paver-patio.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_700/u_https://files.leadconnectorhq.com/file/6b05ea39adc6dbbbbda5c21c/teamwork-on-a-backyard-paver-patio.jpg 700w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b05ea39adc6dbbbbda5c21c/teamwork-on-a-backyard-paver-patio.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1400/u_https://files.leadconnectorhq.com/file/6b05ea39adc6dbbbbda5c21c/teamwork-on-a-backyard-paver-patio.jpg 1400w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2000/u_https://files.leadconnectorhq.com/file/6b05ea39adc6dbbbbda5c21c/teamwork-on-a-backyard-paver-patio.jpg 2000w"
+             sizes="(max-width: 1200px) 100vw, 55vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="land-hero" alt="Landscape crew laying pavers for a new backyard patio" fetchpriority="high" decoding="async">
         <div class="c360-ind-land-fallback" aria-hidden="true"><i class="fa-solid fa-trowel-bricks"></i></div>
         <div class="c360-ind-land-consult" role="img" aria-label="Example: a design consultation booked for a backyard patio and fire pit on Thursday at 4 PM">
           <i class="fa-solid fa-calendar-check"></i>
@@ -307,7 +319,11 @@
       </div>
       <div class="c360-ind-land-tile c360-ind-land-img c360-ind-land-tile-small">
         <!-- IMAGE: land-on-the-job — finished backyard at dusk: paver patio, fire pit, low lighting and fresh planting, no people needed, 4:3 (small bento tile) -->
-        <img src="https://files.leadconnectorhq.com/file/6b05ea922c68ebcf46e66b4a/twilight-patio-fire-pit-retreat.jpg" data-c360-placeholder="land-on-the-job" alt="Finished backyard with a paver patio, fire pit and landscape lighting at dusk" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b05ea922c68ebcf46e66b4a/twilight-patio-fire-pit-retreat.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_500/u_https://files.leadconnectorhq.com/file/6b05ea922c68ebcf46e66b4a/twilight-patio-fire-pit-retreat.jpg 500w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b05ea922c68ebcf46e66b4a/twilight-patio-fire-pit-retreat.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b05ea922c68ebcf46e66b4a/twilight-patio-fire-pit-retreat.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b05ea922c68ebcf46e66b4a/twilight-patio-fire-pit-retreat.jpg 1600w"
+             sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 44vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="land-on-the-job" alt="Finished backyard with a paver patio, fire pit and landscape lighting at dusk" loading="lazy" decoding="async">
         <div class="c360-ind-land-fallback" aria-hidden="true"><i class="fa-solid fa-fire"></i></div>
       </div>
       <div class="c360-ind-land-tile c360-ind-land-tile-paver c360-ind-land-pavers">
@@ -499,10 +515,15 @@
       <div><i class="fa-solid fa-leaf" aria-hidden="true"></i><p><strong>147</strong><span>five-star reviews</span></p></div>
       <div><i class="fa-solid fa-seedling" aria-hidden="true"></i><p><strong>2018</strong><span>in business since</span></p></div>
     </div>
-    <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-    <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-      src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-      frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+    <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+    <div id="c360IndLandReviewsSlot" style="min-height:420px;"
+         data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+      <noscript>
+        <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+          src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+          frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      </noscript>
+    </div>
   </div>
 </section>
 
@@ -578,3 +599,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndLandReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>

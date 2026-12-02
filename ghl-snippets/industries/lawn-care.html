@@ -1,6 +1,16 @@
 <!-- ══════════════════════════════════════════════════════════════
      Complete360 — Industry page: Lawn Care
-     c360-ind-lawn-v1.2.html
+     c360-ind-lawn-v1.3.html
+     v1.3 (2026-12-02): PageSpeed fixes (report 2026-12-02: mobile 92, desktop 91, Accessibility 96).
+       No content or design change.
+       1. Photos served at the right size per screen: each photo <img> keeps
+          the original GHL file as src and adds a srcset that asks GHL's
+          image service (images.leadconnectorhq.com) for resized WebP
+          versions; onerror drops the srcset so the original loads if the
+          service ever fails.
+       2. Reviews widget (script + iframe) loads after the first scroll.
+       3. Contrast: "review link" in the example text message darkened to
+          pass AA (#1A73E8 was 3.9:1 on the bubble; #0B57D0 is 5.6:1).
      v1.2 (2026-11-23): photos added. lawn-hero and lawn-on-the-job now point
        to the GHL Media images (generated in Canva); placeholders filled.
        Plan tile crop shifted left (object-position 15%) so the edging crew
@@ -191,7 +201,7 @@
 .c360-ind-lawn-sms{display:flex;flex-direction:column;gap:6px}
 .c360-ind-lawn-sms p{font-size:13px;line-height:1.45;padding:8px 12px;border-radius:14px;max-width:92%}
 .c360-ind-lawn-sms .is-in{background:#EEF0F4;color:#1C1C1E;border-bottom-left-radius:4px}
-.c360-ind-lawn-sms .is-in u{color:#1A73E8;text-decoration:none}
+.c360-ind-lawn-sms .is-in u{color:#0B57D0;text-decoration:none}
 .c360-ind-lawn-sms .is-out{background:var(--lawn-green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
 
 /* Mini mock: Geo-Fencing reach */
@@ -298,7 +308,11 @@
     </div>
     <div class="c360-ind-lawn-arch">
       <!-- IMAGE: lawn-hero — lawn care crew mowing a striped front lawn, subject centered, 16:9 (shown in a tall arch frame) -->
-      <img src="https://files.leadconnectorhq.com/file/6b04b1032c68ebcf46c017d8/aaikulvyff5euo03sso1og-aaikulvysr0fk-juzfmngg-1.jpg" data-c360-placeholder="lawn-hero" alt="Uniformed lawn care crew mowing stripes into a front lawn while a teammate trims the curb" fetchpriority="high">
+      <img src="https://files.leadconnectorhq.com/file/6b04b1032c68ebcf46c017d8/aaikulvyff5euo03sso1og-aaikulvysr0fk-juzfmngg-1.jpg"
+           srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_800/u_https://files.leadconnectorhq.com/file/6b04b1032c68ebcf46c017d8/aaikulvyff5euo03sso1og-aaikulvysr0fk-juzfmngg-1.jpg 800w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b04b1032c68ebcf46c017d8/aaikulvyff5euo03sso1og-aaikulvysr0fk-juzfmngg-1.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b04b1032c68ebcf46c017d8/aaikulvyff5euo03sso1og-aaikulvysr0fk-juzfmngg-1.jpg 1600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_2000/u_https://files.leadconnectorhq.com/file/6b04b1032c68ebcf46c017d8/aaikulvyff5euo03sso1og-aaikulvysr0fk-juzfmngg-1.jpg 2000w"
+           sizes="(max-width: 900px) 160vw, 86vw"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+           data-c360-placeholder="lawn-hero" alt="Uniformed lawn care crew mowing stripes into a front lawn while a teammate trims the curb" fetchpriority="high" decoding="async">
       <div class="c360-ind-lawn-fallback" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
     </div>
   </div>
@@ -362,7 +376,11 @@
       </div>
       <div class="c360-ind-lawn-tile-photo">
         <!-- IMAGE: lawn-on-the-job — crew member edging a walkway beside a freshly mowed lawn, 4:3 (shown as a tall tile) -->
-        <img src="https://files.leadconnectorhq.com/file/6b04b0368b5100b36ab8f7dd/aaiktc-wtmuk6grcbvnrpw-aaiktc-wkh-puy3fbpgy4q-1.jpg" data-c360-placeholder="lawn-on-the-job" alt="Lawn care crew member edging a walkway next to a freshly mowed lawn" loading="lazy">
+        <img src="https://files.leadconnectorhq.com/file/6b04b0368b5100b36ab8f7dd/aaiktc-wtmuk6grcbvnrpw-aaiktc-wkh-puy3fbpgy4q-1.jpg"
+             srcset="https://images.leadconnectorhq.com/image/f_webp/q_72/r_600/u_https://files.leadconnectorhq.com/file/6b04b0368b5100b36ab8f7dd/aaiktc-wtmuk6grcbvnrpw-aaiktc-wkh-puy3fbpgy4q-1.jpg 600w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1000/u_https://files.leadconnectorhq.com/file/6b04b0368b5100b36ab8f7dd/aaiktc-wtmuk6grcbvnrpw-aaiktc-wkh-puy3fbpgy4q-1.jpg 1000w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1200/u_https://files.leadconnectorhq.com/file/6b04b0368b5100b36ab8f7dd/aaiktc-wtmuk6grcbvnrpw-aaiktc-wkh-puy3fbpgy4q-1.jpg 1200w, https://images.leadconnectorhq.com/image/f_webp/q_72/r_1600/u_https://files.leadconnectorhq.com/file/6b04b0368b5100b36ab8f7dd/aaiktc-wtmuk6grcbvnrpw-aaiktc-wkh-puy3fbpgy4q-1.jpg 1600w"
+             sizes="(max-width: 640px) 92vw, (max-width: 1200px) 80vw, 86vw"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');"
+             data-c360-placeholder="lawn-on-the-job" alt="Lawn care crew member edging a walkway next to a freshly mowed lawn" loading="lazy" decoding="async">
         <div class="c360-ind-lawn-fallback" aria-hidden="true"><i class="fa-solid fa-leaf"></i></div>
       </div>
       <div class="c360-ind-lawn-tile is-g1">
@@ -493,10 +511,15 @@
       </ul>
     </div>
     <div class="c360-ind-lawn-review-card">
-      <script type="text/javascript" defer src="https://reputationhub.site/reputation/assets/review-widget.js"></script>
-      <iframe class="lc_reviews_widget" loading="lazy" title="Complete360 Google reviews"
-        src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
-        frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+      <!-- v1.3: widget loads after the first scroll, when near (see script at the end) -->
+      <div id="c360IndLawnReviewsSlot" style="min-height:420px;"
+           data-widget-url="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u">
+        <noscript>
+          <iframe class="lc_reviews_widget" title="Complete360 Google reviews"
+            src="https://reputationhub.site/reputation/widgets/review_widget/1pBjHBEIsKGbwvAUTY9u"
+            frameborder="0" scrolling="no" style="min-width:100%;width:100%;min-height:420px;display:block;"></iframe>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -569,3 +592,37 @@
 </section>
 
 </div>
+
+<script>
+/* v1.3: reviews widget (iframe + its resize script) loads only after the
+   visitor's first scroll/touch/key AND when the section is near the screen. */
+(function () {
+  var slot = document.getElementById('c360IndLawnReviewsSlot');
+  if (!slot) return;
+  var REVIEW_JS = 'https://' + 'reputationhub.site/reputation/assets/review-widget' + '.js';
+  var evs = ['scroll', 'touchstart', 'keydown', 'wheel'], started = false;
+  function load() {
+    var f = document.createElement('iframe');
+    f.className = 'lc_reviews_widget';
+    f.title = 'Complete360 Google reviews';
+    f.src = slot.getAttribute('data-widget-url');
+    f.setAttribute('frameborder', '0');
+    f.setAttribute('scrolling', 'no');
+    f.style.cssText = 'min-width:100%;width:100%;min-height:420px;display:block;';
+    slot.appendChild(f);
+    var s = document.createElement('script');
+    s.src = REVIEW_JS; s.async = true;
+    document.body.appendChild(s);
+  }
+  function start() {
+    if (started) return; started = true;
+    evs.forEach(function (e) { window.removeEventListener(e, start, { passive: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(slot);
+  }
+  evs.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
+})();
+</script>
