@@ -431,7 +431,14 @@ html { scroll-padding-top: 92px; }
    columns (Web Presence) don't leave a wide empty gap before the next one. */
 .c360-cols-solutions { display: flex; justify-content: space-between; gap: 20px; }
 .c360-cols-solutions > .c360-col { flex: 0 0 auto; }
-.c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 290px; }
+/* Every link row keeps a 26px slot on its right for the hover icon. Titles get
+   the same slot, so a column whose widest line is its title ends up with the
+   same empty margin as the others and the gaps between columns look equal. */
+.c360-cols-solutions .c360-col-title { padding-right: 38px; }
+.c360-cols-solutions .c360-col-title::before { right: 26px; }
+.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title { padding-right: 12px; white-space: nowrap; }
+.c360-cols-solutions > .c360-col:nth-child(1) .c360-col-title::before { right: 0; }
+.c360-cols-solutions > .c360-col:nth-child(1) { flex: 0 1 251px; }   /* just wide enough for its two-line names; wider leaves a hollow gap */
 .c360-cols-solutions > .c360-col-crm { flex: 0 1 270px; min-width: 236px; }
 .c360-cols-resources { grid-template-columns: repeat(2, minmax(0, 300px)); }
 .c360-col { min-width: 0; }
