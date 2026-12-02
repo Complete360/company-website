@@ -14,8 +14,9 @@
          column per category, white titles, one row per link. The left
          category rail, card icons and one-line descriptions are gone (the
          descriptions live on in data-d so search still matches them). Every
-         link from v2.8 is kept. Solutions puts the CRM Platform block under
-         Paid Lead Generation and Web Presence. Pricing rows keep their price
+         link from v2.8 is kept. In Solutions, the CRM Platform column has a
+         Capture / Nurture / Close flipper: three pills, one stage's links
+         shown at a time (hover, focus or click a pill). Pricing rows keep their price
          line. "Soon" items stay, dimmed, with the Soon badge.
        - AI Agents column opens with an "AI Employee" button (bolt icon) to
          /ai-agents, replacing the "AI Agents Overview" banner. Mobile too.
@@ -424,12 +425,7 @@ html { scroll-padding-top: 92px; }
 }
 .c360-mega-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px; align-items: start; }
 .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 17px; }
-.c360-cols-solutions { grid-template-columns: 1.15fr 1fr 1fr 1fr; grid-template-areas: "a b c e" "a d d e"; gap: 22px 32px; }
-.c360-cols-solutions > .c360-col:nth-child(1) { grid-area: a; }
-.c360-cols-solutions > .c360-col:nth-child(2) { grid-area: b; }
-.c360-cols-solutions > .c360-col:nth-child(3) { grid-area: c; }
-.c360-cols-solutions > .c360-col:nth-child(4) { grid-area: d; }
-.c360-cols-solutions > .c360-col:nth-child(5) { grid-area: e; }
+.c360-cols-solutions { grid-template-columns: 1.2fr 1fr 1fr 1.2fr 1fr; }
 .c360-cols-resources { grid-template-columns: repeat(2, minmax(0, 300px)); }
 .c360-col { min-width: 0; }
 .c360-col-title {
@@ -462,14 +458,16 @@ a.c360-mi:hover::after, a.c360-mi:focus-visible::after { opacity: 1; }
 .c360-mi-t { min-width: 0; }
 .c360-mi-p { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: #A9A9B2; }
 .c360-mi-soon { color: #8E8E96; cursor: default; }
-.c360-mi-sm { padding: 6px 12px; font-size: 13.5px; }
-.c360-crm3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; margin-top: 4px; }
-.c360-subhead {
-  display: block; padding: 6px 12px 4px;
-  font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase;
-  color: #A9A9B2; text-decoration: none;
+.c360-flip { display: flex; gap: 4px; margin: 8px 4px 8px; padding: 4px; border-radius: 50px; background: rgba(255, 255, 255, 0.06); }
+.c360-flip-tab {
+  flex: 1; min-height: 32px; padding: 4px 6px; border: 0; border-radius: 50px;
+  background: none; color: #C3C3C8;
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-a.c360-subhead:hover { color: #fff; }
+.c360-flip-tab:hover { color: #fff; }
+.c360-flip-tab.c360-flip-on { background: #fff; color: #18181C; }
+.c360-flip-pane[hidden] { display: none; }
 .c360-col-more { display: inline-block; margin: 8px 0 0 12px; font-size: 13px; font-weight: 600; color: #7FD890; text-decoration: none; }
 .c360-col-more:hover { color: #7FD890; text-decoration: underline; }
 .c360-badge {
@@ -507,9 +505,7 @@ a.c360-subhead:hover { color: #fff; }
   .c360-mega-inner { padding-left: 24px !important; padding-right: 24px !important; }
   .c360-mega-panel { padding: 28px 22px 14px; }
   .c360-mega-cols { gap: 22px 14px; }
-  .c360-cols-solutions { gap: 18px 18px; }
   .c360-mi { font-size: 14.5px; padding: 8px 10px; }
-  .c360-mi-sm { font-size: 13px; padding: 6px 10px; }
   .c360-col-title, .c360-cols-industries .c360-col-title, .c360-cols-pricing .c360-col-title { font-size: 16px; padding: 2px 10px; }
   .c360-col-title::before { display: none; }
 }
@@ -1164,31 +1160,30 @@ a.c360-subhead:hover { color: #fff; }
             <ul class="c360-col-list">
               <li><a class="c360-mi" href="/crm-home"><span class="c360-mi-t">CRM Platform Overview</span></a></li>
             </ul>
-            <div class="c360-crm3">
-              <div><a class="c360-subhead" href="{{ custom_values.sub_domain_url }}/capture">Capture</a>
-                <ul class="c360-col-list">
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/capture#section--jUucpMd-O"><span class="c360-mi-t">Social Media Management</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/chat-widget-feature-page"><span class="c360-mi-t">Website Chat Widget</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/forms-feature-page"><span class="c360-mi-t">Forms &amp; Surveys</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/calendar-feature"><span class="c360-mi-t">Online Appointment Booking</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/website-templates-home"><span class="c360-mi-t">Website Templates</span></a></li>
-                </ul></div>
-              <div><a class="c360-subhead" href="{{ custom_values.sub_domain_url }}/nurture">Nurture</a>
-                <ul class="c360-col-list">
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/nurture"><span class="c360-mi-t">Automated Nurture Sequence</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/nurture#section-rzT06fEwVX"><span class="c360-mi-t">Email &amp; SMS Marketing</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/nurture#section-npaJ_SciNU"><span class="c360-mi-t">Phone System &amp; AutoDialer</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/all-in-one-inbox-feature-page"><span class="c360-mi-t">All In One Inbox</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/nurture#section-NuOoXkaZ-e"><span class="c360-mi-t">Automate Tasks</span></a></li>
-                </ul></div>
-              <div><a class="c360-subhead" href="{{ custom_values.sub_domain_url }}/close">Close</a>
-                <ul class="c360-col-list">
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/close#section-lvLmGmzqf8"><span class="c360-mi-t">CRM &amp; Sales Pipeline</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/close#section-2vrc2jEfxR"><span class="c360-mi-t">Invoicing &amp; Payments</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/review-reputation-management-features-page"><span class="c360-mi-t">Review &amp; Reputation Management</span></a></li>
-                  <li><a class="c360-mi c360-mi-sm" href="{{ custom_values.sub_domain_url }}/close#section-99aPORIMTz"><span class="c360-mi-t">Reporting &amp; Analytics</span></a></li>
-                </ul></div>
-            </div>
+            <div class="c360-flip" role="tablist" aria-label="CRM Platform stages"><button type="button" class="c360-flip-tab c360-flip-on" role="tab" data-flip="0" aria-selected="true">Capture</button><button type="button" class="c360-flip-tab" role="tab" data-flip="1" aria-selected="false">Nurture</button><button type="button" class="c360-flip-tab" role="tab" data-flip="2" aria-selected="false">Close</button></div>
+            <ul class="c360-col-list c360-flip-pane" data-flip-pane="0">
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/capture">Capture Overview</a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/capture#section--jUucpMd-O"><span class="c360-mi-t">Social Media Management</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/chat-widget-feature-page"><span class="c360-mi-t">Website Chat Widget</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/forms-feature-page"><span class="c360-mi-t">Forms &amp; Surveys</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/calendar-feature"><span class="c360-mi-t">Online Appointment Booking</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/website-templates-home"><span class="c360-mi-t">Website Templates</span></a></li>
+            </ul>
+            <ul class="c360-col-list c360-flip-pane" data-flip-pane="1" hidden>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture">Nurture Overview</a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture"><span class="c360-mi-t">Automated Nurture Sequence</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture#section-rzT06fEwVX"><span class="c360-mi-t">Email &amp; SMS Marketing</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture#section-npaJ_SciNU"><span class="c360-mi-t">Phone System &amp; AutoDialer</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/all-in-one-inbox-feature-page"><span class="c360-mi-t">All In One Inbox</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/nurture#section-NuOoXkaZ-e"><span class="c360-mi-t">Automate Tasks</span></a></li>
+            </ul>
+            <ul class="c360-col-list c360-flip-pane" data-flip-pane="2" hidden>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close">Close Overview</a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-lvLmGmzqf8"><span class="c360-mi-t">CRM &amp; Sales Pipeline</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-2vrc2jEfxR"><span class="c360-mi-t">Invoicing &amp; Payments</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/review-reputation-management-features-page"><span class="c360-mi-t">Review &amp; Reputation Management</span></a></li>
+              <li><a class="c360-mi" href="{{ custom_values.sub_domain_url }}/close#section-99aPORIMTz"><span class="c360-mi-t">Reporting &amp; Analytics</span></a></li>
+            </ul>
             <a class="c360-col-more" href="{{ custom_values.sub_domain_url }}/pricing">View Pricing →</a>
           </div>
           <div class="c360-col" data-hint="5 agents · voice, chat &amp; workflow" data-ico="4">
@@ -1844,6 +1839,28 @@ a.c360-subhead:hover { color: #fff; }
     megaMenus.forEach(function(menu) {
       menu.addEventListener('mouseenter', function() { clearTimeout(closeTimer); });
       menu.addEventListener('mouseleave', scheduleClose);
+    });
+
+    /* v3.0: Capture / Nurture / Close flipper in the CRM Platform column.
+       Hover, focus or click a pill to show that stage's links. */
+    function flip(tab) {
+      var col = tab.closest('.c360-col');
+      if (!col || tab.classList.contains('c360-flip-on')) return;
+      var n = tab.getAttribute('data-flip');
+      col.querySelectorAll('.c360-flip-tab').forEach(function(t) {
+        var on = t === tab;
+        t.classList.toggle('c360-flip-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      col.querySelectorAll('.c360-flip-pane').forEach(function(p) {
+        p.hidden = p.getAttribute('data-flip-pane') !== n;
+      });
+    }
+    ['mouseover', 'focusin', 'click'].forEach(function(evt) {
+      header.addEventListener(evt, function(e) {
+        var tab = e.target.closest && e.target.closest('.c360-flip-tab');
+        if (tab) flip(tab);
+      });
     });
 
     document.addEventListener('click', function(e) {
