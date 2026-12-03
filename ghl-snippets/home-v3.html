@@ -10,6 +10,8 @@
        tablet front-left, phone front-right. Quote form on the tablet; chip
        reads "Responsive on every screen". Each screen's photo slot uses the
        HVAC hero image (lazy-loaded); swap for the new WebP when ready.
+       Removed the Farmers co-op callout from the geo-fencing section
+       (Jared); Farmers agents still link from the industries list.
 
      v3.3 (2026-12-03) — A VISUAL PER SERVICE (Jared: each should be about
        its own service; the orbit style suits AI). Google: map with your
@@ -973,28 +975,6 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
   font-family: 'Poppins','Helvetica Neue',sans-serif;
   font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.45;
 }
-/* Farmers co-op callout */
-.c360-hp-geo-coop {
-  display: flex; align-items: flex-start; gap: 14px;
-  background: rgba(18,120,37,0.12);
-  border: 1px solid rgba(18,120,37,0.3);
-  border-radius: var(--hp-radius); padding: 18px 20px; margin-bottom: 28px;
-}
-.c360-hp-geo-coop-badge {
-  width: 38px; height: 38px; flex-shrink: 0;
-  background: rgba(18,120,37,0.25); border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: #2ecc52; font-size: 17px;
-}
-.c360-hp-geo-coop-text strong {
-  display: block;
-  font-family: 'Poppins','Helvetica Neue',sans-serif;
-  font-size: 13px; font-weight: 700; color: #2ecc52; margin-bottom: 5px;
-}
-.c360-hp-geo-coop-text span {
-  font-family: 'Poppins','Helvetica Neue',sans-serif;
-  font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.55;
-}
 /* Visual — concentric rings */
 .c360-hp-geo-visual {
   display: flex; align-items: center; justify-content: center;
@@ -1261,7 +1241,6 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
   background: rgba(255,255,255,0.08); border-color: rgba(190,205,255,0.25);
   box-shadow: -6px 2px 18px -4px rgba(40,190,80,0.4), 6px -2px 20px -4px rgba(95,120,255,0.5);
 }
-.c360-hp-geo-coop { border-radius: 14px; }
 
 /* Light sections: neutral grays instead of navy-tinted ones */
 .c360-hp-services-alt { background: linear-gradient(180deg, #F5F5F7 0%, #EFEFF2 55%, #F5F5F7 100%); }
@@ -1961,14 +1940,6 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
           </div>
         </div>
 
-        <!-- Farmers co-op callout -->
-        <div class="c360-hp-geo-coop">
-          <div class="c360-hp-geo-coop-badge"><i class="fa-solid fa-shield-halved"></i></div>
-          <div class="c360-hp-geo-coop-text">
-            <strong>Farmers Insurance Agents — Co-Op Approved</strong>
-            <span>Our mobile + CTV geo-fencing program is approved for Farmers agent co-op ad dollar reimbursement. Ask us about qualifying.</span>
-          </div>
-        </div>
 
         <a href="/geo-fencing" class="c360-hp-btn-primary" style="margin-top:8px;">
           Explore Geo-Fencing Ads <i class="fa-solid fa-arrow-right"></i>
