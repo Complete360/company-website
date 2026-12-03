@@ -227,6 +227,8 @@ PROJECT.md       this file
 
 - **Header v3.0 (dark)** is in the repo as `global/header-v3.html`, next to the current `global/header.html`
   (v2.8), which is kept unchanged as the fallback. v3.0 is in GHL preview, not live.
+- **Home page v3.0 (charcoal)** is in the repo as `home-v3.html`, next to `home.html` (v2.8, the fallback). Jared chose
+  charcoal, white and green with no navy for the home page (2026-12-03); other pages move over one at a time.
 - **Footer v2.0 (dark)** is in the repo as `global/footer-v2.html`, next to the current `global/footer.html`
   (v1.9, kept as the fallback). Not pasted into GHL yet. After pasting, check on a live page that the
   bar stays fixed while scrolling and that no page content sits under it.
