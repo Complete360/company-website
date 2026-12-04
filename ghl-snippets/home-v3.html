@@ -1,7 +1,11 @@
 <!-- ══════════════════════════════════════════════════════════════
-     Complete360 — Homepage  |  c360-homepage-v3.8.html
+     Complete360 — Homepage  |  c360-homepage-v3.9.html
      GHL: Paste into Custom Code block on homepage page only.
      Poppins + Font Awesome 6.5.1 loaded via global header.
+
+     v3.9 (2026-12-04) - Illustrations sit straight on the dark background
+       (Jared): no card, border or shadow behind them, map edges fade out,
+       and they are drawn larger (wider right column, height limit raised).
 
      v3.8 (2026-12-04) - Services section is now dark charcoal (Jared, Podium
        style) so the dark illustrations sit naturally: white titles, gray
@@ -1690,6 +1694,28 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
   .c360-hp-services-alt .c360-hp-svc-item:not(.is-active) .c360-hp-svc-jump:hover { color: #fff; }
   .c360-hp-services-alt .c360-hp-svc-item.is-active .c360-hp-svc-num { color: #2ecc52; }
   .c360-hp-services-alt .c360-hp-svc-stage > .c360-hp-svc-visual { box-shadow: 0 34px 70px -28px rgba(0,0,0,0.8) !important; }
+}
+
+/* v3.9 illustrations sit straight on the section background (Jared): no card,
+   border or shadow behind them, and they are drawn larger. */
+.c360-hp-services-alt .c360-hp-svc-visual.c360-hp-svc-visual--sc {
+  background: transparent !important; border: 0; padding: 0; border-radius: 0; box-shadow: none !important;
+}
+.c360-hp-services-alt .c360-hp-svc-visual--sc::after { display: none; }
+.c360-hp-services-alt .c360-hp-v-map {
+  -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 52%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 52%, transparent 100%);
+}
+.c360-hp-services-alt .c360-hp-svc-stage > .c360-hp-svc-visual { box-shadow: none !important; margin: 0 0 4px; }
+.c360-hp-services-alt .c360-hp-svc-item { border-top: 1px solid rgba(255,255,255,0.08); border-radius: 24px; }
+@media (min-width: 981px) and (min-height: 560px) {
+  .c360-hp-svc-pin { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; }
+  .c360-hp-services-alt .c360-hp-svc-item { border: 0; border-radius: 0; }
+  .c360-hp-services-alt .c360-hp-svc-stage > .c360-hp-svc-visual { box-shadow: none !important; margin: 0; }
+  .c360-hp-svc-stage .c360-hp-sc { width: min(100%, calc((var(--pin-h) - 72px) * 1.25)); }
+}
+@media (min-width: 981px) and (min-height: 560px) and (max-height: 799px) {
+  .c360-hp-svc-stage .c360-hp-sc { width: min(100%, calc((var(--pin-h) - 48px) * 1.25)); }
 }
 </style>
 
