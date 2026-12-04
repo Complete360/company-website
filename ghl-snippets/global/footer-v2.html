@@ -1,5 +1,11 @@
 <!-- ============================================================
-     COMPLETE360 FOOTER — v2.0  (dark charcoal, matches header v3.0)
+     COMPLETE360 FOOTER — v2.1  (dark charcoal, matches header v3.0)
+     v2.1 (2026-12-04): Google Partner badge fix (Jared, mobile). On wider
+       phones the reviews card and the badge are both inline, so they sat on
+       one line, baseline-aligned: the badge floated up and right of the
+       card. Both are now block-level and stack (reviews card, then badge,
+       then the SEO note), as on desktop. Badge size and its 44px clear
+       space are unchanged (Google rules).
      v2.0 (2026-12-02): DARK RESTYLE (Jared). Same content, links and layout
        as v1.9; colours and effects changed to match header v3.0.
        1. Navy background replaced by charcoal #18181C (the three --c360f-blue
@@ -635,6 +641,11 @@
       }
       .c360f-soon-pill { background: rgba(255, 255, 255, 0.12); color: #C3C3C8; }
       .c360f-footer a:focus-visible { outline: 2px solid #7FD890; outline-offset: 2px; }
+
+      /* v2.1 — reviews card and Google Partner badge always stack (they sat side
+         by side, misaligned, on wider phones). Badge size/clear space unchanged. */
+      .c360f-brand .c360f-reviews { display: flex; width: fit-content; max-width: 100%; }
+      .c360f-brand .c360f-partner { display: block; width: fit-content; }
       </style>
       
       <footer class="c360f-footer">
