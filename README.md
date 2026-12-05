@@ -66,6 +66,8 @@ anything still to do on a page (🔁 = needs rebuild).
 | `services/geo-fencing.html` | Geo Fencing | ✅ Code in repo | **🔁 paste into GHL** — 1440px width standard (2026-11-23). v1.1 live in GHL (Nov 10) — schema still to paste |
 | `services/google-ads.html` | Google Ads | ✅ Code in repo | v2.6 live in GHL (Nov 10) — schema still to paste |
 | `services/meta-ads.html` | Meta Ads | ✅ Code in repo | v2.3 live in GHL (Nov 10) — schema still to paste |
+| `services/meta-ads-v3.html` | Meta Ads v3.0, charcoal (replaces v2.3 when it goes live) | ✅ Code in repo | **v3.0: not pasted into GHL yet. Paste the `-v3.min.html` copy.** Charcoal/white/green restyle: same copy, prices, links and ad rotator as v2.3; sections alternate dark/light; pill buttons; plain-text eyebrows; no em dashes; monthly card says "10 days' written notice". |
+| `services/meta-ads-v3.min.html` | Meta Ads v3.0, minified paste copy | ✅ Code in repo | **Paste THIS file into GHL.** Built with `node tools/build-min.js`; never edit by hand. |
 | `services/google-social-posting.html` | Google Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
 | `services/meta-social-posting.html` | Meta Social Posting | ✅ Code in repo | v1.2 live in GHL (Nov 10) — schema still to paste |
 | `services/reputation-management.html` | Reputation Management | ✅ Code in repo | v1.8 live in GHL (Nov 10) — schema still to paste |
