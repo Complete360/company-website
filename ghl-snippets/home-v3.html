@@ -1,7 +1,13 @@
 <!-- ══════════════════════════════════════════════════════════════
-     Complete360 — Homepage  |  c360-homepage-v3.20.html
+     Complete360 — Homepage  |  c360-homepage-v3.21.html
      GHL: Paste into Custom Code block on homepage page only.
      Poppins + Font Awesome 6.5.1 loaded via global header.
+
+     v3.21 (2026-12-05) - "Arizona's #1 Digital Marketing Agency" is back above the
+       headline (Jared) in a new style instead of the pill: a large green
+       gradient "#1", a thin divider, and a two-line label (ARIZONA'S /
+       Digital Marketing Agency). Screen readers hear the full sentence once.
+       The #1 claim still needs proof on file (management review).
 
      v3.20 (2026-12-05) - Removed the "Arizona's #1 Digital Marketing Agency"
        pill above the hero headline (Jared): the headline now leads. Also
@@ -1784,6 +1790,30 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
 
 /* v3.16 inline Google icon (was fa-brands: one icon loaded the whole brands font) */
 .c360-hp-proof-g { flex: none; color: rgba(255,255,255,0.35); }
+
+/* v3.21 hero rank lockup (replaces the pill): numeral, hairline, two-line label */
+.c360-hp-rank { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 26px; }
+.c360-hp-rank-num {
+  font-family: 'Poppins','Helvetica Neue',sans-serif; font-size: 46px; font-weight: 800; line-height: 0.9;
+  letter-spacing: -0.04em; color: transparent;
+  background: linear-gradient(160deg, #6CF08A 0%, #2ecc52 45%, #127825 100%);
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 0 14px rgba(46,204,82,0.35));
+}
+.c360-hp-rank-text {
+  display: flex; flex-direction: column; gap: 3px; padding-left: 14px;
+  border-left: 1px solid rgba(255,255,255,0.22);
+  font-family: 'Poppins','Helvetica Neue',sans-serif; font-size: 15px; font-weight: 600; line-height: 1.2; color: #fff;
+}
+.c360-hp-rank-text small {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55);
+}
+.c360-hp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) {
+  .c360-hp-rank { gap: 12px; margin-bottom: 20px; }
+  .c360-hp-rank-num { font-size: 38px; }
+  .c360-hp-rank-text { padding-left: 12px; font-size: 14px; }
+}
 </style>
 
 
@@ -1803,6 +1833,13 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
 
       <!-- LEFT COPY -->
       <div>
+        <!-- v3.21: same claim, no pill. Big "#1" numeral + divider + two-line label.
+             The #1 claim needs proof on file before launch (management review). -->
+        <p class="c360-hp-rank">
+          <span class="c360-hp-rank-num" aria-hidden="true">#1</span>
+          <span class="c360-hp-rank-text" aria-hidden="true"><small>Arizona&#39;s</small>Digital Marketing Agency</span>
+          <span class="c360-hp-sr">Arizona&#39;s #1 Digital Marketing Agency</span>
+        </p>
         <h1>
           More Calls.<br>
           More Customers.<br>
