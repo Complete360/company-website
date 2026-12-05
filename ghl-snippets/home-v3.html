@@ -1,7 +1,14 @@
 <!-- ══════════════════════════════════════════════════════════════
-     Complete360 — Homepage  |  c360-homepage-v3.14.html
+     Complete360 — Homepage  |  c360-homepage-v3.15.html
      GHL: Paste into Custom Code block on homepage page only.
      Poppins + Font Awesome 6.5.1 loaded via global header.
+
+     v3.15 (2026-12-04) - Official Google Partner badge (Google's snippet, 100px
+       tall) replaces the homemade Google Partner tag in the hero proof card,
+       with 26px clear space (Jared). The plain-text "Google Partner" mentions
+       (hero trust line, trust bar) now use a shield icon instead of Google's G,
+       so nothing imitates the badge. The proof card is hidden under 980px, as
+       before, so phones see the badge in the footer.
 
      v3.14 (2026-12-04) - PageSpeed: phones now load the 640px mobile hero
        image (57 KB) instead of the 1672px desktop one (135 KB), via <picture>.
@@ -1753,6 +1760,18 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
 /* v3.14 hero <picture>: phones get the 640px portrait image */
 .c360-hp-hero-bg picture { position: absolute; inset: 0; display: block; }
 .c360-hp-v-shot { object-position: center 30%; }
+
+/* v3.15 official Google Partner badge in the hero proof card */
+.c360-hp-proof-badge { background: none; border: 0; border-radius: 0; padding: 26px 0 4px; gap: 26px; }
+.c360-hp-partner-badge { display: block; flex: none; line-height: 0; border: 0; outline: none; text-decoration: none; transition: transform 0.15s ease; }
+.c360-hp-partner-badge:hover { transform: translateY(-2px); }
+.c360-hp-partner-badge:focus-visible { outline: 2px solid #2ecc52; outline-offset: 4px; border-radius: 4px; }
+.c360-hp-partner-badge img {
+  display: block; height: 100px; width: auto; max-width: none;   /* never set both: keeps Google's proportions */
+  border: 0; box-shadow: none; filter: drop-shadow(0 10px 22px rgba(0,0,0,0.30));
+}
+.c360-hp-proof-badge-text strong { font-size: 14px; }
+.c360-hp-proof-badge-text span { font-size: 12px; color: rgba(255,255,255,0.55); }
 </style>
 
 
@@ -1797,7 +1816,7 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
         </div>
         <div class="c360-hp-hero-micro-trust">
           <div class="c360-hp-micro-trust-item">
-            <i class="fa-brands fa-google"></i> Google Partner
+            <i class="fa-solid fa-shield-halved"></i> Google Partner
           </div>
           <div class="c360-hp-micro-trust-item">
             <i class="fa-solid fa-star"></i> 147 Five-Star Reviews
@@ -1832,10 +1851,16 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
             <div class="c360-hp-proof-quote-author">— Google Reviewer · HVAC Business Owner, AZ</div>
           </div>
           <div class="c360-hp-proof-badge">
-            <div class="c360-hp-proof-badge-icon"><i class="fa-brands fa-google"></i></div>
+            <!-- Official Google Partner badge: Google's own snippet (link + image),
+                 100px tall (website minimum, 2024 guidelines). Never restyle,
+                 crop or imitate it. On a phone in Safari Private Browsing,
+                 Google's page shows "Partners moved to Google Ads" (Google's side). -->
+            <a href="https://www.google.com/partners/agency?id=9636024453" target="_blank" class="c360-hp-partner-badge">
+              <img src="https://www.gstatic.com/partners/badge/images/2026/PartnerBadgeClickable.svg" alt="Google Partner" decoding="async">
+            </a>
             <div class="c360-hp-proof-badge-text">
-              <strong>Google Partner</strong>
-              <span>Certified Agency &amp; Google Product Expert on team</span>
+              <strong>Certified Google Partner</strong>
+              <span>Google Product Expert on our team</span>
             </div>
           </div>
         </div>
@@ -1853,7 +1878,7 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
   <div class="c360-hp-container">
     <div class="c360-hp-trust-bar-inner">
       <div class="c360-hp-trust-pill">
-        <div class="c360-hp-trust-pill-icon"><i class="fa-brands fa-google"></i></div>
+        <div class="c360-hp-trust-pill-icon"><i class="fa-solid fa-shield-halved"></i></div>
         <div class="c360-hp-trust-pill-text">
           <strong>Google Partner</strong><span>Certified Agency</span>
         </div>
