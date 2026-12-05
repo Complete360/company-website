@@ -1,7 +1,12 @@
 <!-- ══════════════════════════════════════════════════════════════
-     Complete360 — Homepage  |  c360-homepage-v3.15.html
+     Complete360 — Homepage  |  c360-homepage-v3.16.html
      GHL: Paste into Custom Code block on homepage page only.
      Poppins + Font Awesome 6.5.1 loaded via global header.
+
+     v3.16 (2026-12-04) - PageSpeed: the last fa-brands icon on the page (the G
+       beside "Verified on Google Business Profile") is now inline SVG, so the
+       home page no longer downloads Font Awesome's brands font (fa-brands-400).
+       Clears the "Font display" warning and part of the cache warning.
 
      v3.15 (2026-12-04) - Official Google Partner badge (Google's snippet, 100px
        tall) replaces the homemade Google Partner tag in the hero proof card,
@@ -1772,6 +1777,9 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
 }
 .c360-hp-proof-badge-text strong { font-size: 14px; }
 .c360-hp-proof-badge-text span { font-size: 12px; color: rgba(255,255,255,0.55); }
+
+/* v3.16 inline Google icon (was fa-brands: one icon loaded the whole brands font) */
+.c360-hp-proof-g { flex: none; color: rgba(255,255,255,0.35); }
 </style>
 
 
@@ -1843,7 +1851,7 @@ button.c360-hp-btn-outline-white { cursor: pointer; }
             </div>
           </div>
           <div class="c360-hp-proof-platform">
-            <i class="fa-brands fa-google"></i>
+            <svg class="c360-hp-proof-g" viewBox="0 0 488 512" width="13" height="13" aria-hidden="true" focusable="false" fill="currentColor"><path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg>
             <span>Verified on Google Business Profile</span>
           </div>
           <div class="c360-hp-proof-quote">
