@@ -58,7 +58,7 @@ anything still to do on a page (🔁 = needs rebuild).
 | File | GHL page | Status | Notes |
 |---|---|---|---|
 | `services/local-service-ads.html` | Local Service Ads | ✅ Code in repo | v1.6 live in GHL (Nov 10) — schema still to paste |
-| `services/local-service-ads-v2.html` | Local Service Ads v2.1, charcoal (replaces v1.6 when it goes live) | ✅ Code in repo | **v2.1: not pasted into GHL yet. Paste the `-v2.min.html` copy.** Charcoal/white/green restyle: same copy, prices, links and calculator as v1.6; sections alternate dark/light; pill buttons; Google Partner badge 100px. ⚠ Copy flags for management: hero "Or You Don't Pay" (there's a $349/mo management fee), trust bar "Position #1 on Google", pricing chips say "GBP". |
+| `services/local-service-ads-v2.html` | Local Service Ads v2.1, charcoal (replaces v1.6 when it goes live) | ✅ Code in repo | **v2.1: not pasted into GHL yet. Paste the `-v2.min.html` copy.** Charcoal/white/green restyle: same copy, prices, links and calculator as v1.6; sections alternate dark/light; pill buttons; Google Partner badge 100px. v2.1 wording: hero "Pay Only Per Lead", trust bar "Top of Google Search", Platinum chip "Google Business Profile". |
 | `services/local-service-ads-v2.min.html` | Local Service Ads v2.1, minified paste copy | ✅ Code in repo | **Paste THIS file into GHL.** Built from `local-service-ads-v2.html` with `node tools/build-min.js`; never edit by hand. |
 | `services/gbp-management.html` | Google Business Management | ✅ Code in repo | v1.3.3 live in GHL (Nov 10) — schema still to paste |
 | `services/gbp-setup.html` | Google Business Profile Setup | ✅ Code in repo | Up to date |
