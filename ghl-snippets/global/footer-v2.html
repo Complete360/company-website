@@ -1,5 +1,12 @@
 <!-- ============================================================
-     COMPLETE360 FOOTER — v2.1  (dark charcoal, matches header v3.0)
+     COMPLETE360 FOOTER — v2.2  (dark charcoal, matches header v3.0)
+     v2.2 (2026-12-04): Google Partner badge 88px -> 100px tall, the minimum
+       for websites in Google's 2024 badge guidelines; clear space 44px ->
+       50px (half the height, more than the guide's 1/3-of-the-G minimum).
+       KNOWN ISSUE: the badge link (google.com/partners/agency?id=...) now
+       lands on "Google Partners has been moved to Google Ads". Replace it
+       with the link from the current snippet (Google Ads > Partners program
+       > Badge status > Badge assets > Download snippet).
      v2.1 (2026-12-04): Google Partner badge fix (Jared, mobile). On wider
        phones the reviews card and the badge are both inline, so they sat on
        one line, baseline-aligned: the badge floated up and right of the
@@ -247,8 +254,8 @@
       .c360f-partner {
         /* Clear space must be >= 1/2 this value on every side (Google rule).
            If you change the height, change the margins to match. */
-        --c360f-badge-h: 88px;
-        --c360f-badge-clear: 44px;
+        --c360f-badge-h: 100px;
+        --c360f-badge-clear: 50px;
         display: inline-block;
         line-height: 0;
         margin: 6px 0 var(--c360f-badge-clear);
