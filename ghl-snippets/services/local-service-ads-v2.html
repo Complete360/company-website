@@ -1,8 +1,16 @@
 <!-- ══════════════════════════════════════════════════════════════
-     COMPLETE360 — LOCAL SERVICE ADS PAGE  |  c360-lsa-v2.2.html
+     COMPLETE360 — LOCAL SERVICE ADS PAGE  |  c360-lsa-v2.3.html
      v1.6 (2026-11-10): policy alignment (Return & Refund Policy v2.1): 10 days' written notice to cancel, prepaid plans non-refundable from purchase. 
        Commitment-tier FAQ: month-to-month now 10 days' written notice (was 30 days).
-     v2.2 (2026-12-05) — Client carousel photos fill their frame (Jared saw a
+     v2.3 (2026-12-05) - No em dashes in the visible copy (Jared: they read as
+       AI). Rewritten with commas, colons and full stops; meaning unchanged.
+       Industries section brought up to date: 17 LSA trades that have an
+       industry page (LSA-led and co-led trades from the industry worksheet,
+       insurance CA & FL only), each tile links to /industries/<slug>, plus a
+       See all industries tile (/industries). Real Estate dropped (we lead
+       with Meta for office-based businesses).
+
+     v2.2 (2026-12-05) - Client carousel photos fill their frame (Jared saw a
        light strip above some photos): the link around each photo now fills
        the frame, so the photo's height:100% works and object-fit covers it.
 
@@ -772,6 +780,8 @@ section.c360-lsa-final-cta{padding:104px 0;background-color:#101013;background-i
   }
   .c360-lsa-js .c360-lsa-reveal{opacity:1!important;transform:none!important}
 }
+.c360-lsa-ind-tile--all{border-style:dashed}
+.c360-lsa-ind-tile:focus-visible{outline:2px solid var(--lsa-green);outline-offset:2px}
 
 /* ══════════════════════════════════════════════════════
    v2.0 — CHARCOAL RESTYLE (matches header v3, footer v2, home v3)
@@ -909,8 +919,8 @@ section.c360-lsa-services{background:#fff;background-image:none}
     <div>
       <!-- v1.5 — Google Guaranteed retired 2025-10-20; single Google Verified badge now. -->
       <p class="c360-lsa-hero-badge"><i class="fa-solid fa-circle-check"></i> Google Local Service Ads · Google Verified</p>
-      <h1>Make Your<br>Phone Ring —<br>Pay Only <span class="c360-lsa-highlight">Per Lead.</span></h1>
-      <p class="c360-lsa-hero-sub">Local Service Ads put your business at the very top of Google with the Google Verified checkmark. You pay only when a real customer calls — not for clicks, impressions, or wasted budget.</p>
+      <h1>Make Your<br>Phone Ring.<br>Pay Only <span class="c360-lsa-highlight">Per Lead.</span></h1>
+      <p class="c360-lsa-hero-sub">Local Service Ads put your business at the very top of Google with the Google Verified checkmark. You pay only when a real customer calls, not for clicks, impressions, or wasted budget.</p>
 
       <div class="c360-lsa-hero-actions">
         <button type="button" class="c360-lsa-btn-primary c360-popup-trigger"><i class="fa-solid fa-phone"></i> Get Your Free Strategy Call</button>
@@ -987,7 +997,7 @@ section.c360-lsa-services{background:#fff;background-image:none}
       <div class="c360-lsa-calc-form">
         <div class="c360-lsa-calc-stage-head">
           <h3>How much will an LSA lead cost in your market?</h3>
-          <p>Pick your line of business and ZIP — we'll show you the typical range.</p>
+          <p>Pick your line of business and ZIP and we'll show you the typical range.</p>
         </div>
         <div class="c360-lsa-calc-field">
           <label for="c360CalcCategory">Line of business</label>
@@ -1093,7 +1103,7 @@ section.c360-lsa-services{background:#fff;background-image:none}
       <div class="c360-lsa-calc-result">
         <div class="c360-lsa-calc-result-eyebrow"><span>Your Estimated Range</span></div>
         <div class="c360-lsa-calc-result-amount"><span>$<span id="c360CalcResultMin">--</span></span><span class="c360-lsa-calc-dash">–</span><span>$<span id="c360CalcResultMax">--</span></span></div>
-        <div class="c360-lsa-calc-result-meta">per lead for <strong id="c360CalcResultCat">your business</strong><span id="c360CalcResultZipWrap"> in <strong id="c360CalcResultZip">—</strong></span></div>
+        <div class="c360-lsa-calc-result-meta">per lead for <strong id="c360CalcResultCat">your business</strong><span id="c360CalcResultZipWrap"> in <strong id="c360CalcResultZip">--</strong></span></div>
         <div class="c360-lsa-calc-result-note"><i class="fa-solid fa-circle-info"></i><span>National average. Your actual cost varies by local competition, ratings, response time, and bid strategy. We'll give you a market-specific estimate on your strategy call.</span></div>
         <a href="https://complete360.org/schedule-demo" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href,'_blank');return false;" class="c360-lsa-calc-result-cta">Speak to an Agent <i class="fa-solid fa-arrow-right"></i></a>
         <button type="button" class="c360-lsa-calc-reset"><i class="fa-solid fa-rotate-left"></i>Try another category</button>
@@ -1102,8 +1112,8 @@ section.c360-lsa-services{background:#fff;background-image:none}
            a ZIP outside its allowed states. -->
       <div class="c360-lsa-calc-unavail">
         <div class="c360-lsa-calc-result-eyebrow"><span>Not Available in Your Market</span></div>
-        <div class="c360-lsa-calc-unavail-title">LSA for <strong id="c360CalcUnavailCat">this category</strong> isn't open in <strong id="c360CalcUnavailZip">—</strong> yet</div>
-        <div class="c360-lsa-calc-result-note"><i class="fa-solid fa-circle-info"></i><span>Google currently offers Local Service Ads for insurance agents in California and Florida only. If you serve either state, we can get you set up — and we'll let you know the moment Google opens your market.</span></div>
+        <div class="c360-lsa-calc-unavail-title">LSA for <strong id="c360CalcUnavailCat">this category</strong> isn't open in <strong id="c360CalcUnavailZip">--</strong> yet</div>
+        <div class="c360-lsa-calc-result-note"><i class="fa-solid fa-circle-info"></i><span>Google currently offers Local Service Ads for insurance agents in California and Florida only. If you serve either state, we can get you set up, and we'll let you know the moment Google opens your market.</span></div>
         <a href="https://complete360.org/schedule-demo" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href,'_blank');return false;" class="c360-lsa-calc-result-cta">Talk to an Agent <i class="fa-solid fa-arrow-right"></i></a>
         <button type="button" class="c360-lsa-calc-reset"><i class="fa-solid fa-rotate-left"></i>Try another category</button>
       </div>
@@ -1189,12 +1199,12 @@ section.c360-lsa-services{background:#fff;background-image:none}
   <div class="c360-lsa-wrap"><div class="c360-lsa-explainer-grid">
     <div class="c360-lsa-explainer-copy c360-lsa-reveal">
       <span class="c360-lsa-overline">What Are Local Service Ads?</span>
-      <h3>The most trusted lead source on Google — and you only pay when someone calls.</h3>
-      <p>Local Service Ads (LSAs) are Google's pay-per-lead program for local businesses. Unlike PPC where you pay for every click, LSAs charge you only when a verified customer contacts you directly through Google. Your business earns the <strong style="color:var(--lsa-text);">Google Verified badge</strong> — the blue checkmark that is the strongest trust signal Google offers in local search.</p>
+      <h3>The most trusted lead source on Google, and you only pay when someone calls.</h3>
+      <p>Local Service Ads (LSAs) are Google's pay-per-lead program for local businesses. Unlike PPC where you pay for every click, LSAs charge you only when a verified customer contacts you directly through Google. Your business earns the <strong style="color:var(--lsa-text);">Google Verified badge</strong>: the blue checkmark that is the strongest trust signal Google offers in local search.</p>
       <div class="c360-lsa-diff-list">
-        <div class="c360-lsa-diff-item"><div class="c360-lsa-diff-icon c360-lsa-diff-icon--green"><i class="fa-solid fa-circle-check"></i></div><div class="c360-lsa-diff-text"><strong>Google Verified Badge</strong><span>The blue checkmark that shows your business has passed Google's verification — background checks, licensing, and insurance.</span></div></div>
-        <div class="c360-lsa-diff-item"><div class="c360-lsa-diff-icon c360-lsa-diff-icon--blue"><i class="fa-solid fa-phone-volume"></i></div><div class="c360-lsa-diff-text"><strong>High-Intent Inbound Calls Only</strong><span>LSA customers searched for your service, saw your badge, and chose to call you — not a cold prospect, an active buyer.</span></div></div>
-        <div class="c360-lsa-diff-item"><div class="c360-lsa-diff-icon c360-lsa-diff-icon--green"><i class="fa-solid fa-hand-holding-dollar"></i></div><div class="c360-lsa-diff-text"><strong>Budget That Goes to Leads — Not Clicks</strong><span>Every dollar is accountable. Spam calls and job-type mismatches are disputable through Google's process.</span></div></div>
+        <div class="c360-lsa-diff-item"><div class="c360-lsa-diff-icon c360-lsa-diff-icon--green"><i class="fa-solid fa-circle-check"></i></div><div class="c360-lsa-diff-text"><strong>Google Verified Badge</strong><span>The blue checkmark that shows your business has passed Google's verification: background checks, licensing, and insurance.</span></div></div>
+        <div class="c360-lsa-diff-item"><div class="c360-lsa-diff-icon c360-lsa-diff-icon--blue"><i class="fa-solid fa-phone-volume"></i></div><div class="c360-lsa-diff-text"><strong>High-Intent Inbound Calls Only</strong><span>LSA customers searched for your service, saw your badge, and chose to call you. Not a cold prospect, an active buyer.</span></div></div>
+        <div class="c360-lsa-diff-item"><div class="c360-lsa-diff-icon c360-lsa-diff-icon--green"><i class="fa-solid fa-hand-holding-dollar"></i></div><div class="c360-lsa-diff-text"><strong>Budget That Goes to Leads, Not Clicks</strong><span>Every dollar is accountable. Spam calls and job-type mismatches are disputable through Google's process.</span></div></div>
       </div>
     </div>
     <div class="c360-lsa-reveal" style="--rd:0.1s;"><div class="c360-lsa-vs-card">
@@ -1259,13 +1269,13 @@ section.c360-lsa-services{background:#fff;background-image:none}
   </div>
 
   <div class="c360-lsa-wrap">
-    <div class="c360-lsa-section-header c360-lsa-reveal"><span class="c360-lsa-overline">What We Do For You</span><h2>We handle everything — you just answer the phone.</h2><p>From account setup to ongoing optimization and dispute management, our team takes the full LSA workload off your plate.</p></div>
+    <div class="c360-lsa-section-header c360-lsa-reveal"><span class="c360-lsa-overline">What We Do For You</span><h2>We handle everything. You just answer the phone.</h2><p>From account setup to ongoing optimization and dispute management, our team takes the full LSA workload off your plate.</p></div>
     <div class="c360-lsa-steps">
       <div class="c360-lsa-step c360-lsa-reveal"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-store"></i></div><div class="c360-lsa-step-title">Setup Your Google LSA Account</div><div class="c360-lsa-step-desc">We create and configure your Google Local Service Ads account from scratch, properly structured for your service type and coverage area.</div></div>
-      <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.08s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-id-badge"></i></div><div class="c360-lsa-step-title">Complete Google Verification</div><div class="c360-lsa-step-desc">We guide you through the Google Verified process — background checks, license verification, and insurance confirmation. We provide the background check for free.</div></div>
+      <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.08s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-id-badge"></i></div><div class="c360-lsa-step-title">Complete Google Verification</div><div class="c360-lsa-step-desc">We guide you through the Google Verified process: background checks, license verification, and insurance confirmation. We provide the background check for free.</div></div>
       <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.16s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-sliders"></i></div><div class="c360-lsa-step-title">Optimize Your Profile &amp; Bid Strategy</div><div class="c360-lsa-step-desc">We configure your service areas, job types, and bidding to maximize call volume while keeping your cost-per-lead competitive in your market.</div></div>
-      <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.24s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-chart-line"></i></div><div class="c360-lsa-step-title">Monitor &amp; Manage Ongoing Performance</div><div class="c360-lsa-step-desc">Our team reviews your account regularly — adjusting budgets, service areas, and ratings performance so your cost-per-lead stays low as Google's algorithm updates.</div></div>
-      <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.32s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="c360-lsa-step-title">Dispute Spam Calls &amp; Bad Leads</div><div class="c360-lsa-step-desc">We actively review your lead history and dispute spam calls, wrong job types, and duplicate contacts — protecting your budget so you only pay for the leads that count.</div></div>
+      <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.24s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-chart-line"></i></div><div class="c360-lsa-step-title">Monitor &amp; Manage Ongoing Performance</div><div class="c360-lsa-step-desc">Our team reviews your account regularly, adjusting budgets, service areas, and ratings performance so your cost-per-lead stays low as Google's algorithm updates.</div></div>
+      <div class="c360-lsa-step c360-lsa-reveal" style="--rd:0.32s;"><div class="c360-lsa-step-num">Step </div><div class="c360-lsa-step-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="c360-lsa-step-title">Dispute Spam Calls &amp; Bad Leads</div><div class="c360-lsa-step-desc">We actively review your lead history and dispute spam calls, wrong job types, and duplicate contacts to protect your budget so you only pay for the leads that count.</div></div>
     </div>
   </div>
 </section>
@@ -1288,8 +1298,8 @@ section.c360-lsa-services{background:#fff;background-image:none}
   <div class="c360-lsa-wrap"><div class="c360-lsa-req-grid">
     <div class="c360-lsa-req-copy c360-lsa-reveal">
       <span class="c360-lsa-overline">What You Need to Get Started</span>
-      <h3>Google has a short verification checklist — we walk you through every step.</h3>
-      <p>Before Google issues your Google Verified badge, your business needs to pass their verification process. Most businesses qualify. If yours doesn't, we'll tell you on our first call so you don't waste time. We handle the paperwork — you just provide the documents.</p>
+      <h3>Google has a short verification checklist. We walk you through every step.</h3>
+      <p>Before Google issues your Google Verified badge, your business needs to pass their verification process. Most businesses qualify. If yours doesn't, we'll tell you on our first call so you don't waste time. We handle the paperwork. You just provide the documents.</p>
       <div class="c360-lsa-req-list">
         <div class="c360-lsa-req-item"><div class="c360-lsa-req-item-icon"><i class="fa-solid fa-location-dot"></i></div><div><div class="c360-lsa-req-item-text">Active Google Business Profile</div><div class="c360-lsa-req-item-sub">Must be claimed, verified, and in good standing</div></div></div>
         <div class="c360-lsa-req-item"><div class="c360-lsa-req-item-icon"><i class="fa-solid fa-id-card"></i></div><div><div class="c360-lsa-req-item-text">Professional License</div><div class="c360-lsa-req-item-sub">Only required for licensed trades (HVAC, plumbing, electrical, etc.)</div></div></div>
@@ -1311,13 +1321,13 @@ section.c360-lsa-services{background:#fff;background-image:none}
         <div class="c360-lsa-verif-badge"><i class="fa-solid fa-file-shield"></i><div class="c360-lsa-verif-badge-name">Insurance Verified</div></div>
         <div class="c360-lsa-verif-badge"><i class="fa-solid fa-user-check"></i><div class="c360-lsa-verif-badge-name">Background Checked</div></div>
       </div>
-      <div style="font-family:'Poppins','Helvetica Neue',sans-serif;font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:18px;line-height:1.5;">Every verified LSA advertiser carries the same blue Google Verified checkmark. Which checks Google runs depends on your category — we'll confirm what applies to you on your strategy call.</div>
+      <div style="font-family:'Poppins','Helvetica Neue',sans-serif;font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:18px;line-height:1.5;">Every verified LSA advertiser carries the same blue Google Verified checkmark. Which checks Google runs depends on your category. We'll confirm what applies to you on your strategy call.</div>
       <div class="c360-lsa-verif-eyebrow" style="margin-top:8px;">Our setup process</div>
       <div class="c360-lsa-verif-steps">
         <div class="c360-lsa-verif-step"><div class="c360-lsa-verif-step-dot"><i class="fa-solid fa-check"></i></div><div><div class="c360-lsa-verif-step-text">Strategy call &amp; eligibility review</div><div class="c360-lsa-verif-step-sub">We confirm your business type qualifies before any payment</div></div></div>
         <div class="c360-lsa-verif-step"><div class="c360-lsa-verif-step-dot"><i class="fa-solid fa-check"></i></div><div><div class="c360-lsa-verif-step-text">Document collection &amp; account creation</div><div class="c360-lsa-verif-step-sub">We build and configure your full LSA profile</div></div></div>
         <div class="c360-lsa-verif-step"><div class="c360-lsa-verif-step-dot"><i class="fa-solid fa-check"></i></div><div><div class="c360-lsa-verif-step-text">Google verification submitted</div><div class="c360-lsa-verif-step-sub">Background check, insurance, and license sent to Google</div></div></div>
-        <div class="c360-lsa-verif-step"><div class="c360-lsa-verif-step-dot"><i class="fa-solid fa-phone"></i></div><div><div class="c360-lsa-verif-step-text">Ads live — phone starts ringing</div><div class="c360-lsa-verif-step-sub">Typically 1–3 weeks from kickoff to live ads</div></div></div>
+        <div class="c360-lsa-verif-step"><div class="c360-lsa-verif-step-dot"><i class="fa-solid fa-phone"></i></div><div><div class="c360-lsa-verif-step-text">Ads live, phone starts ringing</div><div class="c360-lsa-verif-step-sub">Typically 1–3 weeks from kickoff to live ads</div></div></div>
       </div>
     </div>
   </div></div>
@@ -1340,18 +1350,24 @@ section.c360-lsa-services{background:#fff;background-image:none}
   <div class="c360-lsa-wrap">
     <div class="c360-lsa-section-header c360-lsa-reveal"><span class="c360-lsa-overline">Industries We Serve</span><h2>LSA is built for local service businesses</h2><p>Google's Local Service Ads program covers a wide range of service categories. If your business runs on booked appointments and phone calls, you almost certainly qualify.</p></div>
     <div class="c360-lsa-ind-grid">
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-fan"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">HVAC</div><div class="c360-lsa-ind-sub">Heating, cooling &amp; air quality</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-wrench"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Plumbing</div><div class="c360-lsa-ind-sub">Residential &amp; commercial</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-bolt"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Electrical</div><div class="c360-lsa-ind-sub">Licensed electricians</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-house-chimney"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Roofing</div><div class="c360-lsa-ind-sub">Repair, replace &amp; inspect</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-broom"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Cleaning Services</div><div class="c360-lsa-ind-sub">Residential &amp; commercial</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-leaf"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Lawn Care</div><div class="c360-lsa-ind-sub">Landscaping &amp; maintenance</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-paint-roller"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Painting</div><div class="c360-lsa-ind-sub">Interior &amp; exterior</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-bug"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Pest Control</div><div class="c360-lsa-ind-sub">Extermination &amp; prevention</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-building"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Real Estate</div><div class="c360-lsa-ind-sub">Agents &amp; brokers</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-shield-halved"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Insurance Agents</div><div class="c360-lsa-ind-sub">Health, life &amp; P&amp;C · CA &amp; FL only</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-helmet-safety"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">General Contractor</div><div class="c360-lsa-ind-sub">Remodels &amp; new builds</div></div></div>
-      <div class="c360-lsa-ind-tile"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-water"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Pool Service</div><div class="c360-lsa-ind-sub">Maintenance &amp; repair</div></div></div>
+      <a class="c360-lsa-ind-tile" href="/industries/hvac"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-fan"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">HVAC</div><div class="c360-lsa-ind-sub">Heating &amp; cooling</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/plumbing"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-wrench"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Plumbing</div><div class="c360-lsa-ind-sub">Residential &amp; commercial</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/electrical"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-bolt"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Electrical</div><div class="c360-lsa-ind-sub">Licensed electricians</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/roofing"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-house-chimney"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Roofing</div><div class="c360-lsa-ind-sub">Repair, replace &amp; inspect</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/pest-control"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-bug"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Pest Control</div><div class="c360-lsa-ind-sub">Extermination &amp; prevention</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/auto-shops"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-car"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Auto Repair</div><div class="c360-lsa-ind-sub">Repair &amp; service shops</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/garage-door-repair"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-warehouse"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Garage Door Repair</div><div class="c360-lsa-ind-sub">Install &amp; repair</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/locksmiths"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-key"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Locksmiths</div><div class="c360-lsa-ind-sub">Residential, auto &amp; commercial</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/water-damage-restoration"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-droplet"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Water Damage Restoration</div><div class="c360-lsa-ind-sub">Cleanup &amp; mitigation</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/appliance-repair"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-blender"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Appliance Repair</div><div class="c360-lsa-ind-sub">In-home appliance service</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/cleaning-services"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-broom"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Cleaning Services</div><div class="c360-lsa-ind-sub">Residential &amp; commercial</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/lawn-care"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-leaf"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Lawn Care</div><div class="c360-lsa-ind-sub">Mowing &amp; maintenance</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/painting"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-paint-roller"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Painting</div><div class="c360-lsa-ind-sub">Interior &amp; exterior</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/general-contractors"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-helmet-safety"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">General Contractors</div><div class="c360-lsa-ind-sub">Remodels &amp; new builds</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/pool-service"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-water"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Pool Service</div><div class="c360-lsa-ind-sub">Cleaning &amp; repair</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/movers"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-truck-moving"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Movers</div><div class="c360-lsa-ind-sub">Local &amp; long-distance</div></div></a>
+      <a class="c360-lsa-ind-tile" href="/industries/insurance-agencies"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-shield-halved"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">Insurance Agencies</div><div class="c360-lsa-ind-sub">California &amp; Florida only</div></div></a>
+      <a class="c360-lsa-ind-tile c360-lsa-ind-tile--all" href="/industries"><div class="c360-lsa-ind-ico"><i class="fa-solid fa-arrow-right"></i></div><div class="c360-lsa-ind-info"><div class="c360-lsa-ind-name">See all industries</div><div class="c360-lsa-ind-sub">Every business we market</div></div></a>
     </div>
   </div>
 </section>
@@ -1412,15 +1428,15 @@ section.c360-lsa-services{background:#fff;background-image:none}
       </div>
       <!-- Platinum card -->
       <div class="c360-lsa-price-card c360-lsa-price-card--featured">
-        <div class="c360-lsa-popular-badge">⭐ Best Value — Platinum Package</div>
+        <div class="c360-lsa-popular-badge">⭐ Best Value: Platinum Package</div>
         <div class="c360-lsa-price-tier">Complete Google Bundle</div>
         <div class="c360-lsa-price-name">Google Platinum Package</div>
         <div class="c360-lsa-price-tagline">LSA + Google Business Profile Management + Reputation Management. Your entire Google presence, handled under one roof.</div>
         <div class="c360-lsa-price-original" id="platOriginalPrice">&nbsp;</div>
         <div class="c360-lsa-price-amount"><span class="c360-lsa-price-currency">$</span><span class="c360-lsa-price-number" id="platPriceNum">599</span><span class="c360-lsa-price-period" id="platPricePeriod">/mo</span></div>
         <div class="c360-lsa-price-effective" id="platPriceEff">&nbsp;</div>
-        <div class="c360-lsa-price-waiver"><i class="fa-solid fa-circle-check"></i> Setup included free — save $499 vs. LSA-only</div>
-        <div class="c360-lsa-setup-note"><strong>Due at onboarding: first month only ($599)</strong>No setup fee on the Platinum Package. We waive the $499 setup when you bundle — just your first month to get started.</div>
+        <div class="c360-lsa-price-waiver"><i class="fa-solid fa-circle-check"></i> Setup included free. Save $499 vs. LSA-only</div>
+        <div class="c360-lsa-setup-note"><strong>Due at onboarding: first month only ($599)</strong>No setup fee on the Platinum Package. We waive the $499 setup when you bundle. Just your first month to get started.</div>
         <div class="c360-lsa-includes-row">
           <span class="c360-lsa-inc-badge"><i class="fa-solid fa-circle-check"></i> LSA Management</span>
           <span class="c360-lsa-inc-badge"><i class="fa-solid fa-circle-check"></i> Google Business Profile</span>
@@ -1436,14 +1452,14 @@ section.c360-lsa-services{background:#fff;background-image:none}
           <li class="c360-lsa-feat-highlight"><i class="fa-solid fa-circle-check"></i> Photo &amp; Q&amp;A profile management</li>
           <li class="c360-lsa-feat-highlight"><i class="fa-solid fa-circle-check"></i> Combined Google performance dashboard &amp; reporting</li>
           <li><i class="fa-solid fa-circle-check"></i> Priority support &amp; dedicated account manager</li>
-          <li><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Profile reviews boost your LSA ranking — both channels compound</li>
+          <li><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Profile reviews boost your LSA ranking, so both channels compound</li>
         </ul>
         <div class="c360-lsa-price-cta-wrap">
           <a href="https://complete360.org/google-platinum-checkout" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href,'_blank');return false;" class="c360-lsa-price-cta">Get the Platinum Package <i class="fa-solid fa-star"></i></a>
         </div>
       </div>
     </div>
-    <p class="c360-lsa-pricing-note">All plans require a separate Google ad spend budget billed directly by Google — not through Complete360. We only charge for setup and management. Typical starting budgets range from $500–$1,500/mo depending on your market and category. We'll give you a specific estimate on your strategy call.</p>
+    <p class="c360-lsa-pricing-note">All plans require a separate Google ad spend budget billed directly by Google, not through Complete360. We only charge for setup and management. Typical starting budgets range from $500–$1,500/mo depending on your market and category. We'll give you a specific estimate on your strategy call.</p>
   </div>
 </section>
 
@@ -1483,7 +1499,7 @@ section.c360-lsa-services{background:#fff;background-image:none}
 
   <div class="c360-lsa-wrap"><div class="c360-lsa-final-inner">
     <span class="c360-lsa-overline" style="color:#2ecc52;">Ready to Fill Your Pipeline?</span>
-    <h2>Let's put your business<br>at the <span class="c360-lsa-green">top of Google</span> — today.</h2>
+    <h2>Let's put your business<br>at the <span class="c360-lsa-green">top of Google</span> today.</h2>
     <p class="c360-lsa-final-desc">Book a free strategy call. We'll review your business, confirm you qualify for the Google Verified badge, and give you a realistic cost-per-lead estimate for your market.<br><span style="font-size:14px;opacity:0.75;">Mon–Thu 7am–4pm · Fri 7am–1pm MST &nbsp;·&nbsp; No pressure. No obligation.</span></p>
     <div class="c360-lsa-final-actions">
       <a href="tel:+18665276205" class="c360-lsa-btn-primary" style="font-size:17px;padding:18px 34px;"><i class="fa-solid fa-phone"></i> Call (866) 527-6205</a>
@@ -1515,15 +1531,15 @@ section.c360-lsa-services{background:#fff;background-image:none}
   </div>
 
   <div class="c360-lsa-wrap">
-    <div class="c360-lsa-section-header c360-lsa-reveal"><span class="c360-lsa-overline">Frequently Asked Questions</span><h2>Everything you need to know about Google Local Service Ads</h2><p>Still have questions? Call us at <a href="tel:+18665276205" style="color:var(--lsa-green);font-weight:600;">(866) 527-6205</a> — we're glad to walk through it.</p></div>
+    <div class="c360-lsa-section-header c360-lsa-reveal"><span class="c360-lsa-overline">Frequently Asked Questions</span><h2>Everything you need to know about Google Local Service Ads</h2><p>Still have questions? Call us at <a href="tel:+18665276205" style="color:var(--lsa-green);font-weight:600;">(866) 527-6205</a> and we're glad to walk through it.</p></div>
     <div class="c360-lsa-faq-list">
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq1" class="c360-lsa-faq-toggle"><label for="lsaFaq1" class="c360-lsa-faq-q">Why choose Google Local Service Ads over regular Google Ads?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>With Google Ads you pay every time someone clicks your ad — even if they never call you. With LSA you only pay when a customer actually contacts you through Google. LSA ads also appear above paid search results, carry the Google Verified badge, and display your star rating right in the ad. For most service businesses, LSA delivers a significantly lower cost-per-lead. Plenty of clients run both — <a href="/google-ppc" style="color:var(--lsa-green);font-weight:600;">see our Google Ads management</a>.</p></div></div>
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq2" class="c360-lsa-faq-toggle"><label for="lsaFaq2" class="c360-lsa-faq-q">How is the $499 setup fee waived?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>The $499 setup fee applies to the LSA Management plan and is collected at onboarding alongside your first month's payment — so your total day-one charge is $848. The setup fee is waived entirely on the Platinum Package. If you already have an active, verified LSA account in good standing, ask us on your strategy call — we review those on a case-by-case basis.</p></div></div>
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq3" class="c360-lsa-faq-toggle"><label for="lsaFaq3" class="c360-lsa-faq-q">How long does it take to go live?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>From kickoff call to live ads is typically 1–3 weeks. The main variable is Google's verification timeline — background checks and license reviews can take a few business days. We initiate everything in parallel so nothing waits on something else. Once verified, ads can go live within 24 hours of us activating the account.</p></div></div>
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq4" class="c360-lsa-faq-toggle"><label for="lsaFaq4" class="c360-lsa-faq-q">How much will I spend on ad budget each month?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>Ad spend is set by you and billed directly by Google — completely separate from our management fee. Most clients start with a $500–$1,500/mo ad budget depending on their market and industry. We'll give you a specific recommendation on your strategy call. You control your budget and can adjust it anytime.</p></div></div>
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq5" class="c360-lsa-faq-toggle"><label for="lsaFaq5" class="c360-lsa-faq-q">What if I get spam calls or wrong-number leads?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>Google allows you to dispute leads that don't match your advertised services — spam calls, solicitations, wrong job types, repeat contacts, etc. On both plans, we actively review your lead history and submit disputes on your behalf. Approved disputes are refunded as credits to your Google account. Left unmanaged, a typical LSA account loses 15–25% of budget to undisputed bad leads.</p></div></div>
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq6" class="c360-lsa-faq-toggle"><label for="lsaFaq6" class="c360-lsa-faq-q">What's included in the Google Platinum Package and is it worth it?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>The Platinum Package bundles LSA Management ($349/mo), Google Business Profile Management (normally $349/mo), and Reputation Management — all for $599/mo. More importantly, your LSA ads and your Google Business Profile work together: a well-optimized profile with strong reviews directly improves your LSA ranking, because Google's algorithm weighs your ratings and review volume when deciding who to show first.</p></div></div>
-      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq7" class="c360-lsa-faq-toggle"><label for="lsaFaq7" class="c360-lsa-faq-q">Do the commitment discounts require a contract?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>The 3-, 6-, and 12-month tiers are paid in full upfront in exchange for the discount. There are no contracts or penalties beyond that — you simply pay the full period amount at the start. Unused months are non-refundable, but there's no additional fee or obligation. Month-to-month plans can be cancelled with at least 10 days' written notice before the next billing date.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq1" class="c360-lsa-faq-toggle"><label for="lsaFaq1" class="c360-lsa-faq-q">Why choose Google Local Service Ads over regular Google Ads?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>With Google Ads you pay every time someone clicks your ad, even if they never call you. With LSA you only pay when a customer actually contacts you through Google. LSA ads also appear above paid search results, carry the Google Verified badge, and display your star rating right in the ad. For most service businesses, LSA delivers a significantly lower cost-per-lead. Plenty of clients run both: <a href="/google-ppc" style="color:var(--lsa-green);font-weight:600;">see our Google Ads management</a>.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq2" class="c360-lsa-faq-toggle"><label for="lsaFaq2" class="c360-lsa-faq-q">How is the $499 setup fee waived?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>The $499 setup fee applies to the LSA Management plan and is collected at onboarding alongside your first month's payment, so your total day-one charge is $848. The setup fee is waived entirely on the Platinum Package. If you already have an active, verified LSA account in good standing, ask us on your strategy call. We review those on a case-by-case basis.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq3" class="c360-lsa-faq-toggle"><label for="lsaFaq3" class="c360-lsa-faq-q">How long does it take to go live?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>From kickoff call to live ads is typically 1–3 weeks. The main variable is Google's verification timeline: background checks and license reviews can take a few business days. We initiate everything in parallel so nothing waits on something else. Once verified, ads can go live within 24 hours of us activating the account.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq4" class="c360-lsa-faq-toggle"><label for="lsaFaq4" class="c360-lsa-faq-q">How much will I spend on ad budget each month?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>Ad spend is set by you and billed directly by Google, completely separate from our management fee. Most clients start with a $500–$1,500/mo ad budget depending on their market and industry. We'll give you a specific recommendation on your strategy call. You control your budget and can adjust it anytime.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq5" class="c360-lsa-faq-toggle"><label for="lsaFaq5" class="c360-lsa-faq-q">What if I get spam calls or wrong-number leads?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>Google allows you to dispute leads that don't match your advertised services: spam calls, solicitations, wrong job types, repeat contacts, etc. On both plans, we actively review your lead history and submit disputes on your behalf. Approved disputes are refunded as credits to your Google account. Left unmanaged, a typical LSA account loses 15–25% of budget to undisputed bad leads.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq6" class="c360-lsa-faq-toggle"><label for="lsaFaq6" class="c360-lsa-faq-q">What's included in the Google Platinum Package and is it worth it?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>The Platinum Package bundles LSA Management ($349/mo), Google Business Profile Management (normally $349/mo), and Reputation Management, all for $599/mo. More importantly, your LSA ads and your Google Business Profile work together: a well-optimized profile with strong reviews directly improves your LSA ranking, because Google's algorithm weighs your ratings and review volume when deciding who to show first.</p></div></div>
+      <div class="c360-lsa-faq-item"><input type="checkbox" id="lsaFaq7" class="c360-lsa-faq-toggle"><label for="lsaFaq7" class="c360-lsa-faq-q">Do the commitment discounts require a contract?<span class="c360-lsa-faq-icon"><i class="fa-solid fa-chevron-down"></i></span></label><div class="c360-lsa-faq-a"><p>The 3-, 6-, and 12-month tiers are paid in full upfront in exchange for the discount. There are no contracts or penalties beyond that. You simply pay the full period amount at the start. Unused months are non-refundable, but there's no additional fee or obligation. Month-to-month plans can be cancelled with at least 10 days' written notice before the next billing date.</p></div></div>
     </div>
   </div>
 </section>
