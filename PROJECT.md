@@ -232,11 +232,11 @@ PROJECT.md       this file
 - **Footer v2.0 (dark)** is in the repo as `global/footer-v2.html`, next to the current `global/footer.html`
   (v1.9, kept as the fallback). Not pasted into GHL yet. After pasting, check on a live page that the
   bar stays fixed while scrolling and that no page content sits under it.
-- **Google Partner badge link is dead (2026-12-04):** `google.com/partners/agency?id=9636024453` now lands on
-  "Google Partners has been moved to Google Ads". Get the current snippet (Google Ads > Partners program > Badge
-  status > Badge assets > Download snippet) and swap its link into every badge: footer (v2 and v1.9), checkouts,
-  CRM pages, auto-shops and movers industry pages. Website badges must be at least 100px tall (2024 guidelines);
-  the footer is 100px from v2.2.
+- **Google Partner badge link on phones (2026-12-04):** `google.com/partners/agency?id=9636024453` opens our profile
+  on desktop but shows "Google Partners has been moved to Google Ads" on Jared's phone. That's Google's page, not our
+  code. Check the current snippet (Google Ads > Partners program > Badge status > Badge assets > Download snippet): if
+  its link differs, swap it into every badge (footers, checkouts, CRM pages, auto-shops, movers). Website badges must
+  be at least 100px tall (2024 guidelines); the footer is 100px from v2.2.
 - **ChatGPT Ads (new service):** page built (v1.0 draft), prices TBD, no checkout. Decide whether it's covered by the satisfaction guarantee (ToS lists GBP Mgmt + advertising campaigns: PPC, Meta, Geo-Fencing, LDN, LSA); the page makes no guarantee until the ToS says so. Agents (Dakota, Riley, Live Chat) don't know this product yet.
 
 - **Checkout open items (decide at the end of the checkout imports; details in each README row):**
