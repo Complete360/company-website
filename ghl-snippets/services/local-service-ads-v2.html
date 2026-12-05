@@ -1,7 +1,11 @@
 <!-- ══════════════════════════════════════════════════════════════
-     COMPLETE360 — LOCAL SERVICE ADS PAGE  |  c360-lsa-v2.1.html
+     COMPLETE360 — LOCAL SERVICE ADS PAGE  |  c360-lsa-v2.2.html
      v1.6 (2026-11-10): policy alignment (Return & Refund Policy v2.1): 10 days' written notice to cancel, prepaid plans non-refundable from purchase. 
        Commitment-tier FAQ: month-to-month now 10 days' written notice (was 30 days).
+     v2.2 (2026-12-05) — Client carousel photos fill their frame (Jared saw a
+       light strip above some photos): the link around each photo now fills
+       the frame, so the photo's height:100% works and object-fit covers it.
+
      v2.1 (2026-12-05) — Wording corrected (Jared):
        Hero "Or You Don't Pay." -> "Pay Only Per Lead." (clients still pay the
        management fee, so "don't pay" read as a guarantee).
@@ -879,6 +883,13 @@ section.c360-lsa-services{background:#fff;background-image:none}
 .c360-lsa-price-card{background:#1A1A1F;border-color:rgba(255,255,255,0.08)}
 .c360-lsa-price-card:hover{background:#1E1E23}
 .c360-lsa-price-card--featured{background:#1C1F1D;border-color:rgba(46,204,82,0.5)}
+/* v2.2 — client photos fill their frame. Each <img> sits inside an <a>,
+   which was an inline box in a centred flex row, so height:100% had nothing
+   to resolve against: some photos kept their own shape and left a light
+   strip above and below. The link now fills the frame and the photo covers it. */
+.c360-lsa-client-img{background:#1A1A1F;display:block}
+.c360-lsa-client-img>a{display:block;width:100%;height:100%}
+.c360-lsa-client-img img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 
 
